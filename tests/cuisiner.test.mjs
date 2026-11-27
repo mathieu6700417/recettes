@@ -75,3 +75,15 @@ test('filtre végétarien : seulement les préparations marquées végétarienne
   assert.deepEqual(filtrerRegime(preps, true).map((p) => p.slug), ['a']);
   assert.equal(filtrerRegime(preps, false).length, 3);
 });
+
+test('filtre par régime déclaré : seul ou combiné au végétarien', () => {
+  const preps = [
+    { slug: 'a', titre: 'A', url: '/', ingredients: [], vegetarien: true, regimes: ['cholesterol'] },
+    { slug: 'b', titre: 'B', url: '/', ingredients: [], vegetarien: false, regimes: ['cholesterol'] },
+    { slug: 'c', titre: 'C', url: '/', ingredients: [], vegetarien: true, regimes: [] },
+    { slug: 'd', titre: 'D', url: '/', ingredients: [] },
+  ];
+  assert.deepEqual(filtrerRegime(preps, false, ['cholesterol']).map((p) => p.slug), ['a', 'b']);
+  assert.deepEqual(filtrerRegime(preps, true, ['cholesterol']).map((p) => p.slug), ['a']);
+  assert.equal(filtrerRegime(preps, false, []).length, 4);
+});

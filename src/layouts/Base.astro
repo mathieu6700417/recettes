@@ -45,7 +45,7 @@ const indice = lentilleDe(courant ? reseau().noeud(courant)?.type : undefined) ?
       </div>
       <div class="lateral-corps lateral-defilant" id="lateral-corps">
         <Recherche />
-        <p class="liens-outils"><a href={url('cuisiner/')}>Cuisiner avec ce que j'ai</a></p>
+        <p class="liens-outils"><a href={url('cuisiner/')}>Cuisiner avec ce que j'ai</a> · <a href={url('regimes/cholesterol/')}>Adapté au cholestérol</a></p>
         <Arbre courant={courant} />
       </div>
     </aside>

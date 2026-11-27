@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 15, cuisson: 15 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: poireau, qte: 8, unite: "", precision: "petits, de 2 à 3 cm de diamètre, parés" }
   - { ingredient: sel, qte: 1, unite: c. à soupe, precision: "gros, pour l'eau de cuisson" }

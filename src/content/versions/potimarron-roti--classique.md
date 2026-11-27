@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 10, cuisson: 35 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: potimarron, qte: 1.2, unite: kg, precision: "non épluché, en quartiers de 3 à 4 cm" }
   - { ingredient: huile-d-olive, qte: 4, unite: "c. à soupe" }

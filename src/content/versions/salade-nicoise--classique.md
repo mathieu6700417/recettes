@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 30, cuisson: 10 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: tomate, qte: 4, unite: "", precision: "mûres, en quartiers" }
   - { ingredient: concombre, qte: 1, unite: "", precision: "en rondelles" }

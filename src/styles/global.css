@@ -335,7 +335,14 @@ h5 { font-size: 0.85rem; font-weight: 600; margin: 1rem 0 0.3rem; color: var(--t
 .bases-cuisine .resultat-cuisine { opacity: 0.9; }
 /* Régime et saison */
 .badge-vegetarien { color: var(--lien-composant); border-color: currentColor; }
+.badge-regime { color: var(--lien-substitution); border-color: currentColor; text-decoration: none; }
 .regime { margin: 0 0 0.6rem; }
+.filtres-regime { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin: 0 0 0.6rem; }
+.filtres-regime .filtre-regime { margin: 0; }
+.liste-regime { list-style: none; padding: 0; margin: 0; }
+.liste-regime li { padding: 0.35rem 0; border-bottom: 1px solid var(--trait); }
+.liste-regime .note { display: block; font-size: 0.88rem; color: var(--texte-doux); }
+.liste-regime .badge { margin-left: 0.4rem; }
 .saison { font-size: 0.95rem; color: var(--texte-doux); margin: 0 0 0.6rem; }
 .saison-titre { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--texte-pale); margin-right: 0.4rem; }
 .resultat-cuisine .badge { margin-left: 0.4rem; }

@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 6
 temps: { preparation: 30, cuisson: 90, repos: 720 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: huile-d-olive, qte: 6, unite: c. à soupe, groupe: "Soffritto" }
   - { ingredient: oignon, qte: 2, unite: "", precision: "hachés finement", groupe: "Soffritto" }

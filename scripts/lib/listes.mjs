@@ -12,6 +12,14 @@ export const UNITES = [
   'branche', 'botte', 'feuille', 'tranche', '',
 ];
 
+/**
+ * Régimes déclarés sur une version (champ `regimes`) : slug → libellé. Voir CONTENU-v2.md,
+ * « Régimes déclarés ». Le végétarien n'en fait pas partie : il est dérivé des ingrédients.
+ */
+export const REGIMES = {
+  cholesterol: { titre: 'Adapté au cholestérol', court: 'Cholestérol', resume: "Peu de graisses saturées : ni beurre, ni crème, ni fromage gras, ni charcuterie. Des légumes, des fruits, du poisson, de l'huile d'olive ou de colza." },
+};
+
 export const MUTATION_MAX = 60; // erreur au-delà
 export const MUTATION_AVERT = 50; // avertissement au-delà
 export const MERES_MAX = 2;
@@ -124,6 +132,13 @@ export const PLATS = Object.fromEntries(Object.entries({
   // Restes de moules au curry
   'veloute-de-moules-au-curry': 'FR', 'tagliatelles-aux-moules-au-curry': 'FR',
   'riz-saute-aux-moules-au-curry': 'FR', 'tartines-gratinees-aux-moules-au-curry': 'FR',
+  // Recettes d'hiver adaptées au cholestérol (racines, saumon, fruits)
+  'veloute-de-butternut-et-patate-douce': 'FR', 'saumon-en-papillote': 'FR',
+  'salade-de-pommes-de-terre-au-saumon-fume': 'FR', 'parmentier-de-saumon-a-la-patate-douce': 'FR',
+  'legumes-racines-rotis': 'FR', 'navets-glaces-a-l-orange': 'FR', 'celeri-remoulade-au-yaourt': 'FR',
+  'puree-de-celeri-rave-a-l-huile-d-olive': 'FR', 'soupe-paysanne': 'FR',
+  'galettes-de-pommes-de-terre-et-celeri-rave': 'FR', 'salade-de-fruits-d-hiver': 'FR',
+  'pommes-et-poires-au-four': 'FR', 'banana-bread': 'US', 'compote-pomme-poire-banane': 'FR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });
