@@ -42,6 +42,20 @@ export function preparationVegetarienne(r, prep) {
   return v ? versionVegetarienne(r, v.slug) : undefined;
 }
 
+// ---------- Régimes déclarés (champ `regimes` des versions) ----------
+
+/** Régimes déclarés d'une version (liste de slugs, vide si aucun). */
+export function regimesVersion(r, version) {
+  const x = r.noeud(version)?.data?.regimes;
+  return Array.isArray(x) ? x : [];
+}
+
+/** Régimes d'une préparation : ceux de sa version de référence. */
+export function regimesPreparation(r, prep) {
+  const v = reference(r, prep);
+  return v ? regimesVersion(r, v.slug) : [];
+}
+
 // ---------- Saison ----------
 
 const moisValide = (m) => Number.isInteger(m) && m >= 1 && m <= 12;

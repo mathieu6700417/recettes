@@ -22,6 +22,7 @@ export const ROLES = [
 ] as const;
 export const STATUTS = ['a-relire', 'relu-agent', 'relu-mathieu'] as const;
 export const NATURES = ['plat', 'base'] as const;
+export const REGIMES = ['cholesterol'] as const;
 export const DIFFICULTES = ['facile', 'moyen', 'difficile'] as const;
 export const MUTATION_MAX = 60;
 
@@ -96,6 +97,7 @@ const versions = defineCollection({
     temps: z.object({ preparation: minutes, cuisson: minutes, repos: minutes.optional() }).strict(),
     difficulte: z.enum(DIFFICULTES),
     source: texte.optional(),
+    regimes: z.array(z.enum(REGIMES)).min(1).optional(),
     ingredients: z.array(ligneIngredient).min(1),
     // Ancienne forme : chaînes seules ; recette en blocs : { bloc, texte } (pas de mélange).
     etapes: z.array(z.union([texte, z.object({ bloc: slug, texte }).strict()])).min(1),

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { drapeau, pluriel } from '../../lib/format';
+import { REGIMES, regimes, reseau, urlDe, vegetarien } from '../../lib/site';
+
+export function getStaticPaths() {
+  return Object.keys(REGIMES).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params as { slug: string };
+const regime = REGIMES[slug];
+const r = reseau();
+const preps = r.parType('preparation')
+  .filter((n) => regimes(n.slug).includes(slug))
+  .sort((a, b) => a.data.titre.localeCompare(b.data.titre, 'fr'));
+const plats = preps.filter((n) => n.data.nature !== 'base');
+const bases = preps.filter((n) => n.data.nature === 'base');
+---
+<Base titre={regime.titre} description={regime.resume}>
+  <article class="page-regime">
+    <h1>{regime.titre}</h1>
+    <p class="resume">{regime.resume}</p>
+    <p class="note">Le tag est posé à la main sur la recette de référence, d'après ses ingrédients et ses quantités.
+      Ce sont des repères généraux de cuisine : un régime prescrit par un médecin ou un diététicien passe avant.</p>
+    <p class="meta"><span>{pluriel(plats.length, 'plat')}</span>{bases.length > 0 && <span>{pluriel(bases.length, 'base')}</span>}</p>
+    <label class="filtre-regime"><input type="checkbox" id="vegetarien-seulement" /> Végétarien seulement</label>
+    <ul class="liste-regime" id="liste-regime">
+      {[...plats, ...bases].map((n) => (
+        <li data-vegetarien={vegetarien(n.slug) === true ? '1' : '0'}>
+          <a href={urlDe(n.slug)}>{n.data.origine && <span class="drapeau" aria-hidden="true">{drapeau(n.data.origine)} </span>}{n.data.titre}</a>
+          {vegetarien(n.slug) === true && <span class="badge badge-vegetarien">Végétarien</span>}
+          {n.data.nature === 'base' && <span class="badge">Base</span>}
+          <span class="note">{n.data.resume}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="vide" id="aucun-regime" hidden>Aucune recette.</p>
+  </article>
+</Base>
+
+<script>
+  const case_ = document.querySelector<HTMLInputElement>('#vegetarien-seulement');
+  const liste = document.getElementById('liste-regime');
+  const aucun = document.getElementById('aucun-regime');
+  const appliquer = () => {
+    let n = 0;
+    liste?.querySelectorAll<HTMLElement>('li').forEach((li) => {
+      li.hidden = !!case_?.checked && li.dataset.vegetarien !== '1';
+      if (!li.hidden) n += 1;
+    });
+    if (aucun) aucun.hidden = n > 0;
+  };
+  case_?.addEventListener('change', appliquer);
+</script>

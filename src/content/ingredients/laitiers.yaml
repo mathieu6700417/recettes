@@ -18,6 +18,7 @@ ingredients:
   - { slug: ricotta, parent: fromage-frais, nom: "ricotta" }
   - { slug: mascarpone, parent: fromage-frais, nom: "mascarpone" }
   - { slug: fromage-blanc, parent: fromage-frais, nom: "fromage blanc" }
+  - { slug: feta, nom: "feta", synonymes: ["féta", "fromage de brebis en saumure"] }
   - { slug: yaourt, nom: "yaourt", pluriel: "yaourts", masse: singulier, synonymes: ["yaourt nature", "yaourt grec"], elision: false }
   - { slug: glace-a-la-vanille, nom: "glace à la vanille", synonymes: ["crème glacée vanille"] }
   - { slug: roquefort, nom: "roquefort", synonymes: ["fromage bleu"] }

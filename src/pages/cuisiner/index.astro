@@ -30,7 +30,10 @@ import { url } from '../../lib/site';
 
     <section aria-labelledby="titre-resultats">
       <h2 id="titre-resultats">Préparations</h2>
-      <label class="filtre-regime"><input type="checkbox" id="vegetarien-seulement" /> Végétarien seulement</label>
+      <p class="filtres-regime">
+        <label class="filtre-regime"><input type="checkbox" id="vegetarien-seulement" /> Végétarien seulement</label>
+        <label class="filtre-regime"><input type="checkbox" id="cholesterol-seulement" /> Adapté au cholestérol seulement</label>
+      </p>
       <p class="statut-resultats" id="statut-resultats" aria-live="polite"></p>
       <ol class="resultats-cuisine" id="resultats-cuisine"></ol>
     </section>
@@ -59,6 +62,7 @@ import { url } from '../../lib/site';
   const sortieBases = racine.querySelector<HTMLOListElement>('#resultats-bases')!;
   const sectionBases = racine.querySelector<HTMLElement>('#section-bases')!;
   const vegetarienSeulement = racine.querySelector<HTMLInputElement>('#vegetarien-seulement')!;
+  const cholesterolSeulement = racine.querySelector<HTMLInputElement>('#cholesterol-seulement')!;
 
   let ingredients: IngredientCuisine[] = [];
   let preparations: PreparationCuisine[] = [];
@@ -73,6 +77,14 @@ import { url } from '../../lib/site';
   try { vegetarienSeulement.checked = localStorage.getItem(CLE_VEG) === '1'; } catch { /* indisponible */ }
   vegetarienSeulement.addEventListener('change', () => {
     try { localStorage.setItem(CLE_VEG, vegetarienSeulement.checked ? '1' : '0'); } catch { /* indisponible */ }
+    afficher();
+  });
+
+  // Filtre « Adapté au cholestérol seulement », mémorisé de la même façon
+  const CLE_CHOL = 'recettes:cholesterol-seulement';
+  try { cholesterolSeulement.checked = localStorage.getItem(CLE_CHOL) === '1'; } catch { /* indisponible */ }
+  cholesterolSeulement.addEventListener('change', () => {
+    try { localStorage.setItem(CLE_CHOL, cholesterolSeulement.checked ? '1' : '0'); } catch { /* indisponible */ }
     afficher();
   });
 
@@ -156,10 +168,10 @@ import { url } from '../../lib/site';
     aucun.hidden = mes.length > 0;
     vider.hidden = mes.length === 0;
     if (!ref) return;
-    const res = classer(ref, filtrerRegime(preparations, vegetarienSeulement.checked), mes);
+    const res = classer(ref, filtrerRegime(preparations, vegetarienSeulement.checked, cholesterolSeulement.checked ? ['cholesterol'] : []), mes);
     const { plats, bases } = repartir(res);
     statut.textContent = mes.length
-      ? (plats.length ? `${plats.length} plat${plats.length > 1 ? 's' : ''}${vegetarienSeulement.checked ? ` végétarien${plats.length > 1 ? 's' : ''}` : ''} ${plats.length > 1 ? 'utilisent' : 'utilise'} au moins un de vos ingrédients.` : (bases.length ? 'Aucun plat ne correspond encore.' : 'Aucune préparation ne correspond encore.'))
+      ? (plats.length ? `${plats.length} plat${plats.length > 1 ? 's' : ''}${vegetarienSeulement.checked ? ` végétarien${plats.length > 1 ? 's' : ''}` : ''}${cholesterolSeulement.checked ? ` adapté${plats.length > 1 ? 's' : ''} au cholestérol` : ''} ${plats.length > 1 ? 'utilisent' : 'utilise'} au moins un de vos ingrédients.` : (bases.length ? 'Aucun plat ne correspond encore.' : 'Aucune préparation ne correspond encore.'))
       : 'Ajoutez un ingrédient pour voir les préparations possibles.';
     const rendu = (r: typeof res[number]) => {
       const p = r.preparation;
@@ -167,7 +179,7 @@ import { url } from '../../lib/site';
       const subs = r.substitutions.map((c) => `${echapper(nom(c.par!))} au lieu de ${echapper(nom(c.requis))}`);
       const reste = r.manquants.map((s) => echapper(nom(s)));
       return `<li class="resultat-cuisine">
-        <a href="${p.url}">${p.drapeau ? `<span class="drapeau" aria-hidden="true">${p.drapeau}</span> ` : ''}${echapper(p.titre)}</a>${p.vegetarien ? '<span class="badge badge-vegetarien">Végétarien</span>' : ''}
+        <a href="${p.url}">${p.drapeau ? `<span class="drapeau" aria-hidden="true">${p.drapeau}</span> ` : ''}${echapper(p.titre)}</a>${p.vegetarien ? '<span class="badge badge-vegetarien">Végétarien</span>' : ''}${p.regimes?.includes('cholesterol') ? '<span class="badge badge-regime">Cholestérol</span>' : ''}
         <span class="jauge" role="img" aria-label="${pct} % couverts"><span style="width:${pct}%"></span></span>
         <span class="compte">${r.couverts.length + r.substitutions.length}/${r.total}</span>
         ${subs.length ? `<p class="avec-substitution">Avec substitution : ${subs.join(' ; ')}</p>` : ''}

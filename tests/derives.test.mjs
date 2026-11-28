@@ -180,3 +180,26 @@ test('fixtures : régime et saison dérivés du réseau chargé', () => {
   assert.deepEqual(moisDeSaison(r, 'boeuf-bourguignon'), [1, 2, 3, 10, 11, 12]);
   assert.deepEqual(moisDeSaison(r, 'ile-flottante'), []);
 });
+
+// ---------- Régimes déclarés ----------
+
+import { regimesPreparation, regimesVersion } from '../scripts/lib/derives.mjs';
+import { validerReseau } from '../scripts/lib/valider.mjs';
+
+test('régimes déclarés : lus sur la version, hérités de la version de référence', () => {
+  const ici = path.dirname(fileURLToPath(import.meta.url));
+  const r = chargerReseau(path.join(ici, '..', 'src', 'content'));
+  assert.deepEqual(regimesVersion(r, 'ratatouille--classique'), ['cholesterol']);
+  assert.deepEqual(regimesPreparation(r, 'ratatouille'), ['cholesterol']);
+  assert.deepEqual(regimesPreparation(r, 'quiche-lorraine'), []);
+  assert.deepEqual(regimesPreparation(r, 'inconnue'), []);
+});
+
+test('régimes déclarés : une valeur hors liste est une erreur', () => {
+  const ici = path.dirname(fileURLToPath(import.meta.url));
+  const r = chargerReseau(path.join(ici, 'fixtures', 'v2', 'valide'));
+  const f = r.fichiers.find((x) => x.type === 'version' && x.data);
+  f.data.regimes = ['sans-sel'];
+  validerReseau(r);
+  assert.ok(f.erreurs.some((e) => /regimes : valeur inconnue/.test(String(e))), 'erreur attendue');
+});

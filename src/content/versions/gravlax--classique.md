@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 20, cuisson: 0, repos: 2880 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: saumon, qte: 600, unite: g, precision: "filet avec la peau, sans arêtes, congelé 24 h à −20 °C puis décongelé" }
   - { ingredient: gros-sel, qte: 30, unite: g, bloc: saler-sucrer }

@@ -117,6 +117,7 @@ portions: 4
 temps: { preparation: 15, cuisson: 120 }   # minutes ; repos: optionnel
 difficulte: facile          # facile | moyen | difficile
 source: "D'après marmiton.org — recette de lilia1"   # optionnel
+regimes: [cholesterol]      # optionnel : régimes déclarés (liste fermée, voir « Régimes déclarés »)
 ingredients:
   - { ingredient: veau-a-blanquette, qte: 1, unite: kg, precision: "en morceaux" }
   - { ingredient: oignon, qte: 1, unite: "" }
@@ -242,6 +243,30 @@ bases qu'elle utilise (récursivement), n'appartient aux familles `boeuf`, `veau
 fonds de viande ou de volaille, cubes correspondants, fond de veau déshydraté, fumet de poisson,
 sang, saindoux, graisse de canard, anchois…). Une préparation est végétarienne si sa version de
 référence l'est. Le site l'affiche et permet de filtrer ; aucun champ n'est à saisir.
+
+## Régimes déclarés (champ `regimes` d'une version)
+
+Contrairement au végétarien, ces régimes ne se déduisent pas de la seule liste des ingrédients : ils
+dépendent des quantités et du mode de cuisson. Ils se **déclarent** donc sur la version, dans
+`regimes` (liste non vide, sans doublon, valeurs de la liste fermée ci-dessous ; champ absent si
+aucun). Une préparation porte les régimes de sa version de référence. Le site affiche le tag sur la
+fiche, permet de filtrer dans « Cuisiner avec ce que j'ai » et liste les recettes sur
+`/regimes/<slug>/`.
+
+| slug | libellé | critères |
+|---|---|---|
+| `cholesterol` | Adapté au cholestérol | voir ci-dessous |
+
+Critères de `cholesterol` (repères de cuisine, pas un avis médical) — la version, bases comprises :
+- n'utilise ni beurre, ni crème, ni saindoux ou graisse de canard, ni lait de coco, ni charcuterie,
+  ni viande grasse, ni abats ; pas de friture en bain d'huile ;
+- cuisine à l'huile d'olive ou de colza, en quantité mesurée (environ 1 cuillère à soupe par portion
+  au plus) ;
+- ne contient de fromage qu'en assaisonnement (environ 15 g par portion au plus) ; yaourt et lait
+  demi-écrémé sont admis ;
+- au plus un œuf entier par portion ;
+- repose sur des légumes, des fruits, des légumineuses, des céréales, du poisson ou des fruits de mer ;
+  un dessert reste peu sucré (les confiseries et pâtes de fruits ne sont pas taguées).
 
 Affichage d'une quantité :
 - sans unité : `qte < 2` → `nom`, sinon `pluriel` s'il existe (« 1 oignon », « 2 oignons ») ;
@@ -448,6 +473,42 @@ Ajoutés avec les recettes de pommes de terre et de fenouil (18 plats ; la base
 | | salade-de-fenouil-a-l-orange | IT | cru |
 | | bar-au-fenouil | FR | rotir ; poisson entier |
 | | pommes-de-terre-et-fenouil-rotis | FR | rotir |
+
+Soupes de moules (3 plats) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| billy-bi | FR | cuire à la vapeur puis mijoter ; composant liaison crème et jaune |
+| zuppa-di-cozze | IT | mijoter ; moules ouvertes dans la sauce tomate |
+| chowder-aux-moules | US | mijoter ; lard, pommes de terre et lait |
+
+Restes de moules au curry (4 plats, 2 portions, une quinzaine de moules) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| veloute-de-moules-au-curry | FR | mijoter ; lait de coco |
+| tagliatelles-aux-moules-au-curry | FR | pocher les pâtes, sauter les moules |
+| riz-saute-aux-moules-au-curry | FR | sauter ; riz de la veille |
+| tartines-gratinees-aux-moules-au-curry | FR | gratiner |
+
+Recettes d'hiver adaptées au cholestérol (14 plats, toutes taguées `cholesterol`) :
+
+| Thème | slug | origine | lien éprouvé |
+|---|---|---|---|
+| Soupes | veloute-de-butternut-et-patate-douce | FR | substitution du velouté de potimarron ; fond de légumes |
+| | soupe-paysanne | FR | mijoter ; composant fond de légumes |
+| Saumon | saumon-en-papillote | FR | cuire à la vapeur (papillote au four) |
+| | salade-de-pommes-de-terre-au-saumon-fume | FR | pocher ; saumon fumé cru |
+| | parmentier-de-saumon-a-la-patate-douce | FR | gratiner ; saumon poché |
+| Racines | legumes-racines-rotis | FR | substitution du potimarron rôti |
+| | navets-glaces-a-l-orange | FR | mijoter à court mouillement (glacer) |
+| | celeri-remoulade-au-yaourt | FR | substitution du céleri rémoulade |
+| | puree-de-celeri-rave-a-l-huile-d-olive | FR | substitution de la purée de patate douce |
+| | galettes-de-pommes-de-terre-et-celeri-rave | FR | cuire au four |
+| Desserts | salade-de-fruits-d-hiver | FR | cru |
+| | pommes-et-poires-au-four | FR | cuire au four |
+| | banana-bread | US | cuire au four ; levure chimique |
+| | compote-pomme-poire-banane | FR | mijoter |
 
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au

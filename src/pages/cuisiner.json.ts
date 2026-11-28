@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { drapeau, majuscule } from '../lib/format';
 import type { IngredientCuisine, PreparationCuisine } from '../lib/cuisiner';
-import { reseau, titreDe, urlDe, vegetarien } from '../lib/site';
+import { regimes, reseau, titreDe, urlDe, vegetarien } from '../lib/site';
 
 // Données de « cuisiner avec ce que j'ai » : le référentiel et, pour chaque préparation,
 // les ingrédients de sa version de référence et son régime (végétarien ou non).
@@ -34,6 +34,7 @@ export const GET: APIRoute = () => {
       ingredients: lignes.filter((l) => r.noeud(l.vers)?.type === 'ingredient').map((l) => l.vers),
       aPreparer: lignes.filter((l) => r.noeud(l.vers)?.type === 'preparation').map((l) => majuscule(titreDe(l.vers))),
       vegetarien: vegetarien(n.slug) === true,
+      regimes: regimes(n.slug),
     });
   }
   return new Response(JSON.stringify({ ingredients, preparations }), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

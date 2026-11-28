@@ -3,8 +3,9 @@
 import { chargerReseau } from '../../scripts/lib/reseau.mjs';
 import {
   decrireMois, moisDeSaison as moisDeSaisonReseau, preparationVegetarienne, saisonDe as saisonDeReseau,
-  versionVegetarienne,
+  versionVegetarienne, regimesPreparation, regimesVersion,
 } from '../../scripts/lib/derives.mjs';
+import { REGIMES as REGIMES_LISTE } from '../../scripts/lib/listes.mjs';
 import { majuscule, minuscule } from './format';
 
 export type TypeNoeud = 'technique' | 'preparation' | 'version' | 'profil' | 'famille' | 'ingredient';
@@ -517,6 +518,19 @@ export function vegetarien(slug: string): boolean | undefined {
     ? versionVegetarienne(r, slug)
     : preparationVegetarienne(r, slug)));
 }
+
+/** Régimes déclarés (libellés, résumé), voir CONTENU-v2.md « Régimes déclarés ». */
+export const REGIMES: Record<string, { titre: string; court: string; resume: string }> = REGIMES_LISTE;
+
+/** Régimes déclarés d'une préparation (ceux de sa version de référence) ou d'une version. */
+export function regimes(slug: string): string[] {
+  return derive(`regimes:${slug}`, (r) => (r.noeud(slug)?.type === 'version'
+    ? regimesVersion(r, slug)
+    : regimesPreparation(r, slug)));
+}
+
+/** Adresse de la page qui liste les plats d'un régime. */
+export const urlRegime = (regime: string) => url(`regimes/${regime}/`);
 
 /** Saison d'un ingrédient (mois triés) et l'ingrédient qui la porte (lui-même ou un ancêtre). */
 export function saisonDe(slug: string): { mois: number[]; de: string; texte: string } | null {

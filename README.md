@@ -47,7 +47,9 @@ plats, profils, familles) ne s'étendent pas sans décision.
    ingrédient peut porter le `bloc` où il sert ; l'ancienne forme (étapes en chaînes) reste
    acceptée avec un avertissement, `npm run a-convertir` liste ces versions. Une autre version (`<slug>--maison.md`…) prend
    `reference: false` et décrit ses `ecarts`. Le `statut` (`a-relire`, `relu-agent`,
-   `relu-mathieu`) alimente la page « À relire ».
+   `relu-mathieu`) alimente la page « À relire ». Le champ facultatif `regimes: [cholesterol]`
+   pose le tag « Adapté au cholestérol » (critères dans CONTENU-v2.md), qui se filtre dans
+   « Cuisiner avec ce que j'ai » et se liste sur `/regimes/cholesterol/`.
 3. **Les ingrédients manquants** vont dans le référentiel `src/content/ingredients/<famille>.yaml`
    (`nom`, `pluriel`, `parent`, `synonymes`, `techniques`, `substituts`, `placard`, `elision`,
    `masse`, `saison`) : c'est lui qui accorde l'affichage (« 2 gousses d'ail », « 1 kg de dinde »).

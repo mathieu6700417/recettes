@@ -2,7 +2,7 @@
 // section « Validation » et listes fermées). Ajoute les messages dans fichier.erreurs /
 // fichier.avertissements ; les messages qui ne relèvent d'aucun fichier vont dans `global`.
 import {
-  SLUG, PAYS, NATURES, ROLES, STATUTS, DIFFICULTES, UNITES,
+  SLUG, PAYS, NATURES, ROLES, STATUTS, DIFFICULTES, UNITES, REGIMES,
   MUTATION_MAX, MUTATION_AVERT, MERES_MAX,
   TECHNIQUES, BASES, PLATS, PROFILS, FAMILLES,
 } from './listes.mjs';
@@ -292,7 +292,7 @@ export function validerReseau(r) {
     if (!m || !SLUG.test(m[1]) || !SLUG.test(m[2])) E(f, `nom de fichier invalide : ${q(f.slug)}, attendu <preparation>--<version> (deux slugs)`);
     const d = f.data;
     if (!d) continue;
-    cles(f, d, ['preparation', 'titre', 'reference', 'ecarts', 'statut', 'portions', 'temps', 'difficulte', 'source', 'ingredients', 'etapes']);
+    cles(f, d, ['preparation', 'titre', 'reference', 'ecarts', 'statut', 'portions', 'temps', 'difficulte', 'source', 'regimes', 'ingredients', 'etapes']);
     if (absent(d.preparation)) E(f, 'preparation : slug de la préparation requis');
     else {
       ref(f, d.preparation, ['preparation'], 'preparation');
@@ -315,6 +315,13 @@ export function validerReseau(r) {
     }
     if (!DIFFICULTES.includes(d.difficulte)) E(f, `difficulte : valeur inconnue ${absent(d.difficulte) ? '(absente)' : val(d.difficulte)}, attendu ${enum_(DIFFICULTES)}`);
     chaineOpt(f, d, 'source');
+    if (d.regimes !== undefined) {
+      if (!Array.isArray(d.regimes) || d.regimes.length === 0) E(f, 'regimes : liste non vide requise (ou champ absent)');
+      else {
+        for (const x of d.regimes) if (!Object.hasOwn(REGIMES, x)) E(f, `regimes : valeur inconnue ${val(x)}, attendu ${enum_(Object.keys(REGIMES))}`);
+        if (new Set(d.regimes).size !== d.regimes.length) E(f, 'regimes : doublon');
+      }
+    }
 
     if (!Array.isArray(d.ingredients) || d.ingredients.length === 0) E(f, 'ingredients : liste non vide requise');
     else d.ingredients.forEach((x, i) => {

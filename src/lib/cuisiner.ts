@@ -34,6 +34,8 @@ export interface PreparationCuisine {
   aPreparer?: string[];
   /** version de référence végétarienne, bases comprises (dérivé au build) */
   vegetarien?: boolean;
+  /** régimes déclarés sur la version de référence (ex. « cholesterol ») */
+  regimes?: string[];
 }
 
 export interface Correspondance {
@@ -163,7 +165,8 @@ export function repartir(resultats: Resultat[]): { plats: Resultat[]; bases: Res
   };
 }
 
-/** Ne garde que les préparations végétariennes si le filtre est actif. */
-export function filtrerRegime(preparations: PreparationCuisine[], vegetarienSeulement: boolean): PreparationCuisine[] {
-  return vegetarienSeulement ? preparations.filter((p) => p.vegetarien === true) : preparations;
+/** Ne garde que les préparations végétariennes (si le filtre est actif) et portant tous les régimes demandés. */
+export function filtrerRegime(preparations: PreparationCuisine[], vegetarienSeulement: boolean, regimes: string[] = []): PreparationCuisine[] {
+  return preparations.filter((p) => (!vegetarienSeulement || p.vegetarien === true)
+    && regimes.every((x) => p.regimes?.includes(x)));
 }

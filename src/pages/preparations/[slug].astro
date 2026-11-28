@@ -6,7 +6,7 @@ import Ref from '../../components/Ref.astro';
 import Versions from '../../components/Versions.astro';
 import { drapeau, nomPays } from '../../lib/format';
 import { jsonPourScript, recetteJsonLd } from '../../lib/jsonld';
-import { ROLES, ascendance, cousinsDe, nomCourant, reseau, suffixeVersion, titreDe, urlDe, usagesDe, vegetarien, versionReference } from '../../lib/site';
+import { ROLES, ascendance, cousinsDe, nomCourant, reseau, suffixeVersion, titreDe, urlDe, usagesDe, vegetarien, versionReference, regimes, REGIMES, urlRegime } from '../../lib/site';
 
 export function getStaticPaths() {
   return reseau().parType('preparation').map((n) => ({ params: { slug: n.slug } }));
@@ -50,6 +50,8 @@ const jsonld = ref ? jsonPourScript(recetteJsonLd({
   portions: ref.portions, temps: ref.temps, ingredients: lignesRef, etapes: ref.etapes,
   vegetarien: estVegetarien, url: new URL(Astro.url.pathname, Astro.site).href,
 })) : null;
+
+const sesRegimes = regimes(slug).filter((x) => REGIMES[x]);
 ---
 <Base titre={d.titre} courant={slug} description={d.resume} type="article">
   {jsonld && <script type="application/ld+json" set:html={jsonld} />}
@@ -58,7 +60,12 @@ const jsonld = ref ? jsonPourScript(recetteJsonLd({
       <p class="type-noeud">{nature}{d.origine && <> · <span class="drapeau" aria-hidden="true">{drapeau(d.origine)}</span> {nomPays(d.origine)}</>}</p>
       <h1>{d.titre}</h1>
       <p class="resume">{d.resume}</p>
-      {estVegetarien && <p class="regime"><span class="badge badge-vegetarien" title="Aucun ingrédient carné dans la recette de référence, bases comprises">Végétarien</span></p>}
+      {(estVegetarien || sesRegimes.length > 0) && (
+        <p class="regime">
+          {estVegetarien && <span class="badge badge-vegetarien" title="Aucun ingrédient carné dans la recette de référence, bases comprises">Végétarien</span>}
+          {sesRegimes.map((x) => <>{' '}<a class="badge badge-regime" href={urlRegime(x)} title={REGIMES[x].resume}>{REGIMES[x].titre}</a></>)}
+        </p>
+      )}
     </header>
 
     {aParents && (

@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 20, cuisson: 0, repos: 15 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: poisson-blanc, qte: 600, unite: g, precision: "filet très frais, sans arêtes, congelé 24 h à −20 °C puis décongelé" }
   - { ingredient: citron-vert, qte: 8, unite: "", precision: "le jus, environ 20 cl", bloc: mariner-a-l-acide }
