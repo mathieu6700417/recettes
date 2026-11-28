@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 8
 temps: { preparation: 15, cuisson: 50 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: banane, qte: 3, unite: "", precision: "très mûres, environ 300 g de chair" }
   - { ingredient: farine, qte: 200, unite: "g" }

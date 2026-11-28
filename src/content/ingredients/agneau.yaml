@@ -1,4 +1,5 @@
 titre: Agneau
+cholesterol: limiter
 ingredients:
   - { slug: agneau-a-braiser, nom: "agneau à braiser", synonymes: ["agneau pour navarin", "agneau à ragoût", "épaule et collier d'agneau"], techniques: [braiser, ragout, mijoter] }
   - { slug: epaule-d-agneau, parent: agneau-a-braiser, nom: "épaule d'agneau", techniques: [braiser, ragout, mijoter, rotir] }

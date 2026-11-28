@@ -1,11 +1,12 @@
 ---
 // Les versions d'une préparation, en onglets (la référence d'abord). Chaque panneau porte
-// l'ancre #version-<suffixe>, ses portions ajustables, le mode cuisine et l'impression.
+// l'ancre #version-<suffixe>, ses portions ajustables, et le mode cuisine (l'impression est lancée depuis l'en-tête de la page).
 import { getEntry, render } from 'astro:content';
 import { duree, majuscule } from '../lib/format';
 import { partiesLigne } from '../lib/quantites';
-import { DIFFICULTES, ROLES, STATUTS, nomCourant, reseau, suffixeVersion, titreDe, urlDe, vegetarien, type Noeud } from '../lib/site';
+import { DIFFICULTES, ROLES, STATUTS, nomCourant, reseau, suffixeVersion, titreDe, urlDe, urlReperesCholesterol, vegetarien, type Noeud } from '../lib/site';
 import { decrireBloc, segmenter } from '../../scripts/lib/blocs.mjs';
+import { niveauIngredient } from '../../scripts/lib/cholesterol.mjs';
 import LigneIngredient from './LigneIngredient.astro';
 
 interface Props { preparation: string }
@@ -17,6 +18,7 @@ const onglets = versions.length > 1;
 interface Ligne {
   qte: number | null; unite: string; nom: string; pluriel?: string; elision?: boolean; masse?: string;
   href?: string; precision?: string; quantite: string; liaison: string; affiche: string;
+  niveau?: 'privilegier' | 'limiter' | 'eviter';
 }
 async function preparer(v: Noeud) {
   const d = v.data;
@@ -36,6 +38,8 @@ async function preparer(v: Noeud) {
     const ligne: Ligne = {
       ...base, href: n ? urlDe(slug) : undefined, precision: l.precision,
       quantite: p.quantite, liaison: p.liaison, affiche: base.qte === null ? majuscule(p.nom) : p.nom,
+      // Niveau « cholestérol » (hérité du parent puis de la famille) ; rien pour une préparation ou un ingrédient neutre.
+      niveau: l.ingredient ? niveauIngredient(r, l.ingredient)?.niveau : undefined,
     };
     toutes.push(ligne);
     const g = l.groupe ?? null;
@@ -48,7 +52,25 @@ async function preparer(v: Noeud) {
   // Régime affiché seulement s'il diffère de celui de la référence (ex. version maison aux lardons).
   const veg = vegetarien(v.slug);
   const regime = d.reference !== true && veg !== vegetarienRef ? (veg ? 'Végétarien' : 'Non végétarien') : null;
-  return { v, d, suffixe: suffixeVersion(v.slug), groupes, toutes, briques: briquesDe(d, toutes), corps, regime };
+  const briques = briquesDe(d, toutes);
+  const classes = toutes.some((l) => l.niveau);
+  return { v, d, classes, suffixe: suffixeVersion(v.slug), groupes, toutes, briques, corps, regime, fiche: ficheDe(d, toutes, briques) };
+}
+
+// Fiche imprimée : ingrédients à plat et étapes numérotées en continu (blocs ou ancienne structure).
+// `longueur` (caractères) fait basculer les recettes les plus denses en impression compacte.
+function ficheDe(d: Record<string, any>, toutes: Ligne[], briques: ReturnType<typeof briquesDe>) {
+  let lignes: Ligne[]; let etapes: string[];
+  if (briques) {
+    lignes = [...briques.transversaux, ...briques.blocs.flatMap((b) => b.lignes)];
+    for (const l of toutes) if (!lignes.includes(l)) lignes.push(l);
+    etapes = briques.blocs.flatMap((b) => b.etapes);
+  } else {
+    lignes = toutes;
+    etapes = d.etapes ?? [];
+  }
+  const longueur = lignes.length * 40 + etapes.reduce((n, e) => n + e.length + 40, 0);
+  return { lignes, etapes, longueur };
 }
 
 // Recette en blocs (étapes rattachées aux briques) ; null pour une version à l'ancienne forme.
@@ -72,6 +94,8 @@ function briquesDe(d: Record<string, any>, toutes: Ligne[]) {
   const chaine = s.briques.map((slug) => ({ slug, titre: nomCourant(slug), teinte: r.noeud(slug)?.type === 'technique' ? 't-cuisson' : 't-composant' }));
   return { blocs, chaine, transversaux: s.transversaux.map((i) => toutes[i]) };
 }
+// Au-delà (blanquette, vol-au-vent, éclairs…), la fiche passe en impression compacte pour tenir sur une page A4.
+const SEUIL_LONG = 2200;
 const titrePlat = titreDe(preparation);
 const nbBriques = (n: number) => `${n} brique${n > 1 ? 's' : ''}`;
 const vegetarienRef = versions[0] ? vegetarien(versions[0].slug) : undefined;
@@ -90,7 +114,7 @@ const personnes = (n: number) => `${n} personne${n > 1 ? 's' : ''}`;
     </div>
   )}
   {panneaux.length === 0 && <p class="vide">Pas encore de version chiffrée.</p>}
-  {panneaux.map(({ v, d, suffixe, groupes, toutes, briques, corps: Corps, regime }, i) => (
+  {panneaux.map(({ v, d, classes, suffixe, groupes, toutes, briques, corps: Corps, regime, fiche }, i) => (
     <section class="panneau-version recette" id={`version-${suffixe}`} data-portions={d.portions}
       role={onglets ? 'tabpanel' : undefined} aria-labelledby={onglets ? `onglet-${suffixe}` : undefined}
       hidden={onglets && i > 0}>
@@ -117,7 +141,6 @@ const personnes = (n: number) => `${n} personne${n > 1 ? 's' : ''}`;
           <button type="button" class="plus" aria-label="Une personne de plus">+</button>
         </div>
         <button type="button" class="bouton entrer-cuisine">Mode cuisine</button>
-        <button type="button" class="bouton imprimer">Imprimer</button>
       </div>
 
       {briques ? (
@@ -130,6 +153,15 @@ const personnes = (n: number) => `${n} personne${n > 1 ? 's' : ''}`;
               </span>
             )}
           </p>
+
+          {classes && (
+            <p class="legende-chol ecran-seul">
+              <span class="pastille-chol privilegier" aria-hidden="true">✓</span>Privilégiez
+              <span class="pastille-chol limiter" aria-hidden="true">!</span>Limitez
+              <span class="pastille-chol eviter" aria-hidden="true">✕</span>Limitez fortement
+              <span class="legende-lien">— <a href={urlReperesCholesterol()}>repères cholestérol</a></span>
+            </p>
+          )}
 
           {briques.transversaux.length > 0 && (
             <section class="pour-tout" aria-labelledby={`tout-${suffixe}`}>
@@ -169,6 +201,14 @@ const personnes = (n: number) => `${n} personne${n > 1 ? 's' : ''}`;
         <div class="grille">
           <section class="ingredients" aria-labelledby={`ing-${suffixe}`}>
             <h4 id={`ing-${suffixe}`} class="titre-section">Ingrédients</h4>
+            {classes && (
+              <p class="legende-chol ecran-seul">
+                <span class="pastille-chol privilegier" aria-hidden="true">✓</span>Privilégiez
+                <span class="pastille-chol limiter" aria-hidden="true">!</span>Limitez
+                <span class="pastille-chol eviter" aria-hidden="true">✕</span>Limitez fortement
+                <span class="legende-lien">— <a href={urlReperesCholesterol()}>repères cholestérol</a></span>
+              </p>
+            )}
             {groupes.map((gr) => (
               <>
                 {gr.nom && <h5>{gr.nom}</h5>}
@@ -189,6 +229,17 @@ const personnes = (n: number) => `${n} personne${n > 1 ? 's' : ''}`;
           </section>
         </div>
       )}
+
+      <div class:list={['fiche-impression', { 'impression-longue': fiche.longueur > SEUIL_LONG }]} aria-hidden="true">
+        <section class="imp-ingredients">
+          <h4 class="imp-titre">Ingrédients</h4>
+          <ul>{fiche.lignes.map((l) => <LigneIngredient l={l} />)}</ul>
+        </section>
+        <section class="imp-etapes">
+          <h4 class="imp-titre">Préparation</h4>
+          <ol>{fiche.etapes.map((e) => <li><span class="texte">{e}</span></li>)}</ol>
+        </section>
+      </div>
 
       {Corps && (
         <section class="notes prose" aria-labelledby={`notes-${suffixe}`}>
@@ -267,7 +318,6 @@ const personnes = (n: number) => `${n} personne${n > 1 ? 's' : ''}`;
     moins.addEventListener('click', () => { if (portions > 1) { portions--; maj(); } });
     panneau.querySelector('.plus')!.addEventListener('click', () => { portions++; maj(); });
     maj();
-    panneau.querySelector('.imprimer')!.addEventListener('click', () => window.print());
   });
 
   // ---------- Mode cuisine (écran maintenu allumé) ----------

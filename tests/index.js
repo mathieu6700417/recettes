@@ -9,3 +9,4 @@ import './blocs.test.mjs';
 import './jsonld.test.mjs';
 import './arbre.test.mjs';
 import './graphe-local.test.mjs';
+import './cholesterol.test.mjs';

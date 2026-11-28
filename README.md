@@ -48,11 +48,15 @@ plats, profils, familles) ne s'étendent pas sans décision.
    acceptée avec un avertissement, `npm run a-convertir` liste ces versions. Une autre version (`<slug>--maison.md`…) prend
    `reference: false` et décrit ses `ecarts`. Le `statut` (`a-relire`, `relu-agent`,
    `relu-mathieu`) alimente la page « À relire ». Le champ facultatif `regimes: [cholesterol]`
-   pose le tag « Adapté au cholestérol » (critères dans CONTENU-v2.md), qui se filtre dans
-   « Cuisiner avec ce que j'ai » et se liste sur `/regimes/cholesterol/`.
+   pose le tag « Adapté au cholestérol », qui se filtre dans « Cuisiner avec ce que j'ai » et se
+   liste sur `/regimes/cholesterol/`. Sa règle (aucun ingrédient « à limiter fortement », cuisson
+   grillée, bouillie, vapeur ou neutre, au plus deux ingrédients « à limiter ») est vérifiée : une
+   version taguée non conforme est une erreur, et `npm run cholesterol` liste les recettes
+   éligibles non taguées. Grille et règle : `scripts/lib/cholesterol.mjs`, CONTENU-v2.md, et la
+   page `/regimes/cholesterol/reperes/`.
 3. **Les ingrédients manquants** vont dans le référentiel `src/content/ingredients/<famille>.yaml`
    (`nom`, `pluriel`, `parent`, `synonymes`, `techniques`, `substituts`, `placard`, `elision`,
-   `masse`, `saison`) : c'est lui qui accorde l'affichage (« 2 gousses d'ail », « 1 kg de dinde »).
+   `masse`, `saison`, `cholesterol`) : c'est lui qui accorde l'affichage (« 2 gousses d'ail », « 1 kg de dinde »).
    `saison` (mois de pleine saison, hérité du parent) alimente « De saison ce mois-ci » ; le
    régime végétarien se déduit des ingrédients, sans champ à saisir.
 4. `npm run verifier` jusqu'à zéro erreur, puis contrôle du rendu avec `npm run dev`.
@@ -63,7 +67,7 @@ Le site calcule seul le sens inverse des liens (descendants, cousins, « utilis�
 
 ```
 CONTENU-v2.md                 contrat du format de contenu
-scripts/verifier.mjs          vérificateur (npm run verifier, inutilises, a-convertir)
+scripts/verifier.mjs          vérificateur (npm run verifier, inutilises, a-convertir, cholesterol)
 scripts/migrer-v1.mjs         migration unique de l'ancien format (v1) vers le réseau
 scripts/lib/reseau.mjs        chargement du contenu en graphe typé (vérificateur ET site)
 scripts/lib/valider.mjs       règles de validation ; listes.mjs : listes fermées

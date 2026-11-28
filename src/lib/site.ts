@@ -532,6 +532,14 @@ export function regimes(slug: string): string[] {
 /** Adresse de la page qui liste les plats d'un régime. */
 export const urlRegime = (regime: string) => url(`regimes/${regime}/`);
 
+/** Adresse de la page « Repères cholestérol » (grille de la fiche conseil et règle du tag). */
+export const urlReperesCholesterol = () => url('regimes/cholesterol/reperes/');
+
+/** Repères cholestérol : grille, niveaux, techniques (voir scripts/lib/cholesterol.mjs). */
+export {
+  FICHE, NIVEAUX, LIBELLES_NIVEAUX, TECHNIQUES_CHOLESTEROL, LIMITER_MAX, HUILE_MAX, OEUFS_MAX,
+} from '../../scripts/lib/cholesterol.mjs';
+
 /** Saison d'un ingrédient (mois triés) et l'ingrédient qui la porte (lui-même ou un ancêtre). */
 export function saisonDe(slug: string): { mois: number[]; de: string; texte: string } | null {
   const s = saisonDeReseau(reseau(), slug);

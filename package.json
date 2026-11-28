@@ -12,6 +12,7 @@
     "verifier": "node scripts/verifier.mjs",
     "inutilises": "node scripts/verifier.mjs --inutilises",
     "a-convertir": "node scripts/verifier.mjs --a-convertir",
+    "cholesterol": "node scripts/verifier.mjs --cholesterol",
     "astro": "astro",
     "test": "node --test 'tests/**/*.test.mjs'"
   },

@@ -1,4 +1,5 @@
 titre: Légumes
+cholesterol: privilegier
 ingredients:
   - { slug: carotte, nom: "carotte", pluriel: "carottes", synonymes: ["carottes en rondelles"], saison: [7, 8, 9, 10, 11, 12, 1, 2, 3], techniques: [braiser, mijoter, pocher] }
   - { slug: navet, nom: "navet", pluriel: "navets", saison: [10, 11, 12, 1, 2, 3], techniques: [mijoter, pocher, braiser] }
@@ -46,5 +47,6 @@ ingredients:
   - { slug: chou-rouge, parent: chou, nom: "chou rouge", pluriel: "choux rouges", techniques: [braiser, cru] }
   - { slug: chou-noir, parent: chou, nom: "chou noir", pluriel: "choux noirs", synonymes: ["cavolo nero", "chou palmier"] }
   - { slug: choucroute, nom: "choucroute", synonymes: ["chou fermenté", "choucroute crue"], techniques: [braiser] }
+  - { slug: chou-fleur, nom: "chou-fleur", pluriel: "choux-fleurs", saison: [9, 10, 11, 12, 1, 2, 3, 4], techniques: [mijoter, cuire-a-la-vapeur, cru] }
   - { slug: endive, nom: "endive", pluriel: "endives", synonymes: ["chicon"], saison: [10, 11, 12, 1, 2, 3, 4], techniques: [braiser, cru, gratiner] }
   - { slug: betterave, nom: "betterave", pluriel: "betteraves", synonymes: ["betterave rouge", "betterave crue"], saison: [9, 10, 11, 12, 1, 2, 3], techniques: [mijoter, rotir, cru] }

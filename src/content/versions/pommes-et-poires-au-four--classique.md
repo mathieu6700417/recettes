@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 10, cuisson: 35 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: pomme, qte: 2, unite: "", precision: "coupées en deux, cœur retiré" }
   - { ingredient: poire, qte: 2, unite: "", precision: "fermes, coupées en deux, cœur retiré" }

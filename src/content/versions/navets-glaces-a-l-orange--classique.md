@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 15, cuisson: 25 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: navet, qte: 800, unite: "g", precision: "épluchés, en quartiers" }
   - { ingredient: jus-d-orange, qte: 10, unite: "cl", precision: "le jus d'une orange pressée" }

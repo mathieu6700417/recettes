@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 20, cuisson: 45 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: patate-douce, qte: 600, unite: g, precision: "en dés de 1,5 cm" }
   - { ingredient: haricot-rouge, qte: 400, unite: g, precision: "cuits, égouttés" }

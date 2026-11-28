@@ -8,6 +8,7 @@ temps:
   preparation: 15
   cuisson: 45
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: eau, qte: 2, unite: l, precision: froide }
   - { ingredient: oignon, qte: 2, unite: "" }

@@ -25,6 +25,17 @@
   --lien-neutre: #b5aea6;
   color-scheme: light dark;
 }
+/* Niveaux « cholestérol » : pastille (fond + symbole) des ingrédients, réutilisable ailleurs */
+:root {
+  --chol-privilegier: #2f7a45; --chol-limiter: #c58a00; --chol-eviter: #c0392b;
+  --chol-sur-privilegier: #fff; --chol-sur-limiter: #2b1d00; --chol-sur-eviter: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chol-privilegier: #5fb577; --chol-limiter: #e0b13a; --chol-eviter: #e07066;
+    --chol-sur-privilegier: #0f2417; --chol-sur-limiter: #2b1d00; --chol-sur-eviter: #2e0d0a;
+  }
+}
 @media (prefers-color-scheme: dark) {
   :root {
     --fond: #181716;
@@ -440,6 +451,21 @@ h5 { font-size: 0.85rem; font-weight: 600; margin: 1rem 0 0.3rem; color: var(--t
   .ingredients { flex: none; width: 100%; }
 }
 
+/* ---------- Pastilles cholestérol (écran seulement) ---------- */
+.pastille-chol {
+  display: inline-grid; place-items: center; width: 0.95rem; height: 0.95rem; border-radius: 50%; flex: none;
+  margin-right: 0.4rem; vertical-align: 0.08em; font-size: 0.6rem; font-weight: 700; line-height: 1; cursor: help;
+  background: var(--p); color: var(--s);
+}
+.pastille-chol.privilegier { --p: var(--chol-privilegier); --s: var(--chol-sur-privilegier); }
+.pastille-chol.limiter { --p: var(--chol-limiter); --s: var(--chol-sur-limiter); }
+.pastille-chol.eviter { --p: var(--chol-eviter); --s: var(--chol-sur-eviter); }
+.legende-chol { margin: 0.6rem 0 1.2rem; font-size: 0.8rem; color: var(--texte-pale); }
+.legende-chol .pastille-chol { cursor: default; margin: 0 0.25rem 0 0.8rem; }
+.legende-chol .pastille-chol:first-child { margin-left: 0; }
+.legende-chol .legende-lien { margin-left: 0.5rem; }
+body.cuisine .pastille-chol, body.cuisine .legende-chol { display: none; }
+
 /* ---------- Mode cuisine ---------- */
 body.cuisine { font-size: 1.3rem; }
 body.cuisine .page { display: block; }
@@ -464,54 +490,60 @@ body.cuisine .sortir-cuisine {
 }
 body.cuisine .sortir-cuisine:hover { color: var(--fond); filter: brightness(1.08); }
 
-/* ---------- Impression A4 (style de la fiche blanquette-de-veau.html) ---------- */
+.titre-ligne { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.titre-ligne h1 { min-width: 0; }
+.titre-ligne .imprimer { flex: none; font-size: 0.8rem; padding: 0.25rem 0.8rem; color: var(--texte-doux); }
+
+.fiche-impression { display: none; }
+
+/* ---------- Impression : une fiche recette sur une page A4 (version affichée uniquement) ----------
+   Titre, ligne meta, puis deux colonnes : ingrédients à plat / étapes numérotées en continu
+   (copie `.fiche-impression` de chaque version ; l'écran et les blocs sont masqués). */
 @media print {
-  @page { size: A4; margin: 22mm 20mm; }
-  :root {
-    --fond: #fff; --texte: #222; --texte-doux: #555; --texte-pale: #888; --trait: #ddd; --trait-leger: #eee; --accent: #222;
+  @page {
+    size: A4; margin: 16mm 16mm 16mm;
+    @bottom-center { content: "Généalogie des recettes"; font: 7pt "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 1pt; text-transform: uppercase; color: #777; }
   }
-  body, body.cuisine { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #222; font-size: 11pt; line-height: 1.5; background: #fff; }
+  :root {
+    --fond: #fff; --texte: #111; --texte-doux: #333; --texte-pale: #888; --trait: #ddd; --trait-leger: #eee; --accent: #111;
+    --corps: 11.5pt; --interligne: 1.5; --ecart-etape: 9pt; --gouttiere: 20pt;
+  }
+  html, body, body.cuisine { background: #fff; color: #111; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.4; }
   .page { display: block; }
-  .lateral, .outils, .sortir-cuisine, .evitement, .ecran-seul, .coche, .graphe-local, .bas, .onglets,
-  .principe, .histoire, .titre-versions, .type-noeud, .statut, .resume { display: none !important; }
+  .lateral, .outils, .sortir-cuisine, .evitement, .ecran-seul, .coche, .graphe-local, .haut, .bas, .onglets, .imprimer,
+  .principe, .histoire, .titre-versions, .statut, .arbre, .recherche,
+  .type-noeud, .resume, .regime, .ecarts, .briques, .grille, .pastille-chol, .legende-chol { display: none !important; }
   .fiche, body.cuisine .fiche { display: block; }
-  .haut, body.cuisine .haut { display: block !important; font-size: 8pt; color: #999; margin: 0 0 14pt; padding-bottom: 10pt; border-bottom: 0.5pt solid #ddd; }
-  .groupe-liens { border: 0; padding: 0; margin: 0 0 2pt; display: flex; gap: 6pt; }
-  .groupe-liens .titre-groupe { font-size: 7pt; color: #aaa; margin: 0; min-width: 0; }
-  .liens { display: inline; }
-  .liens li { display: inline; padding: 0; }
-  .liens li + li::before { content: " · "; }
-  .liens .fil-mutation, .liens .echanges { display: inline; font-size: 8pt; color: #999; margin-left: 3pt; }
-  .role { border: 0; padding: 0; font-size: 7pt; }
-  .titre-version, .js .avec-onglets .titre-version { display: block; font-size: 10pt; color: #666; margin: 0 0 2pt; }
-  .titre-section { font-size: 9pt; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5pt; color: #999; margin: 0 0 10pt; }
-  .ecarts { font-size: 8.5pt; color: #888; margin: 0 0 8pt; }
-  .lien-discret { text-decoration: none; }
   .contenu { padding: 0; max-width: none; }
-  a { color: inherit; text-decoration: none; }
-  h1, body.cuisine h1 { font-weight: 300; font-size: 28pt; margin: 0 0 4pt; letter-spacing: -0.5pt; }
-  h1 .drapeau { font-size: 18pt; }
-  .meta { color: #888; font-size: 9.5pt; margin: 0 0 6pt; padding-bottom: 0; border-bottom: 0; }
-  .meta span + span::before { margin: 0 8pt; }
-  .fil-mutation, .fleche { color: #999; }
-  h2 { font-size: 9pt; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5pt; color: #999; margin: 0 0 10pt; }
-  .grille h2 { margin-top: 0; }
-  h5 { font-size: 9pt; color: #666; margin: 8pt 0 2pt; }
-  .grille { display: flex; flex-direction: row; gap: 28pt; }
-  .ingredients { flex: 0 0 36%; }
-  .ingredients li { padding: 3pt 0; border-bottom: 0.5pt solid #eee; }
-  .ingredients .q { font-weight: 400; }
-  .etapes li, body.cuisine .etapes li { padding-left: 22pt; margin-bottom: 10pt; break-inside: avoid; }
-  .etapes li::before, .etapes-bloc li::before { color: #bbb; }
-  .etapes-bloc li { padding-left: 22pt; margin-bottom: 8pt; break-inside: avoid; }
-  .bloc { break-inside: avoid; margin-bottom: 12pt; }
-  .num-bloc { border-color: #999; color: #666; }
-  .formule-titre { font-size: 9pt; color: #999; }
-  .tous-ingredients { display: none; }
-  li .texte { text-decoration: none !important; color: inherit !important; }
-  .notes { font-size: 9.5pt; color: #555; margin-top: 14pt; break-inside: avoid; }
-  .notes h2 { margin-top: 0; }
+  a, .lien-discret { color: inherit; text-decoration: none; }
+  a[href]::after { content: none !important; }
+  .titre-ligne { display: block; }
+  .fiche-entete { padding: 0; margin: 0; border: 0; }
+  h1, body.cuisine h1 { font-weight: 300; font-size: 28pt; line-height: 1.15; letter-spacing: -0.4pt; margin: 0 0 5pt; color: #000; }
+  h1 .drapeau { display: none; }
+  .titre-version, .js .avec-onglets .titre-version { display: none; }
+  .avec-onglets .titre-version, .js .avec-onglets .titre-version { display: block; font-size: 9.5pt; font-weight: 400; color: #888; margin: 0 0 2pt; }
+  .meta { color: #888; font-size: 10pt; margin: 0 0 14pt; padding: 0 0 12pt; border-bottom: 0.5pt solid #ccc; }
+  .meta span + span::before { margin: 0 7pt; }
+
+  .fiche-impression { display: grid; grid-template-columns: 35% minmax(0, 1fr); gap: 0 var(--gouttiere); font-size: var(--corps); line-height: var(--interligne); }
+  .fiche-impression ul, .fiche-impression ol { list-style: none; margin: 0; padding: 0; }
+  .imp-titre { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2pt; color: #888; margin: 0 0 12pt; }
+  .imp-ingredients li { padding: 4.5pt 0; border-bottom: 0.5pt solid #e8e8e8; line-height: 1.3; }
+  .imp-ingredients .q { font-weight: 400; }
+  .imp-etapes ol { counter-reset: imp; }
+  .imp-etapes li { counter-increment: imp; position: relative; padding-left: 22pt; margin: 0 0 var(--ecart-etape); break-inside: avoid; }
+  .imp-etapes li::before { content: counter(imp); position: absolute; left: 0; top: 0; color: #aaa; font-size: 0.85em; }
+  .imp-etapes .texte, .imp-ingredients .texte { text-decoration: none !important; color: inherit !important; }
+
+  /* Recettes denses : corps réduit pour tenir sur une page */
+  .impression-longue { --corps: 10.5pt; --interligne: 1.42; --ecart-etape: 6.5pt; --gouttiere: 18pt; }
+  .impression-longue .imp-ingredients li { padding: 2.5pt 0; }
+  .impression-longue .imp-titre { margin-bottom: 8pt; }
+
+  .notes { display: block; font-size: 7.5pt; color: #666; margin-top: 10pt; break-inside: avoid; }
+  .notes .titre-section { display: none; }
+  .notes p { margin: 0 0 2pt; }
+  .source { font-size: 7.5pt; color: #888; margin: 3pt 0 0; }
   body.cuisine .notes, body.cuisine .source { display: block; }
-  .source { font-size: 8pt; color: #bbb; margin-top: 18pt; }
-  .arbre, .recherche { display: none; }
 }

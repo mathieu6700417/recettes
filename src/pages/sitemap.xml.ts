@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { reseau, url } from '../lib/site';
+import { REGIMES, reseau, url } from '../lib/site';
 
 const echapper = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -14,6 +14,8 @@ export const GET: APIRoute = ({ site }) => {
     ...r.parType('profil').map((n) => `profils/${n.slug}/`),
     ...[...r.parType('famille'), ...r.parType('ingredient')].map((n) => `ingredients/${n.slug}/`),
     'cuisiner/',
+    ...Object.keys(REGIMES).map((slug) => `regimes/${slug}/`),
+    'regimes/cholesterol/reperes/',
     'plan/',
   ];
   const locs = chemins.map((c) => new URL(url(c), site).href);

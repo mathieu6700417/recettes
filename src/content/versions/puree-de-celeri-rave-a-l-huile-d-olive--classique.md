@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 15, cuisson: 25 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: celeri-rave, qte: 600, unite: "g", precision: "épluché, en dés de 2 cm" }
   - { ingredient: pomme-de-terre-farineuse, qte: 300, unite: "g", precision: "épluchées, en morceaux de 3 cm" }

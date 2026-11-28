@@ -1,4 +1,5 @@
 titre: Gibier
+cholesterol: limiter
 ingredients:
   - { slug: gibier-a-poil, nom: "gibier à poil", techniques: [braiser, ragout, rotir] }
   - { slug: lievre, parent: gibier-a-poil, nom: "lièvre", pluriel: "lièvres", masse: singulier, techniques: [braiser, ragout, rotir] }
@@ -10,4 +11,4 @@ ingredients:
   - { slug: faisan, parent: gibier-a-plume, nom: "faisan", pluriel: "faisans", masse: singulier, techniques: [rotir, braiser] }
   - { slug: perdrix, parent: gibier-a-plume, nom: "perdrix", pluriel: "perdrix", techniques: [rotir, braiser] }
   - { slug: pigeon, parent: gibier-a-plume, nom: "pigeon", pluriel: "pigeons", masse: singulier, techniques: [rotir, poeler] }
-  - { slug: sang-de-lievre, nom: "sang de lièvre", synonymes: ["sang de gibier"] }
+  - { slug: sang-de-lievre, nom: "sang de lièvre", synonymes: ["sang de gibier"], cholesterol: eviter }

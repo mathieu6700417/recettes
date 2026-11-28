@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { drapeau, pluriel } from '../../lib/format';
-import { REGIMES, regimes, reseau, urlDe, vegetarien } from '../../lib/site';
+import { REGIMES, regimes, reseau, urlDe, urlReperesCholesterol, vegetarien } from '../../lib/site';
 
 export function getStaticPaths() {
   return Object.keys(REGIMES).map((slug) => ({ params: { slug } }));
@@ -20,8 +20,11 @@ const bases = preps.filter((n) => n.data.nature === 'base');
   <article class="page-regime">
     <h1>{regime.titre}</h1>
     <p class="resume">{regime.resume}</p>
-    <p class="note">Le tag est posé à la main sur la recette de référence, d'après ses ingrédients et ses quantités.
+    <p class="note">Le tag est posé à la main sur la recette de référence ; ses critères sont vérifiés automatiquement.
       Ce sont des repères généraux de cuisine : un régime prescrit par un médecin ou un diététicien passe avant.</p>
+    {slug === 'cholesterol' && (
+      <p class="lien-reperes"><a href={urlReperesCholesterol()}>Repères cholestérol</a> : la grille de la fiche conseil, les cuissons et la règle exacte du tag.</p>
+    )}
     <p class="meta"><span>{pluriel(plats.length, 'plat')}</span>{bases.length > 0 && <span>{pluriel(bases.length, 'base')}</span>}</p>
     <label class="filtre-regime"><input type="checkbox" id="vegetarien-seulement" /> Végétarien seulement</label>
     <ul class="liste-regime" id="liste-regime">

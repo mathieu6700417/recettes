@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 25, cuisson: 40 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: patate-douce, qte: 800, unite: "g", precision: "pelées, en morceaux de 3 cm", groupe: "Purée" }
   - { ingredient: huile-d-olive, qte: 2, unite: "c. à soupe", groupe: "Purée" }

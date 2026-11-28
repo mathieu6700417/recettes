@@ -189,8 +189,8 @@ import { validerReseau } from '../scripts/lib/valider.mjs';
 test('régimes déclarés : lus sur la version, hérités de la version de référence', () => {
   const ici = path.dirname(fileURLToPath(import.meta.url));
   const r = chargerReseau(path.join(ici, '..', 'src', 'content'));
-  assert.deepEqual(regimesVersion(r, 'ratatouille--classique'), ['cholesterol']);
-  assert.deepEqual(regimesPreparation(r, 'ratatouille'), ['cholesterol']);
+  assert.deepEqual(regimesVersion(r, 'soupe-paysanne--classique'), ['cholesterol']);
+  assert.deepEqual(regimesPreparation(r, 'soupe-paysanne'), ['cholesterol']);
   assert.deepEqual(regimesPreparation(r, 'quiche-lorraine'), []);
   assert.deepEqual(regimesPreparation(r, 'inconnue'), []);
 });

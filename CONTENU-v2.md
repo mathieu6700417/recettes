@@ -228,6 +228,14 @@ Champs : `slug`, `nom` (singulier) obligatoires ; `pluriel`, `parent`, `synonyme
 `masse` (`singulier` : pour un ingrédient comptable qui reste au singulier après une unité de
 poids ou de volume — « 1 kg de dinde », « 150 g de yaourt », « 600 g de poisson blanc ») optionnels.
 
+`cholesterol` (optionnel) : `privilegier`, `limiter` ou `eviter` — le niveau de l'ingrédient dans la
+grille de la fiche conseil (« Privilégiez », « Limitez », « Limitez fortement »). Absent, il est
+**hérité du parent**, puis de la **famille** : un fichier de famille peut porter `cholesterol:` à
+côté de `titre:` (ex. `legumes.yaml` : `privilegier`, `laitiers.yaml` : `eviter`), et les exceptions
+se posent sur l'ingrédient (`lait: limiter`, `lait-entier: eviter`, `yaourt: limiter`). Un ingrédient
+sans classement (sel, épices, herbes, eau, alcools, bouillons, levures…) est **neutre**. Classer au
+plus haut niveau possible, puis les exceptions.
+
 `saison` (optionnel) : liste des mois de pleine saison en France métropolitaine, entiers de 1 à 12,
 sans doublon (`saison: [9, 10, 11, 12, 1]`). Réservé aux produits frais (légumes, fruits, herbes,
 aromates frais). Un enfant sans `saison` hérite de celle de son parent. Le site en tire « de saison
@@ -257,16 +265,40 @@ fiche, permet de filtrer dans « Cuisiner avec ce que j'ai » et liste les recet
 |---|---|---|
 | `cholesterol` | Adapté au cholestérol | voir ci-dessous |
 
-Critères de `cholesterol` (repères de cuisine, pas un avis médical) — la version, bases comprises :
-- n'utilise ni beurre, ni crème, ni saindoux ou graisse de canard, ni lait de coco, ni charcuterie,
-  ni viande grasse, ni abats ; pas de friture en bain d'huile ;
-- cuisine à l'huile d'olive ou de colza, en quantité mesurée (environ 1 cuillère à soupe par portion
-  au plus) ;
-- ne contient de fromage qu'en assaisonnement (environ 15 g par portion au plus) ; yaourt et lait
-  demi-écrémé sont admis ;
-- au plus un œuf entier par portion ;
-- repose sur des légumes, des fruits, des légumineuses, des céréales, du poisson ou des fruits de mer ;
-  un dessert reste peu sucré (les confiseries et pâtes de fruits ne sont pas taguées).
+Critères de `cholesterol` (repères de cuisine d'après la fiche conseil « Comprendre et traiter la
+dyslipidémie », pas un avis médical). La grille de la fiche, le classement des techniques et la
+règle sont codés une seule fois dans `scripts/lib/cholesterol.mjs` (utilisé par le vérificateur, le
+site et les tests) ; la page `/regimes/cholesterol/reperes/` les présente. Une version taguée doit,
+**bases comprises** (préparations citées comme ingrédient : leur version de référence, récursivement) :
+1. ne contenir **aucun ingrédient `eviter`** (« Limitez fortement » : beurre, crème, fromages,
+   lait entier, charcuterie, abats, lait et noix de coco, saindoux, graisse de canard…) ;
+2. n'utiliser **aucune cuisson `limiter` ni `eviter`** (rôtir, sauter, poêler, braiser, ragoût ;
+   frire, confire) : seules les cuissons `privilegier` (grillé, bouilli, vapeur) et les techniques
+   neutres (sans cuisson, four sans matière grasse, gratiner, cuire en remuant…) sont admises ;
+3. contenir **au plus deux ingrédients `limiter` distincts** (« Limitez » : huiles, pomme de terre,
+   riz, pâtes, pain, farine, sucre, miel, chocolat, œufs, lait demi-écrémé, yaourt, viandes rouges,
+   fruits de mer, fruits secs, noix et graines, jus de fruits…), comptés par slug d'ingrédient après
+   héritage (huile d'olive et huile neutre comptent pour deux) ;
+4. garder des quantités mesurées, sur les lignes chiffrées de la version : au plus **1 cuillère à
+   soupe d'huile** (1 c. à soupe = 3 c. à café = 15 ml) et **un œuf** (entier ou jaune) **par portion**.
+
+Les cuissons d'une version sont les blocs « technique » de ses étapes ; pour la version de
+référence, on y ajoute les liens `cuisson` de la préparation ; une autre version sans bloc technique
+(ancienne forme) prend les liens `cuisson` de la préparation. Une version taguée qui viole la règle
+est une **erreur** du vérificateur (un message par écart). `npm run cholesterol` liste les versions
+éligibles non taguées et celles à un seul écart. Le tag reste posé **à la main**, seulement sur un
+plat qu'on conseillerait vraiment (pas une sauce seule, pas un dessert très sucré, pas un plat de
+viande grasse) : la règle est une condition nécessaire, pas suffisante. Limite connue : les quantités
+(huile, œufs) des bases ne sont pas mesurées, seulement leurs ingrédients.
+
+Classement des techniques (`TECHNIQUES_CHOLESTEROL`) :
+
+| niveau | techniques | raison |
+|---|---|---|
+| `privilegier` | pocher, mijoter, cuisson-au-blanc, cuire-a-la-vapeur, griller (et la racine chaleur-humide) | bouilli, vapeur, grillé |
+| `limiter` | rotir, sauter, poeler, braiser, ragout | rôti, sauté ; braiser et le ragoût commencent par saisir dans la matière grasse |
+| `eviter` | frire, confire | frit ; confit = très longue cuisson dans la graisse (ou le sucre) |
+| neutre | cuire-au-four, cuire-au-bain-marie, gratiner, cuire-en-remuant, cuire-a-la-nappe, epaissir-a-l-amidon, dessecher, et tout `sans-chaleur` (cru, émulsion, cuissons chimiques) | n'apportent pas de graisse par elles-mêmes : la recette se juge sur ses ingrédients |
 
 Affichage d'une quantité :
 - sans unité : `qte < 2` → `nom`, sinon `pluriel` s'il existe (« 1 oignon », « 2 oignons ») ;
@@ -286,13 +318,16 @@ rôle, statut, difficulté, unité), slugs référencés existants et du bon typ
 tout le réseau, listes fermées respectées, mutation ≤ 60 caractères, pas de cycle (techniques,
 composants, substitutions, profils, ingrédients), exactement une version de référence par
 préparation, `ecarts` présent ssi non référence, 0 à 2 mères, `echanges` non vide, recette en
-blocs (forme des étapes, `bloc` valide, `bloc` d'ingrédient porté par une étape, pas de `groupe`).
+blocs (forme des étapes, `bloc` valide, `bloc` d'ingrédient porté par une étape, pas de `groupe`),
+`cholesterol` des ingrédients et familles dans la liste des niveaux, version taguée `cholesterol`
+conforme à la règle (voir « Critères de `cholesterol` »).
 Avertissements : mutation > 50 caractères, préparation de base jamais utilisée, ingrédient du
 référentiel jamais utilisé, version à convertir en blocs, référence dont un bloc est hors liens ou
 dont un lien ne forme aucun bloc. `node scripts/verifier.mjs --a-convertir` (ou
 `npm run a-convertir`) liste seulement les versions à convertir. Par défaut, les avertissements
 « ingrédient jamais utilisé » sont résumés (un compte par fichier, inclus dans le total) ;
-`--inutilises` (`npm run inutilises`) les détaille un par un.
+`--inutilises` (`npm run inutilises`) les détaille un par un. `--cholesterol` (`npm run cholesterol`)
+liste les versions éligibles au tag `cholesterol` qui ne le portent pas, puis celles à un seul écart.
 
 ## Listes fermées
 
@@ -491,7 +526,12 @@ Restes de moules au curry (4 plats, 2 portions, une quinzaine de moules) :
 | riz-saute-aux-moules-au-curry | FR | sauter ; riz de la veille |
 | tartines-gratinees-aux-moules-au-curry | FR | gratiner |
 
-Recettes d'hiver adaptées au cholestérol (14 plats, toutes taguées `cholesterol`) :
+Recettes d'hiver écrites pour le cholestérol (14 plats). Depuis la règle stricte du tag (voir
+« Critères de `cholesterol` »), seules sept le portent encore : velouté de butternut, soupe paysanne,
+saumon en papillote, salade de pommes de terre au saumon fumé, céleri rémoulade au yaourt, salade de
+fruits d'hiver, compote pomme-poire-banane. Les autres l'ont perdu : rôtis (légumes racines, aussi la feta), trop d'ingrédients
+« à limiter » (navets glacés, parmentier de saumon, purée de céleri, pommes et poires au four,
+galettes, banana bread) :
 
 | Thème | slug | origine | lien éprouvé |
 |---|---|---|---|
@@ -509,6 +549,24 @@ Recettes d'hiver adaptées au cholestérol (14 plats, toutes taguées `cholester
 | | pommes-et-poires-au-four | FR | cuire au four |
 | | banana-bread | US | cuire au four ; levure chimique |
 | | compote-pomme-poire-banane | FR | mijoter |
+
+Dix recettes d'hiver adaptées au cholestérol, de saison en novembre et décembre (10 plats, toutes
+taguées `cholesterol` ; cuissons bouillies, vapeur, grillées ou crues, au plus un ingrédient « à
+limiter » sauf le couscous qui en a deux). Ingrédients ajoutés : lentille corail, riz complet (à
+privilégier, céréale complète), nouilles de riz, chou-fleur, clémentine, nuoc-mâm (carné) :
+
+| Thème | slug | origine | lien éprouvé |
+|---|---|---|---|
+| Légumineuses | dal-de-lentilles-corail | IN | mijoter ; riz complet poché ; profil garam masala |
+| | couscous-aux-legumes-d-hiver | MA | mijoter ; semoule à la vapeur ; profil ras-el-hanout |
+| | salade-de-lentilles-aux-betteraves | FR | mijoter, cru ; composant vinaigrette |
+| Volaille | potee-de-chou-au-poulet | FR | substitution de la potée auvergnate (poulet sans peau) |
+| | pho-ga | VN | griller à sec, mijoter, pocher les nouilles |
+| | cock-a-leekie | GB | pocher ; profil bouquet garni |
+| Poisson et légumes | papillote-de-cabillaud-aux-poireaux | FR | substitution du saumon en papillote |
+| | veloute-de-chou-fleur-au-curcuma | FR | substitution du velouté de potimarron ; fond de légumes |
+| Desserts | poires-pochees-au-vin-rouge | FR | substitution des poires Belle-Hélène |
+| | salade-de-clementines-a-la-cannelle | MA | cru |
 
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au

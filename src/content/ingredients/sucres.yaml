@@ -1,4 +1,5 @@
 titre: Sucres et chocolat
+cholesterol: limiter
 ingredients:
   - { slug: sucre, nom: "sucre", placard: true }
   - { slug: sucre-en-poudre, parent: sucre, nom: "sucre en poudre", placard: true, synonymes: ["sucre semoule", "sucre cristallisé"] }

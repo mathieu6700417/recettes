@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 25, cuisson: 25 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: moule, qte: 2, unite: kg, precision: "grattées et rincées" }
   - { ingredient: huile-d-olive, qte: 5, unite: c. à soupe }

@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 20, cuisson: 40 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: navet, qte: 400, unite: "g", precision: "épluchés, en dés de 2 à 3 cm" }
   - { ingredient: courge-butternut, qte: 500, unite: "g", precision: "épluchée, en dés de 2 à 3 cm" }

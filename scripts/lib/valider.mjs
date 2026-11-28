@@ -8,6 +8,7 @@ import {
 } from './listes.mjs';
 import { trouverCycles } from './reseau.mjs';
 import { BLOCS_SPECIAUX, decrireBloc, formeEtapes } from './blocs.mjs';
+import { NIVEAUX, analyserCholesterol } from './cholesterol.mjs';
 
 const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const estChaine = (v) => typeof v === 'string' && v.trim() !== '';
@@ -395,8 +396,9 @@ export function validerReseau(r) {
     if (!FAMILLES.includes(f.slug)) E(f, `famille hors de la liste fermée : ${q(f.slug)} (nom du fichier)`);
     const d = f.data;
     if (!d) continue;
-    cles(f, d, ['titre', 'ingredients']);
+    cles(f, d, ['titre', 'cholesterol', 'ingredients']);
     chaine(f, d, 'titre');
+    if (d.cholesterol !== undefined && !NIVEAUX.includes(d.cholesterol)) E(f, `cholesterol : valeur inconnue ${val(d.cholesterol)}, attendu ${enum_(NIVEAUX)}`);
     if (!Array.isArray(d.ingredients) || d.ingredients.length === 0) {
       E(f, 'ingredients : liste non vide requise');
       continue;
@@ -405,7 +407,8 @@ export function validerReseau(r) {
       let ou = `ingredients[${i + 1}]`;
       if (!estObjet(x)) return E(f, `${ou} : objet attendu`);
       if (estChaine(x.slug)) ou += ` (${q(x.slug)})`;
-      cles(f, x, ['slug', 'nom', 'pluriel', 'masse', 'parent', 'synonymes', 'techniques', 'substituts', 'placard', 'elision', 'saison'], ou);
+      cles(f, x, ['slug', 'nom', 'pluriel', 'masse', 'parent', 'synonymes', 'techniques', 'substituts', 'placard', 'elision', 'saison', 'cholesterol'], ou);
+      if (x.cholesterol !== undefined && !NIVEAUX.includes(x.cholesterol)) E(f, `${ou}.cholesterol : valeur inconnue ${val(x.cholesterol)}, attendu ${enum_(NIVEAUX)}`);
       if (!estChaine(x.slug) || !SLUG.test(x.slug)) E(f, `${ou}.slug : slug valide requis${absent(x.slug) ? '' : ` (reçu ${val(x.slug)})`}`);
       chaine(f, x, 'nom', `${ou}.nom`);
       chaineOpt(f, x, 'pluriel', `${ou}.pluriel`);
@@ -458,6 +461,12 @@ export function validerReseau(r) {
   cycles('les substitutions', 'preparation', 'substitution', 'preparation');
   cycles('la hiérarchie des profils', 'profil', 'parent', 'profil');
   cycles('la hiérarchie des ingrédients', 'ingredient', 'parent', 'ingredient');
+
+  // ---------- Régime cholestérol : règle du tag (CONTENU-v2.md, « Critères de cholesterol ») ----------
+  for (const v of r.parType('version')) {
+    if (!Array.isArray(v.data?.regimes) || !v.data.regimes.includes('cholesterol')) continue;
+    for (const e of analyserCholesterol(r, v.slug).ecarts) E(v.fichier, `regimes : tag « cholesterol » non conforme : ${e.message}`);
+  }
 
   // ---------- Versions de référence ----------
   for (const p of r.parType('preparation')) {

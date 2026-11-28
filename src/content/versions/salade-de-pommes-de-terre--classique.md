@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 15, cuisson: 25, repos: 30 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: pomme-de-terre-a-chair-ferme, qte: 800, unite: g, precision: "non épluchées", bloc: pocher }
   - { ingredient: gros-sel, qte: 1, unite: c. à soupe, precision: "pour l'eau de cuisson", bloc: pocher }

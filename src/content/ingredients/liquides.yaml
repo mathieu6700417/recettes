@@ -12,6 +12,6 @@ ingredients:
   - { slug: cube-de-bouillon-de-boeuf, parent: cube-de-bouillon, nom: "cube de bouillon de bœuf", pluriel: "cubes de bouillon de bœuf" }
   - { slug: cube-de-bouillon-de-legumes, parent: cube-de-bouillon, nom: "cube de bouillon de légumes", pluriel: "cubes de bouillon de légumes" }
   - { slug: fond-de-veau-deshydrate, nom: "fond de veau déshydraté", synonymes: ["fond de veau en poudre", "fond de veau lié"] }
-  - { slug: jus-de-citron, nom: "jus de citron", substituts: [citron] }
-  - { slug: jus-d-orange, nom: "jus d'orange" }
-  - { slug: lait-de-coco, nom: "lait de coco" }
+  - { slug: jus-de-citron, nom: "jus de citron", substituts: [citron], cholesterol: privilegier }
+  - { slug: jus-d-orange, nom: "jus d'orange", cholesterol: limiter }
+  - { slug: lait-de-coco, nom: "lait de coco", cholesterol: eviter }

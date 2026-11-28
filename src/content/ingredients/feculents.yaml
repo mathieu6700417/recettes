@@ -1,4 +1,5 @@
 titre: Féculents
+cholesterol: limiter
 ingredients:
   - { slug: farine, nom: "farine", placard: true, synonymes: ["farine de blé", "farine T55"] }
   - { slug: fecule, nom: "fécule" }
@@ -10,6 +11,7 @@ ingredients:
   - { slug: riz-arborio, parent: riz, nom: "riz arborio", synonymes: ["riz à risotto"], techniques: [cuire-en-remuant] }
   - { slug: riz-carnaroli, parent: riz, nom: "riz carnaroli", techniques: [cuire-en-remuant] }
   - { slug: riz-rond, parent: riz, nom: "riz rond", synonymes: ["riz pour dessert"] }
+  - { slug: riz-complet, parent: riz, nom: "riz complet", synonymes: ["riz brun", "riz basmati complet"], cholesterol: privilegier }
   - { slug: pomme-de-terre, nom: "pomme de terre", pluriel: "pommes de terre", techniques: [mijoter, pocher, rotir, frire] }
   - { slug: pomme-de-terre-farineuse, parent: pomme-de-terre, nom: "pomme de terre farineuse", pluriel: "pommes de terre farineuses", synonymes: ["bintje", "agria"] }
   - { slug: pomme-de-terre-a-chair-ferme, parent: pomme-de-terre, nom: "pomme de terre à chair ferme", pluriel: "pommes de terre à chair ferme", synonymes: ["charlotte", "ratte"] }
@@ -24,8 +26,10 @@ ingredients:
   - { slug: semoule, nom: "semoule", synonymes: ["semoule de blé"] }
   - { slug: couscous, nom: "couscous" }
   - { slug: pates, nom: "pâtes", synonymes: ["spaghetti", "tagliatelle"] }
-  - { slug: haricot-rouge, nom: "haricot rouge", pluriel: "haricots rouges", elision: false, synonymes: ["haricots rouges en boîte"] }
-  - { slug: haricot-blanc, nom: "haricot blanc", pluriel: "haricots blancs", elision: false, synonymes: ["haricots lingots", "haricots cocos"] }
-  - { slug: pois-chiche, nom: "pois chiche", pluriel: "pois chiches" }
-  - { slug: farine-de-pois-chiche, nom: "farine de pois chiche", synonymes: ["besan", "farine de gram"] }
-  - { slug: lentille, nom: "lentille", pluriel: "lentilles", synonymes: ["lentilles vertes du Puy"] }
+  - { slug: nouilles-de-riz, nom: "nouilles de riz", synonymes: ["bánh phở", "vermicelles de riz plats"], techniques: [pocher] }
+  - { slug: haricot-rouge, nom: "haricot rouge", pluriel: "haricots rouges", elision: false, synonymes: ["haricots rouges en boîte"], cholesterol: privilegier }
+  - { slug: haricot-blanc, nom: "haricot blanc", pluriel: "haricots blancs", elision: false, synonymes: ["haricots lingots", "haricots cocos"], cholesterol: privilegier }
+  - { slug: pois-chiche, nom: "pois chiche", pluriel: "pois chiches", cholesterol: privilegier }
+  - { slug: farine-de-pois-chiche, nom: "farine de pois chiche", synonymes: ["besan", "farine de gram"], cholesterol: privilegier }
+  - { slug: lentille, nom: "lentille", pluriel: "lentilles", synonymes: ["lentilles vertes du Puy"], cholesterol: privilegier }
+  - { slug: lentille-corail, parent: lentille, nom: "lentille corail", pluriel: "lentilles corail", synonymes: ["lentilles rouges", "masoor dal"], techniques: [mijoter] }

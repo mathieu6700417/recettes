@@ -58,7 +58,10 @@ const sesRegimes = regimes(slug).filter((x) => REGIMES[x]);
   <article class="fiche fiche-preparation">
     <header class="fiche-entete">
       <p class="type-noeud">{nature}{d.origine && <> · <span class="drapeau" aria-hidden="true">{drapeau(d.origine)}</span> {nomPays(d.origine)}</>}</p>
-      <h1>{d.titre}</h1>
+      <div class="titre-ligne">
+        <h1>{d.titre}</h1>
+        <button type="button" class="bouton imprimer" title="Imprimer la fiche (ou l'enregistrer en PDF)">Imprimer</button>
+      </div>
       <p class="resume">{d.resume}</p>
       {(estVegetarien || sesRegimes.length > 0) && (
         <p class="regime">
@@ -182,4 +185,8 @@ const sesRegimes = regimes(slug).filter((x) => REGIMES[x]);
       </section>
     )}
   </article>
+  <script>
+    // Imprime la version affichée (les autres panneaux sont `hidden`, donc absents de l'impression).
+    document.querySelector('.imprimer')?.addEventListener('click', () => window.print());
+  </script>
 </Base>

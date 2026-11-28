@@ -6,6 +6,7 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 20, cuisson: 0 }
 difficulte: facile
+regimes: [cholesterol]
 ingredients:
   - { ingredient: fenouil, qte: 2, unite: "", precision: "gros bulbes, émincés très finement", bloc: cru }
   - { ingredient: orange, qte: 2, unite: "", precision: "pelées à vif, en suprêmes, jus conservé", bloc: cru }

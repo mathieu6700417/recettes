@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 15, cuisson: 30 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: patate-douce, qte: 800, unite: g, precision: "en bâtonnets de 1 cm" }
   - { ingredient: fecule-de-mais, qte: 2, unite: "c. à soupe", bloc: mise-en-place }

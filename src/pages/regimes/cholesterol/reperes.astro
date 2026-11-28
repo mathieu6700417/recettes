@@ -1,0 +1,191 @@
+---
+// Repères cholestérol : la grille de la fiche conseil, les modes de cuisson du site, la règle du
+// tag `cholesterol` et les recettes qui le portent. Données : scripts/lib/cholesterol.mjs.
+// Rangée sous la page du régime (/regimes/cholesterol/), dont elle explique les critères.
+import Base from '../../../layouts/Base.astro';
+import { drapeau, pluriel } from '../../../lib/format';
+import {
+  FICHE, HUILE_MAX, LIBELLES_NIVEAUX, LIMITER_MAX, NIVEAUX, OEUFS_MAX, REGIMES, TECHNIQUES_CHOLESTEROL,
+  regimes, reseau, titreDe, urlDe, urlRegime, vegetarien,
+} from '../../../lib/site';
+
+const regime = REGIMES.cholesterol;
+const r = reseau();
+const preps = r.parType('preparation')
+  .filter((n) => regimes(n.slug).includes('cholesterol'))
+  .sort((a, b) => Number(a.data.nature === 'base') - Number(b.data.nature === 'base') || a.data.titre.localeCompare(b.data.titre, 'fr'));
+const nbPlats = preps.filter((n) => n.data.nature !== 'base').length;
+const nbBases = preps.length - nbPlats;
+
+type Niveau = 'privilegier' | 'limiter' | 'eviter';
+const niveaux = NIVEAUX as Niveau[];
+const SYMBOLES: Record<Niveau, string> = { privilegier: '✓', limiter: '!', eviter: '✕' };
+// La fiche écrit « Pain blanc, riz, pâtes » : la première entrée garde sa majuscule.
+const texte = (liste: string[]) => (liste.length ? liste.join(', ') : '—');
+
+// Techniques du site, rangées par niveau (null = neutre), dans l'ordre de la liste fermée.
+const techniques = Object.entries(TECHNIQUES_CHOLESTEROL as Record<string, { niveau: Niveau | null; raison: string }>)
+  .filter(([slug]) => r.noeud(slug)?.type === 'technique' && r.liensDe(slug, 'parent').length > 0);
+const sansCuisson = ([, t]: [string, { raison: string }]) => t.raison.startsWith('sans cuisson');
+const parNiveau = (n: Niveau | null) => techniques.filter(([, t]) => t.niveau === n).filter((x) => n !== null || !sansCuisson(x));
+const crus = techniques.filter(sansCuisson);
+const description = `Les repères de la ${FICHE.citation} en cuisine : quoi privilégier, limiter ou limiter fortement, les modes de cuisson, et la règle du tag « ${regime.titre} ».`;
+---
+<Base titre="Repères cholestérol" {description}>
+  <article class="reperes">
+    <p class="ariane"><a href={urlRegime('cholesterol')}>{regime.titre}</a> › Repères</p>
+    <h1>Repères cholestérol</h1>
+    <p class="resume">Ce qu'on met dans l'assiette, et comment on le cuit, d'après la {FICHE.citation}.</p>
+    <p class="avertissement"><strong>{FICHE.avertissement}</strong> Un régime prescrit par un médecin ou un diététicien passe avant ces repères généraux.</p>
+
+    <section aria-labelledby="conseils">
+      <h2 id="conseils">Conseils généraux</h2>
+      <ul class="conseils">
+        {FICHE.conseils.map((c) => <li>{c}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="grille">
+      <h2 id="grille">La grille, aliment par aliment</h2>
+      <p class="legende">
+        {niveaux.map((n) => <span class={`pastille ${n}`}><span aria-hidden="true">{SYMBOLES[n]}</span> {LIBELLES_NIVEAUX[n].titre}</span>)}
+      </p>
+      <table class="grille-chol">
+        <caption class="visually-hidden">Aliments à privilégier, à limiter et à limiter fortement, par catégorie</caption>
+        <thead>
+          <tr>
+            <th scope="col">Catégorie</th>
+            {niveaux.map((n) => <th scope="col" class={n}><span aria-hidden="true">{SYMBOLES[n]}</span> {LIBELLES_NIVEAUX[n].titre}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {FICHE.grille.map((ligne) => (
+            <tr>
+              <th scope="row">{ligne.titre}</th>
+              {niveaux.map((n) => (
+                <td class={`${n}${ligne[n].length ? '' : ' vide'}`}>
+                  <span class="etiquette"><span aria-hidden="true">{SYMBOLES[n]}</span> {LIBELLES_NIVEAUX[n].titre}<span class="visually-hidden"> : </span></span>
+                  {ligne[n].length ? texte(ligne[n]) : <><span aria-hidden="true">—</span><span class="visually-hidden">rien</span></>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="cuissons">
+      <h2 id="cuissons">Les cuissons du site</h2>
+      <p>La fiche range les cuissons en trois niveaux : grillé, bouilli et vapeur à privilégier, rôti et sauté à limiter, frit à limiter fortement. Les autres techniques du site sont rangées par analogie ; celles qui n'apportent pas de graisse par elles-mêmes sont <strong>neutres</strong> : la recette se juge alors sur ses ingrédients.</p>
+      <div class="cuissons">
+        {[...niveaux, null].map((n) => (
+          <div class={`colonne-cuisson ${n ?? 'neutre'}`}>
+            <h3>{n ? <><span aria-hidden="true">{SYMBOLES[n]} </span>{LIBELLES_NIVEAUX[n].titre}</> : 'Neutres'}</h3>
+            <ul>
+              {parNiveau(n).map(([slug, t]) => (
+                <li><a href={urlDe(slug)}>{titreDe(slug)}</a> <span class="raison">{t.raison.replace(/^neutre : /, '')}</span></li>
+              ))}
+              {n === null && (
+                <li>Sans cuisson : {crus.map(([slug], i) => <>{i > 0 && ', '}<a href={urlDe(slug)}>{titreDe(slug)}</a></>)} <span class="raison">l'huile ou les jaunes d'une émulsion sont comptés comme ingrédients</span></li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="regle">
+      <h2 id="regle">La règle du tag « {regime.titre} »</h2>
+      <p>Une recette porte le tag si elle respecte <em>toutes</em> les conditions suivantes, en comptant aussi les préparations de base qu'elle utilise (une pâte, un fond, une sauce) :</p>
+      <ol class="regle">
+        <li><strong>Aucun ingrédient à limiter fortement</strong> : ni beurre, ni crème, ni fromage, ni lait entier, ni charcuterie, ni abats, ni lait ou noix de coco…</li>
+        <li><strong>Une cuisson à privilégier, neutre, ou pas de cuisson</strong> : grillé, poché, mijoté, à la vapeur, cru, au four sans graisse… Une recette rôtie, sautée, poêlée ou braisée n'est pas taguée, une recette frite ou confite non plus.</li>
+        <li><strong>Au plus {LIMITER_MAX} ingrédients à limiter</strong> : par exemple l'huile d'olive et les pommes de terre, ou les œufs et le sucre — pas les trois.</li>
+        <li><strong>Des quantités mesurées</strong> : au plus {HUILE_MAX} cuillère à soupe d'huile et {OEUFS_MAX} œuf par portion.</li>
+      </ol>
+      <p class="note">Le site vérifie ces conditions automatiquement à chaque mise à jour, d'après le classement de chaque ingrédient ; le tag est ensuite posé à la main, seulement sur des plats qu'on conseillerait vraiment (pas une sauce seule, pas un dessert très sucré).</p>
+    </section>
+
+    <section aria-labelledby="recettes">
+      <h2 id="recettes">Les recettes taguées</h2>
+      <p class="meta"><span>{pluriel(nbPlats, 'plat')}</span>{nbBases > 0 && <span>{pluriel(nbBases, 'base')}</span>}<span><a href={urlRegime('cholesterol')}>Voir la page du régime</a></span></p>
+      <ul class="recettes">
+        {preps.map((n) => (
+          <li>
+            <a href={urlDe(n.slug)}>{n.data.origine && <span class="drapeau" aria-hidden="true">{drapeau(n.data.origine)} </span>}{n.data.titre}</a>
+            {vegetarien(n.slug) === true && <span class="badge badge-vegetarien">Végétarien</span>}
+            {n.data.nature === 'base' && <span class="badge">Base</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .reperes {
+    --vert-fond: #e7f4ea; --vert-tete: #cfe8d6; --vert-texte: #1c4f2c;
+    --jaune-fond: #fdf4d6; --jaune-tete: #f8e4a2; --jaune-texte: #5a4100;
+    --rouge-fond: #fbe6e4; --rouge-tete: #f4cdc8; --rouge-texte: #7a1f19;
+    --neutre-fond: var(--fond-lateral); --neutre-texte: var(--texte-doux);
+    max-width: 62rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    .reperes {
+      --vert-fond: #1b2e21; --vert-tete: #24402d; --vert-texte: #bfe5c9;
+      --jaune-fond: #302812; --jaune-tete: #453a17; --jaune-texte: #f1dc9a;
+      --rouge-fond: #351d1b; --rouge-tete: #4a2623; --rouge-texte: #f4c4be;
+    }
+  }
+  .privilegier { --f: var(--vert-fond); --t: var(--vert-tete); --c: var(--vert-texte); }
+  .limiter { --f: var(--jaune-fond); --t: var(--jaune-tete); --c: var(--jaune-texte); }
+  .eviter { --f: var(--rouge-fond); --t: var(--rouge-tete); --c: var(--rouge-texte); }
+
+  .avertissement { max-width: 42rem; font-size: 0.95rem; color: var(--texte-doux); border-left: 3px solid var(--accent); padding: 0.2rem 0 0.2rem 0.8rem; margin: 0.8rem 0 0; }
+  .conseils { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; }
+  .conseils li { background: var(--fond-lateral); border: 1px solid var(--trait); border-radius: 8px; padding: 0.7rem 0.9rem; }
+
+  .legende { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
+  .pastille { background: var(--t); color: var(--c); border-radius: 999px; padding: 0.1rem 0.7rem; font-size: 0.85rem; font-weight: 600; }
+
+  .grille-chol { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 0.95rem; margin: 0 -4px; }
+  .grille-chol th, .grille-chol td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border-radius: 6px; }
+  .grille-chol thead th { font-size: 0.85rem; font-weight: 600; background: var(--t, transparent); color: var(--c, var(--texte-pale)); }
+  .grille-chol thead th:first-child { width: 14%; }
+  .grille-chol thead th:not(:first-child) { width: 28.66%; }
+  .grille-chol tbody th { font-weight: 600; color: var(--texte); background: var(--fond-lateral); }
+  .grille-chol td { background: var(--f); color: var(--texte); }
+  .grille-chol td.vide { color: var(--texte-pale); }
+  /* Libellé du niveau dans chaque case : lu par les lecteurs d'écran, affiché sur petit écran. */
+  .etiquette { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .cuissons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; align-items: start; }
+  .colonne-cuisson { background: var(--f, var(--neutre-fond)); border-radius: 8px; padding: 0.2rem 0.9rem 0.7rem; }
+  .colonne-cuisson h3 { color: var(--c, var(--neutre-texte)); font-size: 0.9rem; margin: 0.6rem 0 0.4rem; }
+  .colonne-cuisson ul { list-style: none; padding: 0; margin: 0; }
+  .colonne-cuisson li { margin: 0 0 0.45rem; line-height: 1.35; }
+  .colonne-cuisson .raison { display: block; font-size: 0.8rem; color: var(--texte-doux); }
+
+  .regle { max-width: 44rem; padding-left: 1.3rem; }
+  .regle li { margin: 0 0 0.5rem; }
+  .reperes > section > p { max-width: 44rem; }
+
+  .recettes { list-style: none; padding: 0; margin: 0; columns: 2 18rem; column-gap: 2rem; }
+  .recettes li { break-inside: avoid; padding: 0.3rem 0; border-bottom: 1px solid var(--trait); }
+  .recettes .badge { margin-left: 0.4rem; }
+
+  @media (max-width: 900px) {
+    .cuissons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Petit écran : une carte par catégorie, les trois niveaux empilés et nommés. */
+  @media (max-width: 640px) {
+    .grille-chol, .grille-chol tbody, .grille-chol tr, .grille-chol th, .grille-chol td { display: block; width: auto; }
+    .grille-chol { border-spacing: 0; margin: 0; }
+    .grille-chol thead { display: none; }
+    .grille-chol tr { border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 0 0 0.8rem; }
+    .grille-chol tbody th { font-size: 1rem; border-radius: 0; padding: 0.6rem 0.8rem; }
+    .grille-chol td { border-radius: 0; padding: 0.5rem 0.8rem 0.6rem; }
+    .etiquette { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c); margin-bottom: 0.1rem; }
+    .cuissons { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

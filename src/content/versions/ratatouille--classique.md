@@ -6,7 +6,6 @@ statut: relu-agent
 portions: 4
 temps: { preparation: 30, cuisson: 80 }
 difficulte: facile
-regimes: [cholesterol]
 ingredients:
   - { ingredient: aubergine, qte: 2, unite: "", precision: "en cubes de 2 cm" }
   - { ingredient: courgette, qte: 3, unite: "", precision: "en rondelles épaisses", bloc: sauter }

@@ -14,10 +14,10 @@ export const UNITES = [
 
 /**
  * Régimes déclarés sur une version (champ `regimes`) : slug → libellé. Voir CONTENU-v2.md,
- * « Régimes déclarés ». Le végétarien n'en fait pas partie : il est dérivé des ingrédients.
+ * « Régimes déclarés » ; la règle du tag `cholesterol` est dans ./cholesterol.mjs. Le végétarien n'en fait pas partie : il est dérivé des ingrédients.
  */
 export const REGIMES = {
-  cholesterol: { titre: 'Adapté au cholestérol', court: 'Cholestérol', resume: "Peu de graisses saturées : ni beurre, ni crème, ni fromage gras, ni charcuterie. Des légumes, des fruits, du poisson, de l'huile d'olive ou de colza." },
+  cholesterol: { titre: 'Adapté au cholestérol', court: 'Cholestérol', resume: "Peu de graisses saturées : ni beurre, ni crème, ni fromage, ni charcuterie, rien de frit ni de rôti. Des légumes, des fruits, des légumineuses, du poisson, crus, cuits à l'eau, à la vapeur ou grillés." },
 };
 
 export const MUTATION_MAX = 60; // erreur au-delà
@@ -148,6 +148,11 @@ export const PLATS = Object.fromEntries(Object.entries({
   'puree-de-celeri-rave-a-l-huile-d-olive': 'FR', 'soupe-paysanne': 'FR',
   'galettes-de-pommes-de-terre-et-celeri-rave': 'FR', 'salade-de-fruits-d-hiver': 'FR',
   'pommes-et-poires-au-four': 'FR', 'banana-bread': 'US', 'compote-pomme-poire-banane': 'FR',
+  // Dix recettes d'hiver adaptées au cholestérol, de saison en novembre et décembre
+  'dal-de-lentilles-corail': 'IN', 'couscous-aux-legumes-d-hiver': 'MA', 'potee-de-chou-au-poulet': 'FR',
+  'papillote-de-cabillaud-aux-poireaux': 'FR', 'veloute-de-chou-fleur-au-curcuma': 'FR',
+  'salade-de-lentilles-aux-betteraves': 'FR', 'pho-ga': 'VN', 'cock-a-leekie': 'GB',
+  'poires-pochees-au-vin-rouge': 'FR', 'salade-de-clementines-a-la-cannelle': 'MA',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });
@@ -196,6 +201,7 @@ export const INGREDIENTS_CARNES = [
   'fond-de-veau-deshydrate',
   'saindoux', 'graisse-de-canard',
   'sauce-worcestershire', // contient des anchois
+  'nuoc-mam', // sauce de poisson fermenté
 ];
 
 /** Mois de l'année, pour l'affichage des saisons (index 0 = janvier). */

@@ -24,6 +24,8 @@ export const STATUTS = ['a-relire', 'relu-agent', 'relu-mathieu'] as const;
 export const NATURES = ['plat', 'base'] as const;
 export const REGIMES = ['cholesterol'] as const;
 export const DIFFICULTES = ['facile', 'moyen', 'difficile'] as const;
+// Repères cholestérol (scripts/lib/cholesterol.mjs) : niveau d'un ingrédient ou d'une famille.
+export const NIVEAUX_CHOLESTEROL = ['privilegier', 'limiter', 'eviter'] as const;
 export const MUTATION_MAX = 60;
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -143,10 +145,13 @@ const ingredientBrut = z.object({
   // mois de pleine saison (1 à 12), sans doublon ; un enfant sans saison hérite de son parent
   saison: z.array(z.number().int().min(1).max(12)).min(1)
     .refine((m) => new Set(m).size === m.length, { message: 'saison : mois en double' }).optional(),
+  // repère cholestérol ; absent = hérité du parent, puis de la famille (neutre si aucun)
+  cholesterol: z.enum(NIVEAUX_CHOLESTEROL).optional(),
 }).strict();
 
 const fichierFamille = z.object({
   titre: texte,
+  cholesterol: z.enum(NIVEAUX_CHOLESTEROL).optional(),
   ingredients: z.array(z.unknown()).min(1),
 }).strict();
 
