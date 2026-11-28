@@ -422,19 +422,6 @@ export function arbres(): Arbres {
   });
 }
 
-/** Clés à déplier dans chaque lentille pour montrer le nœud courant. */
-export function aDeplier(courant?: string): Record<Lentille, Set<string>> {
-  const a = arbres();
-  const res = {} as Record<Lentille, Set<string>>;
-  for (const l of LENTILLES) {
-    const s = new Set<string>();
-    let c = courant ? a.parents[l].get(courant) : null;
-    while (c && !s.has(c)) { s.add(c); c = a.parents[l].get(c) ?? null; }
-    res[l] = s;
-  }
-  return res;
-}
-
 /** Lentille la plus naturelle pour un type de nœud. */
 export function lentilleDe(type?: TypeNoeud): Lentille | undefined {
   switch (type) {

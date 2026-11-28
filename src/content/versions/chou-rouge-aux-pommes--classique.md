@@ -19,11 +19,11 @@ ingredients:
   - { ingredient: sel, qte: null, unite: "" }
   - { ingredient: poivre, qte: null, unite: "" }
 etapes:
-  - "Faire fondre le beurre dans une cocotte et y faire suer l'oignon 5 minutes sans coloration."
-  - "Ajouter le chou ciselé et le vinaigre, mélanger, puis laisser réduire 5 minutes."
-  - "Ajouter les pommes, la cassonade, les clous de girofle, le laurier, l'eau, du sel et du poivre."
-  - "Couvrir et cuire 1 heure à feu doux, en remuant de temps en temps, jusqu'à ce que le chou soit très tendre."
-  - "Goûter et rectifier avec un peu de vinaigre ou de cassonade. Retirer le laurier et les clous avant de servir."
+  - { bloc: braiser, texte: "Faire fondre le beurre dans une cocotte et y faire suer l'oignon 5 minutes sans coloration." }
+  - { bloc: braiser, texte: "Ajouter le chou ciselé et le vinaigre, mélanger, puis laisser réduire 5 minutes." }
+  - { bloc: braiser, texte: "Ajouter les pommes, la cassonade, les clous de girofle, le laurier, l'eau, du sel et du poivre." }
+  - { bloc: braiser, texte: "Couvrir et cuire 1 heure à feu doux, en remuant de temps en temps, jusqu'à ce que le chou soit très tendre." }
+  - { bloc: braiser, texte: "Goûter et rectifier avec un peu de vinaigre ou de cassonade. Retirer le laurier et les clous avant de servir." }
 ---
 
 Le chou rouge se réchauffe très bien et gagne en goût le lendemain.

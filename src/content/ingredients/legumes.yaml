@@ -26,7 +26,7 @@ ingredients:
   - { slug: feve, nom: "fève", pluriel: "fèves", synonymes: ["févettes"], saison: [5, 6, 7] }
   - { slug: concombre, nom: "concombre", pluriel: "concombres", saison: [6, 7, 8, 9], techniques: [cru] }
   - { slug: radis, nom: "radis", pluriel: "radis", saison: [4, 5, 6, 7], techniques: [cru] }
-  - { slug: fenouil, nom: "fenouil", pluriel: "fenouils", saison: [6, 7, 8, 9, 10], techniques: [braiser, cru, rotir] }
+  - { slug: fenouil, nom: "fenouil", pluriel: "fenouils", saison: [6, 7, 8, 9, 10, 11], techniques: [braiser, cru, rotir, gratiner] }
   - { slug: epinard, nom: "épinard", pluriel: "épinards", saison: [3, 4, 5, 9, 10, 11], techniques: [sauter, cru] }
   - { slug: laitue, nom: "laitue", pluriel: "laitues", synonymes: ["salade verte", "mesclun"], saison: [4, 5, 6, 7, 8, 9, 10], techniques: [cru] }
   - { slug: roquette, nom: "roquette", techniques: [cru] }

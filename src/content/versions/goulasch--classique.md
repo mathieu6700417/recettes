@@ -16,15 +16,17 @@ ingredients:
   - { ingredient: ail, qte: 2, unite: gousse }
   - { ingredient: poivron-rouge, qte: 2, unite: "" }
   - { ingredient: tomate-pelee, qte: 400, unite: g }
-  - { preparation: fond-brun, qte: 80, unite: cl, precision: "ou eau" }
+  - { preparation: fond-brun, qte: 80, unite: cl, precision: "ou eau", bloc: fond-brun }
   - { ingredient: pomme-de-terre, qte: 600, unite: g }
   - { ingredient: laurier, qte: 1, unite: "" }
   - { ingredient: sel, qte: null, unite: "" }
-  - { ingredient: creme-aigre, qte: null, unite: "", precision: "pour servir" }
+  - { ingredient: creme-aigre, qte: null, unite: "", precision: "pour servir", bloc: service }
 etapes:
-  - "Faire fondre les oignons dans le saindoux 20 minutes à feu moyen-doux, jusqu'à ce qu'ils soient dorés."
-  - "Ajouter le bœuf, le saisir 5 minutes en remuant. Retirer la cocotte du feu, ajouter le paprika, le cumin et l'ail, remuer 30 secondes (le paprika brûle vite et devient amer)."
-  - "Ajouter les tomates, le laurier, le fond pour couvrir aux deux tiers. Saler. Porter à frémissement, couvrir."
-  - "Cuire 1 h 30 à feu doux. Ajouter les poivrons en lanières, puis les pommes de terre en cubes 30 minutes avant la fin."
-  - "Poursuivre jusqu'à ce que la viande soit tendre et la sauce épaisse sans farine. Servir avec une cuillère de crème aigre."
+  - { bloc: ragout, texte: "Faire fondre les oignons dans le saindoux 20 minutes à feu moyen-doux, jusqu'à ce qu'ils soient dorés." }
+  - { bloc: ragout, texte: "Ajouter le bœuf, le saisir 5 minutes en remuant. Retirer la cocotte du feu, ajouter le paprika, le cumin et l'ail, remuer 30 secondes (le paprika brûle vite et devient amer)." }
+  - { bloc: fond-brun, texte: "Ajouter les tomates, le laurier, le fond pour couvrir aux deux tiers." }
+  - { bloc: ragout, texte: "Saler. Porter à frémissement, couvrir." }
+  - { bloc: ragout, texte: "Cuire 1 h 30 à feu doux. Ajouter les poivrons en lanières, puis les pommes de terre en cubes 30 minutes avant la fin." }
+  - { bloc: ragout, texte: "Poursuivre jusqu'à ce que la viande soit tendre et la sauce épaisse sans farine." }
+  - { bloc: service, texte: "Servir avec une cuillère de crème aigre." }
 ---

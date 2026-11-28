@@ -78,6 +78,7 @@ const ligneIngredient = z.object({
   unite: z.enum(UNITES),
   precision: texte.optional(),
   groupe: texte.optional(),
+  bloc: slug.optional(),         // recette en blocs : brique (technique, base ou bloc spécial)
 }).strict().refine((l) => (l.ingredient === undefined) !== (l.preparation === undefined), {
   message: 'exactement une des clés « ingredient » ou « preparation » requise',
 });
@@ -96,10 +97,14 @@ const versions = defineCollection({
     difficulte: z.enum(DIFFICULTES),
     source: texte.optional(),
     ingredients: z.array(ligneIngredient).min(1),
-    etapes: z.array(texte).min(1),
+    // Ancienne forme : chaînes seules ; recette en blocs : { bloc, texte } (pas de mélange).
+    etapes: z.array(z.union([texte, z.object({ bloc: slug, texte }).strict()])).min(1),
   }).strict().refine((d) => d.reference === (d.ecarts === undefined), {
     message: 'ecarts requis si reference: false, interdit si reference: true',
     path: ['ecarts'],
+  }).refine((d) => d.etapes.every((e) => typeof e === 'string') || d.etapes.every((e) => typeof e !== 'string'), {
+    message: 'etapes : toutes des chaînes (ancienne forme) ou toutes des objets { bloc, texte }',
+    path: ['etapes'],
   }),
 });
 

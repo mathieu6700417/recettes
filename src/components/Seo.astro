@@ -1,0 +1,21 @@
+---
+// Référencement et partage : adresse canonique, Open Graph, carte Twitter (sans image : le site n'en a pas).
+interface Props {
+  titre: string;
+  description: string;
+  /** type Open Graph (« website » par défaut, « article » pour une fiche) */
+  type?: string;
+}
+const { titre, description, type = 'website' } = Astro.props;
+// Adresse absolue de la page, barre oblique finale comprise (le préfixe `base` est dans le chemin).
+const canonique = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const introuvable = Astro.url.pathname.endsWith('/404/') || Astro.url.pathname.endsWith('/404.html');
+---
+{canonique && !introuvable && <link rel="canonical" href={canonique} />}
+<meta property="og:title" content={titre} />
+<meta property="og:description" content={description} />
+{canonique && !introuvable && <meta property="og:url" content={canonique} />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Généalogie des recettes" />
+<meta property="og:locale" content="fr_FR" />
+<meta name="twitter:card" content="summary" />

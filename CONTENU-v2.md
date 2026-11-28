@@ -122,9 +122,12 @@ ingredients:
   - { ingredient: oignon, qte: 1, unite: "" }
   - { preparation: pate-feuilletee, qte: 500, unite: g }      # une base peut servir d'ingrédient
   - { ingredient: sel, qte: null, unite: "" }
-  - { ingredient: beurre, qte: 40, unite: g, groupe: "Sauce" }
-etapes:
-  - "Mettre la viande dans une cocotte…"
+  - { ingredient: beurre-doux, qte: null, unite: "", bloc: singer }
+  - { ingredient: jaune-d-oeuf, qte: 1, unite: "", bloc: liaison-creme-jaune }
+etapes:                     # recette en blocs (voir plus bas) ; ancienne forme : chaînes seules
+  - { bloc: singer, texte: "Faire revenir la viande dans un peu de beurre…" }
+  - { bloc: mijoter, texte: "Laisser mijoter à feu très doux 1 h 30 à 2 h…" }
+  - { bloc: liaison-creme-jaune, texte: "Dans un bol, mélanger la crème fraîche, le jaune…" }
 ---
 
 Notes libres (optionnel). Pas de titre H1.
@@ -138,9 +141,43 @@ Règles des ingrédients d'une version :
 - `unite` : `g`, `kg`, `ml`, `cl`, `l`, `c. à soupe`, `c. à café`, `pincée`, `gousse`, `branche`,
   `botte`, `feuille`, `tranche`, ou `""` (à la pièce) ;
 - `precision` (optionnel) : complément libre en minuscules (« en morceaux de 5 cm », « facultatif ») ;
-- `groupe` (optionnel) : regroupement (« Pâte », « Garniture », « Sauce »).
+- `groupe` (optionnel, **ancienne forme seulement**) : regroupement (« Pâte », « Garniture », « Sauce ») ;
+- `bloc` (optionnel, **recette en blocs seulement**) : la brique où sert l'ingrédient (voir ci-dessous).
 
 Le lien « utilise » (version → ingrédient) est dérivé de cette liste.
+
+### Recette en blocs (étapes rattachées aux briques)
+
+La fiche présente la recette comme un enchaînement de **briques** : chaque bloc est une technique
+de cuisson ou une préparation de base, avec ses ingrédients et ses étapes. Exemples complets :
+`versions/coq-au-vin--classique.md` (référence) et `versions/blanquette-de-veau--maison.md`.
+
+- Chaque étape est un objet `{ bloc: <slug>, texte: "…" }`. `bloc` est :
+  - un slug de **technique** (bloc teinté cuisson, « technique · <racine> ») ;
+  - un slug de **préparation de nature base** (bloc teinté composant, « base · <rôle> ») — lien et
+    mutation seulement, la recette de la base n'est pas dépliée ;
+  - ou un bloc spécial hors réseau : `mise-en-place` (préparations qui ne relèvent d'aucune brique)
+    ou `service` (dressage, accompagnement).
+  - Interdits (erreur) : un plat, un profil, un ingrédient, un slug inconnu, la préparation de la version elle-même.
+- Les étapes **consécutives** d'un même bloc forment un bloc affiché, numéroté dans l'ordre
+  d'enchaînement. Un bloc qui revient plus tard réapparaît à sa place, marqué « (suite) ». La
+  numérotation des étapes reste globale et continue.
+- La mutation affichée sous le bloc est reprise du lien `cuisson` / `composants` de la préparation.
+- Un ingrédient peut porter `bloc` : il s'affiche dans ce bloc (au premier passage), avec les
+  quantités recalculées selon les portions. Le bloc doit être celui d'au moins une étape (erreur sinon).
+  Sans `bloc`, l'ingrédient va dans « Pour toute la recette » (sel, poivre, produit principal qui
+  traverse tous les blocs…). La liste complète reste disponible sous « Tous les ingrédients ».
+- `groupe` est **interdit** dans une recette en blocs (erreur) : le bloc le remplace, et deux
+  regroupements concurrents divergeraient. Il reste permis dans l'ancienne forme.
+- Formes : toutes les étapes sont des chaînes (ancienne forme, affichage en liste plate) **ou** toutes
+  des objets ; le mélange est une erreur. Pendant la transition, chaque version à l'ancienne forme
+  produit un avertissement « recette à convertir en blocs » ; `npm run a-convertir` liste les restantes.
+- Avertissements, sur la **version de référence** seulement :
+  - un bloc (technique ou base) absent des liens `cuisson` / `composants` de la préparation (une base
+    citée comme ingrédient de la version compte comme liée) — permis, mais à ajouter au réseau si
+    c'est une vraie brique du plat ;
+  - un lien `cuisson` ou `composants` de la préparation qui ne forme aucun bloc.
+  Une autre version peut s'écarter des liens sans avertissement (ses écarts sont dans `ecarts`).
 
 ## Profil aromatique
 
@@ -223,9 +260,14 @@ Bloquante (code de sortie 1) : en-tête et champs requis, clés inconnues, énum
 rôle, statut, difficulté, unité), slugs référencés existants et du bon type, slugs uniques sur
 tout le réseau, listes fermées respectées, mutation ≤ 60 caractères, pas de cycle (techniques,
 composants, substitutions, profils, ingrédients), exactement une version de référence par
-préparation, `ecarts` présent ssi non référence, 0 à 2 mères, `echanges` non vide.
+préparation, `ecarts` présent ssi non référence, 0 à 2 mères, `echanges` non vide, recette en
+blocs (forme des étapes, `bloc` valide, `bloc` d'ingrédient porté par une étape, pas de `groupe`).
 Avertissements : mutation > 50 caractères, préparation de base jamais utilisée, ingrédient du
-référentiel jamais utilisé.
+référentiel jamais utilisé, version à convertir en blocs, référence dont un bloc est hors liens ou
+dont un lien ne forme aucun bloc. `node scripts/verifier.mjs --a-convertir` (ou
+`npm run a-convertir`) liste seulement les versions à convertir. Par défaut, les avertissements
+« ingrédient jamais utilisé » sont résumés (un compte par fichier, inclus dans le total) ;
+`--inutilises` (`npm run inutilises`) les détaille un par un.
 
 ## Listes fermées
 
@@ -297,6 +339,7 @@ référentiel jamais utilisé.
 | bechamel | Sauce béchamel | FR |
 | compotee-d-oignons | Compotée d'oignons | FR |
 | pate-a-pain | Pâte à pain | FR |
+| puree-de-pommes-de-terre | Purée de pommes de terre | FR |
 
 Les quatre dernières bases (et les techniques `gratiner` et `confire`) ont été ajoutées avec les
 recettes de légumes. `fond-de-legumes` est la base (recette) ; `bouillon-de-legumes` reste
@@ -381,6 +424,30 @@ Recettes d'automne et d'hiver, de saison en novembre (20 plats) :
 | | crumble-aux-pommes | GB | cuire au four |
 | | mont-blanc | FR | composant meringue ; crème de marrons |
 | | pate-de-coing | FR | confire |
+
+Ajoutés avec les recettes de pommes de terre et de fenouil (18 plats ; la base
+`puree-de-pommes-de-terre` est listée plus haut) :
+
+| Famille | slug | origine | lien éprouvé |
+|---|---|---|---|
+| Pommes de terre au four | gratin-dauphinois | FR | gratiner ; cuisson au lait et crème |
+| | pommes-anna | FR | cuire au four ; beurre clarifié |
+| | pommes-boulangere | FR | cuire au four ; mouillées au bouillon |
+| | tartiflette | FR | gratiner ; reblochon |
+| | hachis-parmentier | FR | gratiner ; composant purée de pommes de terre |
+| Pommes de terre sur le feu | pommes-sarladaises | FR | sauter ; graisse de canard |
+| | rosti | CH | poeler |
+| | tortilla-espagnole | ES | poeler ; œufs |
+| | aligot | FR | composant purée de pommes de terre ; tome fraîche |
+| | pommes-frites | BE | frire ; cousin des frites de patate douce |
+| | gnocchi-di-patate | IT | pocher |
+| | salade-de-pommes-de-terre | DE | pocher ; composant vinaigrette |
+| Fenouil | fenouil-braise | FR | braiser |
+| | fenouil-roti | FR | rotir |
+| | gratin-de-fenouil | FR | gratiner ; composant béchamel |
+| | salade-de-fenouil-a-l-orange | IT | cru |
+| | bar-au-fenouil | FR | rotir ; poisson entier |
+| | pommes-de-terre-et-fenouil-rotis | FR | rotir |
 
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au

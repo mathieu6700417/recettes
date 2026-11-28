@@ -5,7 +5,8 @@ import GrapheLocal from '../../components/GrapheLocal.astro';
 import Ref from '../../components/Ref.astro';
 import Versions from '../../components/Versions.astro';
 import { drapeau, nomPays } from '../../lib/format';
-import { ROLES, ascendance, cousinsDe, nomCourant, reseau, suffixeVersion, titreDe, urlDe, usagesDe, vegetarien } from '../../lib/site';
+import { jsonPourScript, recetteJsonLd } from '../../lib/jsonld';
+import { ROLES, ascendance, cousinsDe, nomCourant, reseau, suffixeVersion, titreDe, urlDe, usagesDe, vegetarien, versionReference } from '../../lib/site';
 
 export function getStaticPaths() {
   return reseau().parType('preparation').map((n) => ({ params: { slug: n.slug } }));
@@ -32,8 +33,26 @@ const aDescendants = dans.length + filles.length + commeIngredient.size + cousin
 const echange = (e: { de: string; vers: string }) => `${nomCourant(e.de)} → ${nomCourant(e.vers)}`;
 const nature = d.nature === 'base' ? 'Préparation de base' : 'Plat';
 const estVegetarien = vegetarien(slug) === true;
+
+// Données structurées schema.org Recipe, d'après la version de référence.
+const ref = versionReference(slug)?.data;
+const lignesRef = (Array.isArray(ref?.ingredients) ? ref.ingredients : []).map((l: Record<string, any>) => {
+  const s: string = l.ingredient ?? l.preparation;
+  const ni = r.noeud(s);
+  const ing = ni?.type === 'ingredient' ? ni.data : undefined;
+  return {
+    qte: l.qte ?? null, unite: l.unite ?? '', precision: l.precision,
+    nom: ing ? ing.nom : nomCourant(s), pluriel: ing?.pluriel, elision: ing?.elision, masse: ing?.masse,
+  };
+});
+const jsonld = ref ? jsonPourScript(recetteJsonLd({
+  nom: d.titre, description: d.resume, origine: d.origine, nomOrigine: nomPays(d.origine),
+  portions: ref.portions, temps: ref.temps, ingredients: lignesRef, etapes: ref.etapes,
+  vegetarien: estVegetarien, url: new URL(Astro.url.pathname, Astro.site).href,
+})) : null;
 ---
-<Base titre={d.titre} courant={slug} description={d.resume}>
+<Base titre={d.titre} courant={slug} description={d.resume} type="article">
+  {jsonld && <script type="application/ld+json" set:html={jsonld} />}
   <article class="fiche fiche-preparation">
     <header class="fiche-entete">
       <p class="type-noeud">{nature}{d.origine && <> · <span class="drapeau" aria-hidden="true">{drapeau(d.origine)}</span> {nomPays(d.origine)}</>}</p>

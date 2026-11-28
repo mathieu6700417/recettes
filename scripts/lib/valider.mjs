@@ -7,6 +7,7 @@ import {
   TECHNIQUES, BASES, PLATS, PROFILS, FAMILLES,
 } from './listes.mjs';
 import { trouverCycles } from './reseau.mjs';
+import { BLOCS_SPECIAUX, decrireBloc, formeEtapes } from './blocs.mjs';
 
 const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const estChaine = (v) => typeof v === 'string' && v.trim() !== '';
@@ -97,6 +98,62 @@ export function validerReseau(r) {
   };
   const nomFichier = (f) => {
     if (!SLUG.test(f.slug)) E(f, `nom de fichier invalide pour un slug : ${q(f.slug)} (minuscules, chiffres, tirets simples)`);
+  };
+
+  // ---------- Recette en blocs (étapes rattachées aux briques) ----------
+  const SPECIAUX = Object.keys(BLOCS_SPECIAUX);
+  const blocs = (f, d) => {
+    const forme = formeEtapes(d.etapes);
+    const ingredients = Array.isArray(d.ingredients) ? d.ingredients.filter(estObjet) : [];
+    if (forme === 'vide') return E(f, 'etapes : liste non vide requise');
+    if (forme === 'mixte') {
+      E(f, 'etapes : formes mêlées ; toutes les étapes sont des chaînes (ancienne forme) ou toutes des objets { bloc, texte }');
+      return;
+    }
+    if (forme === 'ancienne') {
+      d.etapes.forEach((e, i) => { if (!estChaine(e)) E(f, `etapes[${i + 1}] : chaîne non vide requise`); });
+      d.ingredients?.forEach?.((x, i) => {
+        if (estObjet(x) && x.bloc !== undefined) E(f, `ingredients[${i + 1}].bloc : interdit tant que les étapes ne sont pas rattachées à des blocs`);
+      });
+      A(f, 'recette à convertir en blocs : étapes sans rattachement aux briques (ancienne forme)');
+      return;
+    }
+    // Forme en blocs.
+    const prep = estChaine(d.preparation) ? d.preparation : '';
+    const vus = new Set();
+    d.etapes.forEach((e, i) => {
+      const ou = `etapes[${i + 1}]`;
+      cles(f, e, ['bloc', 'texte'], ou);
+      chaine(f, e, 'texte', `${ou}.texte`);
+      if (!estChaine(e.bloc) || !SLUG.test(e.bloc)) return E(f, `${ou}.bloc : slug invalide ${absent(e.bloc) ? '(absent)' : val(e.bloc)}`);
+      if (vus.has(e.bloc)) return;
+      vus.add(e.bloc);
+      if (e.bloc === prep) return E(f, `${ou}.bloc : une version ne se rattache pas à sa propre préparation (${q(prep)}) ; utiliser ses techniques ou ses bases`);
+      const b = decrireBloc(r, prep, e.bloc, d);
+      if (b.nature === 'inconnu') E(f, `${ou}.bloc : slug inconnu ${q(e.bloc)} (attendu : une technique, une base, ou ${SPECIAUX.join(', ')})`);
+      else if (b.nature === 'invalide') E(f, `${ou}.bloc : ${q(e.bloc)} est ${b.type === 'preparation' ? 'un plat' : LIBELLES[b.type]}, attendu : une technique, une base, ou ${SPECIAUX.join(', ')}`);
+      // Hors liens : permis ; signalé seulement sur la référence (une autre version peut s'écarter).
+      else if (!b.lie && d.reference === true && r.noeud(prep)) A(f, `${ou}.bloc : ${q(e.bloc)} (${b.nature}) n'est pas dans les liens ${b.nature === 'technique' ? 'cuisson' : 'composants'} de ${q(prep)} : à ajouter si c'est une vraie brique du plat`);
+    });
+    ingredients.forEach((x) => {
+      const i = d.ingredients.indexOf(x);
+      const ou = `ingredients[${i + 1}]`;
+      if (x.bloc === undefined) return;
+      if (x.groupe !== undefined) E(f, `${ou} : « groupe » et « bloc » ne se combinent pas ; garder « bloc », supprimer « groupe »`);
+      if (!estChaine(x.bloc) || !SLUG.test(x.bloc)) E(f, `${ou}.bloc : slug invalide ${val(x.bloc)}`);
+      else if (!vus.has(x.bloc)) E(f, `${ou}.bloc : ${q(x.bloc)} n'est le bloc d'aucune étape (blocs des étapes : ${[...vus].join(', ')})`);
+    });
+    ingredients.forEach((x) => {
+      if (x.groupe !== undefined && x.bloc === undefined) {
+        E(f, `ingredients[${d.ingredients.indexOf(x) + 1}].groupe : interdit dans une recette en blocs (le bloc remplace le groupe ; sans bloc = pour toute la recette)`);
+      }
+    });
+    // Version de référence : chaque cuisson et chaque composant devrait former un bloc.
+    const p = r.noeud(prep);
+    if (d.reference === true && p?.type === 'preparation') {
+      const absents = [...r.liensDe(prep, 'cuisson'), ...r.liensDe(prep, 'composant')].map((l) => l.vers).filter((s) => !vus.has(s));
+      if (absents.length) A(f, `version de référence : ${absents.map(q).join(', ')} (lien${absents.length > 1 ? 's' : ''} de ${q(prep)}) ne forme${absents.length > 1 ? 'nt' : ''} aucun bloc`);
+    }
   };
 
   // ---------- Slugs uniques sur tout le réseau ----------
@@ -263,7 +320,7 @@ export function validerReseau(r) {
     else d.ingredients.forEach((x, i) => {
       const ou = `ingredients[${i + 1}]`;
       if (!estObjet(x)) return E(f, `${ou} : objet attendu`);
-      cles(f, x, ['ingredient', 'preparation', 'qte', 'unite', 'precision', 'groupe'], ou);
+      cles(f, x, ['ingredient', 'preparation', 'qte', 'unite', 'precision', 'groupe', 'bloc'], ou);
       const a = x.ingredient !== undefined;
       const b = x.preparation !== undefined;
       if (a === b) E(f, `${ou} : exactement une des clés « ingredient » ou « preparation » requise`);
@@ -282,8 +339,7 @@ export function validerReseau(r) {
       if (estChaine(x.precision) && x.precision[0] !== x.precision[0].toLowerCase()) A(f, `${ou}.precision : à écrire en minuscules (${q(x.precision)})`);
       chaineOpt(f, x, 'groupe', `${ou}.groupe`);
     });
-    if (!Array.isArray(d.etapes) || d.etapes.length === 0) E(f, 'etapes : liste non vide requise');
-    else d.etapes.forEach((e, i) => { if (!estChaine(e)) E(f, `etapes[${i + 1}] : chaîne non vide requise`); });
+    blocs(f, d);
     pasDeH1(f);
   }
 

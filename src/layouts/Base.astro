@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Arbre from '../components/Arbre.astro';
 import Recherche from '../components/Recherche.astro';
+import Seo from '../components/Seo.astro';
 import { lentilleDe, reseau, url } from '../lib/site';
 
 interface Props {
@@ -10,8 +11,10 @@ interface Props {
   /** slug du nœud de la page (surligné dans l'arbre) */
   courant?: string;
   classe?: string;
+  /** type Open Graph (défaut : website) */
+  type?: string;
 }
-const { titre, description = 'Les recettes rangées en réseau : techniques, préparations de base, profils aromatiques et ingrédients.', courant, classe } = Astro.props;
+const { titre, description = 'Les recettes rangées en réseau : techniques, préparations de base, profils aromatiques et ingrédients.', courant, classe, type } = Astro.props;
 const titreComplet = titre === 'Généalogie des recettes' ? titre : `${titre} — Généalogie des recettes`;
 // Lentille proposée par défaut (si le visiteur n'en a pas encore choisi une).
 const indice = lentilleDe(courant ? reseau().noeud(courant)?.type : undefined) ?? 'cuisson';
@@ -23,6 +26,7 @@ const indice = lentilleDe(courant ? reseau().noeud(courant)?.type : undefined) ?
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{titreComplet}</title>
   <meta name="description" content={description} />
+  <Seo titre={titreComplet} {description} {type} />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   <script is:inline define:vars={{ indice }}>
@@ -31,7 +35,7 @@ const indice = lentilleDe(courant ? reseau().noeud(courant)?.type : undefined) ?
     document.documentElement.dataset.lentille = l || indice;
     document.documentElement.classList.add('js');
   </script>
-  <noscript><style>.enfants[hidden]{display:block!important}.lentille{display:block!important}.choix-lentille,.ouvrir-arbre{display:none!important}.panneau-version[hidden]{display:block!important}</style></noscript>
+  <noscript><style>.choix-lentille,.arbre-lentilles,.ouvrir-arbre{display:none!important}.panneau-version[hidden]{display:block!important}</style></noscript>
 </head>
 <body class={classe}>
   <a class="evitement" href="#contenu">Aller au contenu</a>

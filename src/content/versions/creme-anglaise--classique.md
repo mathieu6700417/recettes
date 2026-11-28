@@ -24,11 +24,11 @@ ingredients:
     unite: ''
     precision: fendue et grattée
 etapes:
-  - Porter le lait à ébullition avec la gousse de vanille fendue et grattée, couvrir et infuser 10 minutes.
-  - Blanchir les jaunes avec le sucre au fouet, jusqu'à ce que le mélange éclaircisse.
-  - Verser le lait bouillant en filet sur les jaunes en fouettant, puis remettre dans la casserole.
-  - 'Cuire à feu doux en remuant en huit avec une spatule jusqu''à 83-85 °C : la crème nappe la spatule et un doigt passé dessus y laisse une trace nette.'
-  - Filtrer aussitôt et refroidir en plongeant la casserole dans un bain d'eau glacée. Conserver 2 jours au froid.
+  - { bloc: cuire-a-la-nappe, texte: "Porter le lait à ébullition avec la gousse de vanille fendue et grattée, couvrir et infuser 10 minutes." }
+  - { bloc: cuire-a-la-nappe, texte: "Blanchir les jaunes avec le sucre au fouet, jusqu'à ce que le mélange éclaircisse." }
+  - { bloc: cuire-a-la-nappe, texte: "Verser le lait bouillant en filet sur les jaunes en fouettant, puis remettre dans la casserole." }
+  - { bloc: cuire-a-la-nappe, texte: "Cuire à feu doux en remuant en huit avec une spatule jusqu'à 83-85 °C : la crème nappe la spatule et un doigt passé dessus y laisse une trace nette." }
+  - { bloc: cuire-a-la-nappe, texte: "Filtrer aussitôt et refroidir en plongeant la casserole dans un bain d'eau glacée. Conserver 2 jours au froid." }
 ---
 
 Rendement : environ 55 cl (portions = 9 cl de sauce). Au-delà de 85 °C la crème tranche : un coup de mixeur plongeant peut la sauver.

@@ -86,6 +86,8 @@ export const BASES = {
   bechamel: b('Sauce béchamel'),
   'compotee-d-oignons': b("Compotée d'oignons"),
   'pate-a-pain': b('Pâte à pain'),
+  // Ajoutée avec les recettes de pommes de terre et de fenouil
+  'puree-de-pommes-de-terre': b('Purée de pommes de terre'),
 };
 
 /** Plats : slug → { origine } (titre libre) */
@@ -119,6 +121,13 @@ export const PLATS = Object.fromEntries(Object.entries({
   'risotto-aux-champignons': 'IT', 'cepes-a-la-bordelaise': 'FR',
   'saint-jacques-a-la-fondue-de-poireaux': 'FR', 'tarte-tatin': 'FR', 'poires-belle-helene': 'FR',
   'crumble-aux-pommes': 'GB', 'mont-blanc': 'FR', 'pate-de-coing': 'FR',
+  // Pommes de terre et fenouil
+  'gratin-dauphinois': 'FR', 'pommes-sarladaises': 'FR', 'pommes-frites': 'BE',
+  'hachis-parmentier': 'FR', aligot: 'FR', tartiflette: 'FR', 'pommes-anna': 'FR',
+  rosti: 'CH', 'tortilla-espagnole': 'ES', 'gnocchi-di-patate': 'IT',
+  'salade-de-pommes-de-terre': 'DE', 'pommes-boulangere': 'FR', 'fenouil-braise': 'FR',
+  'fenouil-roti': 'FR', 'salade-de-fenouil-a-l-orange': 'IT', 'gratin-de-fenouil': 'FR',
+  'bar-au-fenouil': 'FR', 'pommes-de-terre-et-fenouil-rotis': 'FR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });

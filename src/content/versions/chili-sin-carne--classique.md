@@ -22,10 +22,10 @@ ingredients:
   - { ingredient: huile-neutre, qte: 2, unite: "c. à soupe" }
   - { ingredient: sel, qte: null, unite: "" }
 etapes:
-  - "Chauffer l'huile dans une cocotte et faire revenir oignons et poivron 8 minutes à feu moyen, puis ajouter l'ail."
-  - "Ajouter chili en poudre, cumin, origan et piment, remuer 1 minute."
-  - "Ajouter les dés de patate douce et les remuer 2 minutes pour les enrober d'épices."
-  - "Verser le concentré de tomate, les tomates pelées écrasées et le bouillon de légumes. Saler. Porter à frémissement."
-  - "Couvrir et mijoter 20 minutes à feu doux, jusqu'à ce que la patate douce commence à s'attendrir."
-  - "Ajouter les haricots rouges et poursuivre 15 à 20 minutes à découvert pour épaissir. Rectifier le sel et servir avec du riz."
+  - { bloc: ragout, texte: "Chauffer l'huile dans une cocotte et faire revenir oignons et poivron 8 minutes à feu moyen, puis ajouter l'ail." }
+  - { bloc: ragout, texte: "Ajouter chili en poudre, cumin, origan et piment, remuer 1 minute." }
+  - { bloc: ragout, texte: "Ajouter les dés de patate douce et les remuer 2 minutes pour les enrober d'épices." }
+  - { bloc: ragout, texte: "Verser le concentré de tomate, les tomates pelées écrasées et le bouillon de légumes. Saler. Porter à frémissement." }
+  - { bloc: ragout, texte: "Couvrir et mijoter 20 minutes à feu doux, jusqu'à ce que la patate douce commence à s'attendrir." }
+  - { bloc: ragout, texte: "Ajouter les haricots rouges et poursuivre 15 à 20 minutes à découvert pour épaissir. Rectifier le sel et servir avec du riz." }
 ---

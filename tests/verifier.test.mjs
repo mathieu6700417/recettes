@@ -2,6 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chargerReseau } from '../scripts/lib/reseau.mjs';
@@ -88,4 +90,51 @@ test('saison : chaque forme invalide est signalée', () => {
   assert.match(r.sortie, /« petit-oignon »\)\.saison\[3\] : mois 9 déjà cité/);
   assert.match(r.sortie, /« carotte »\)\.saison : liste non vide requise/);
   assert.match(r.sortie, /« ail »\)\.saison : liste de mois \(entiers de 1 à 12\) attendue \(reçu « septembre »\)/);
+});
+
+test('--a-convertir liste les versions dont les étapes ne sont pas rattachées aux blocs', () => {
+  const r = spawnSync(process.execPath, [path.join(projet, 'scripts', 'verifier.mjs'), '--a-convertir', path.join(fixtures, 'valide')], { cwd: projet, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /versions\/boeuf-bourguignon--classique\.md/);
+  assert.doesNotMatch(r.stdout, /coq-au-vin--classique/);
+  assert.match(r.stdout, /6 versions à convertir en blocs sur 7 \(1 convertie\)/);
+});
+
+test('les ingrédients jamais utilisés sont résumés par défaut, détaillés avec --inutilises', async () => {
+  // Copie temporaire du jeu valide, avec deux ingrédients que rien n'utilise.
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'verifier-inutilises-'));
+  try {
+    const dossier = path.join(tmp, 'valide');
+    await fs.cp(path.join(fixtures, 'valide'), dossier, { recursive: true });
+    await fs.appendFile(
+      path.join(dossier, 'ingredients', 'epices.yaml'),
+      '  - slug: ingredient-orphelin-un\n    nom: orphelin un\n  - slug: ingredient-orphelin-deux\n    nom: orphelin deux\n',
+    );
+    const lancer = (...a) => spawnSync(process.execPath, [path.join(projet, 'scripts', 'verifier.mjs'), ...a, dossier], { cwd: projet, encoding: 'utf8' });
+    const court = lancer();
+    const detail = lancer('--inutilises');
+    assert.equal(court.status, 0, court.stdout + court.stderr);
+    assert.equal(detail.status, 0, detail.stdout + detail.stderr);
+
+    // Par défaut : aucune ligne détaillée, un résumé chiffré par fichier, mention de l'option.
+    assert.doesNotMatch(court.stdout, /ingrédient jamais utilisé : /);
+    assert.match(court.stdout, /Résumé/);
+    assert.match(court.stdout, /2 ingrédients du référentiel jamais utilisés/);
+    assert.match(court.stdout, /ingredients\/epices\.yaml : 2/);
+    assert.match(court.stdout, /--inutilises|npm run inutilises/);
+
+    // Avec --inutilises : exactement les deux lignes attendues, pas de résumé.
+    const lignes = detail.stdout.match(/ingrédient jamais utilisé : .*/g) ?? [];
+    assert.equal(lignes.length, 2, detail.stdout);
+    assert.match(lignes[0], /ingrédient jamais utilisé : .*ingredient-orphelin-un/);
+    assert.match(lignes[1], /ingrédient jamais utilisé : .*ingredient-orphelin-deux/);
+    assert.doesNotMatch(detail.stdout, /Résumé/);
+
+    // Le total d'avertissements est identique dans les deux modes (et les inclut).
+    const total = (s) => s.match(/(\d+) erreurs?, (\d+) avertissements?\s*$/).slice(1).join('/');
+    assert.equal(total(court.stdout), total(detail.stdout), 'le total reste identique');
+    assert.ok(Number(total(court.stdout).split('/')[1]) >= 2);
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
 });

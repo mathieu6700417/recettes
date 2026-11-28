@@ -14,11 +14,11 @@ ingredients:
   - { ingredient: sel, qte: 1, unite: pincée }
   - { ingredient: poivre, qte: null, unite: "" }
 etapes:
-  - "Sortir le jaune, la moutarde et l'huile à l'avance : tous doivent être à température ambiante (18 à 20 °C)."
-  - "Dans un bol large et stable (posé sur un torchon humide), fouetter le jaune avec la moutarde et le sel pendant 30 secondes."
-  - "Verser l'huile goutte à goutte en fouettant sans cesse, jusqu'à ce que le mélange épaississe et blanchisse."
-  - "Verser alors le reste de l'huile en filet fin et régulier, sans cesser de fouetter ; si la sauce devient très ferme, l'éclaircir d'un peu de vinaigre."
-  - "Incorporer le vinaigre, poivrer et rectifier l'assaisonnement. Conserver au frais, 2 jours au maximum."
+  - { bloc: mise-en-place, texte: "Sortir le jaune, la moutarde et l'huile à l'avance : tous doivent être à température ambiante (18 à 20 °C)." }
+  - { bloc: monter-une-emulsion, texte: "Dans un bol large et stable (posé sur un torchon humide), fouetter le jaune avec la moutarde et le sel pendant 30 secondes." }
+  - { bloc: monter-une-emulsion, texte: "Verser l'huile goutte à goutte en fouettant sans cesse, jusqu'à ce que le mélange épaississe et blanchisse." }
+  - { bloc: monter-une-emulsion, texte: "Verser alors le reste de l'huile en filet fin et régulier, sans cesser de fouetter ; si la sauce devient très ferme, l'éclaircir d'un peu de vinaigre." }
+  - { bloc: monter-une-emulsion, texte: "Incorporer le vinaigre, poivrer et rectifier l'assaisonnement. Conserver au frais, 2 jours au maximum." }
 ---
 
 Rattrapage d'une mayonnaise tranchée : mettre 1 c. à café de moutarde dans un bol propre, y verser la

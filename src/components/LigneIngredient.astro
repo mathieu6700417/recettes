@@ -1,0 +1,22 @@
+---
+// Une ligne d'ingrédient de version (cochable en mode cuisine). Les attributs data-* servent
+// au recalcul des quantités selon les portions (script de Versions.astro).
+interface Props {
+  l: {
+    qte: number | null; unite: string; nom: string; pluriel?: string; elision?: boolean; masse?: string;
+    href?: string; precision?: string; quantite: string; liaison: string; affiche: string;
+  };
+}
+const { l } = Astro.props;
+---
+<li>
+  <label>
+    <input type="checkbox" class="coche" />
+    <span class="texte ligne-ing" data-qte={l.qte ?? undefined} data-unite={l.unite} data-nom={l.nom}
+      data-pluriel={l.pluriel} data-elision={l.elision === undefined ? undefined : String(l.elision)} data-masse={l.masse}>
+      {l.quantite && <><span class="q">{l.quantite}</span>{' '}</>}<span class="de">{l.liaison}</span>{l.href
+        ? <a class="lien-discret nom" href={l.href}>{l.affiche}</a>
+        : <span class="nom">{l.affiche}</span>}{l.precision && <span class="precision">, {l.precision}</span>}
+    </span>
+  </label>
+</li>

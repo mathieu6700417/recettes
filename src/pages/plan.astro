@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { rendreRacines } from '../lib/arbre-html';
+import { LENTILLES, NOMS_LENTILLES, arbres } from '../lib/site';
+
+// Plan du site : l'arbre complet, déplié, dans les 4 lentilles. Lisible sans JavaScript
+// (la barre latérale, elle, charge l'arbre par un script) ; lien depuis le <noscript> de la barre.
+const a = arbres();
+const INTRO: Record<string, string> = {
+  cuisson: 'Les techniques de cuisson, et chaque préparation sous sa première cuisson.',
+  composants: 'Les préparations de base, et chaque préparation sous son premier composant.',
+  profils: 'Les profils aromatiques, et chaque préparation sous son premier profil.',
+  ingredients: "Les familles d'ingrédients et leur hiérarchie.",
+};
+---
+<Base titre="Plan du site" description="Toutes les pages du site, rangées dans les quatre lentilles de l'arbre : cuisson, composants, profils et ingrédients.">
+  <article class="plan-site">
+    <h1>Plan du site</h1>
+    <p>L'arbre complet du réseau, vu sous ses quatre angles.</p>
+    <nav aria-label="Lentilles">
+      <ul>
+        {LENTILLES.map((l) => <li><a href={`#plan-${l}`}>{NOMS_LENTILLES[l]}</a></li>)}
+      </ul>
+    </nav>
+    <div class="arbre arbre-plan">
+      {LENTILLES.map((l) => (
+        <section aria-labelledby={`plan-${l}`}>
+          <h2 id={`plan-${l}`}>{NOMS_LENTILLES[l]}</h2>
+          <p>{INTRO[l]}</p>
+          <Fragment set:html={rendreRacines(a.racines[l], l, 'plan')} />
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>

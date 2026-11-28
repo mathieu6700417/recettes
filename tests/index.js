@@ -5,3 +5,7 @@ import './verifier.test.mjs';
 import './quantites.test.mjs';
 import './cuisiner.test.mjs';
 import './derives.test.mjs';
+import './blocs.test.mjs';
+import './jsonld.test.mjs';
+import './arbre.test.mjs';
+import './graphe-local.test.mjs';

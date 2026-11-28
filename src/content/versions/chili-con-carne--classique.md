@@ -22,10 +22,10 @@ ingredients:
   - { ingredient: huile-neutre, qte: 2, unite: "c. à soupe" }
   - { ingredient: sel, qte: null, unite: "" }
 etapes:
-  - "Chauffer l'huile dans une cocotte, ajouter la viande hachée et la faire dorer 8 minutes à feu vif en l'émiettant, jusqu'à évaporation du jus. Réserver."
-  - "Dans la même cocotte, faire revenir oignons et poivron 8 minutes, ajouter l'ail."
-  - "Ajouter chili en poudre, cumin, origan et piment, remuer 1 minute."
-  - "Remettre la viande, ajouter le concentré de tomate, les tomates pelées écrasées et le bouillon. Saler. Porter à frémissement."
-  - "Couvrir et mijoter 1 heure à feu très doux, en remuant de temps en temps."
-  - "Ajouter les haricots rouges et poursuivre 20 minutes à découvert pour épaissir. Rectifier le sel et servir avec du riz."
+  - { bloc: ragout, texte: "Chauffer l'huile dans une cocotte, ajouter la viande hachée et la faire dorer 8 minutes à feu vif en l'émiettant, jusqu'à évaporation du jus. Réserver." }
+  - { bloc: ragout, texte: "Dans la même cocotte, faire revenir oignons et poivron 8 minutes, ajouter l'ail." }
+  - { bloc: ragout, texte: "Ajouter chili en poudre, cumin, origan et piment, remuer 1 minute." }
+  - { bloc: ragout, texte: "Remettre la viande, ajouter le concentré de tomate, les tomates pelées écrasées et le bouillon. Saler. Porter à frémissement." }
+  - { bloc: ragout, texte: "Couvrir et mijoter 1 heure à feu très doux, en remuant de temps en temps." }
+  - { bloc: ragout, texte: "Ajouter les haricots rouges et poursuivre 20 minutes à découvert pour épaissir. Rectifier le sel et servir avec du riz." }
 ---

@@ -1,54 +1,47 @@
 ---
-import { LENTILLES, NOMS_LENTILLES, aDeplier, arbres } from '../lib/site';
-import NoeudArbre from './NoeudArbre.astro';
+import { LENTILLES, NOMS_LENTILLES, url } from '../lib/site';
 
 interface Props {
   /** slug du nœud de la page courante */
   courant?: string;
 }
 const { courant } = Astro.props;
-const a = arbres();
-const ouverts = aDeplier(courant);
 ---
-<nav class="arbre" aria-label="Arbre du réseau">
+<nav class="arbre" aria-label="Arbre du réseau" data-courant={courant} data-source={url('arbre.html')}>
   <div class="choix-lentille" role="group" aria-label="Lentille de l'arbre">
     {LENTILLES.map((l) => (
       <button type="button" class="bascule" data-lentille={l} aria-pressed="false">{NOMS_LENTILLES[l]}</button>
     ))}
   </div>
-  {LENTILLES.map((l) => (
-    <div class="lentille" data-lentille={l}>
-      <h2 class="visually-hidden">Lentille {NOMS_LENTILLES[l].toLowerCase()}</h2>
-      <ul class="racines">
-        {a.racines[l].map((b) => (
-          <NoeudArbre branche={b} lentille={l} ouverts={ouverts[l]} courant={courant} racine />
-        ))}
-      </ul>
-    </div>
-  ))}
+  {/* L'arbre (identique sur toutes les pages) est chargé depuis arbre.html par le script ci-dessous. */}
+  <div class="arbre-lentilles" aria-busy="true">
+    <p class="arbre-etat" role="status">Chargement de l'arbre…</p>
+  </div>
+  <noscript><p class="arbre-plan-lien"><a href={url('plan/')}>Plan du site</a> : toutes les pages, rangées en arbre.</p></noscript>
 </nav>
 
 <script>
+  import { ajouterParent, ancetres } from '../lib/arbre-courant';
+
   const CLE_LENTILLE = 'recettes:lentille';
   const CLE_OUVERTS = 'recettes:ouverts-v2';
   const lire = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
   const ecrire = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } };
 
+  const nav = document.querySelector<HTMLElement>('nav.arbre')!;
+  const zone = nav.querySelector<HTMLElement>('.arbre-lentilles')!;
+
   function choisir(l: string, memoriser = true) {
     document.documentElement.dataset.lentille = l;
-    document.querySelectorAll<HTMLButtonElement>('.choix-lentille .bascule').forEach((b) => {
+    nav.querySelectorAll<HTMLButtonElement>('.choix-lentille .bascule').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.lentille === l));
     });
     if (memoriser) ecrire(CLE_LENTILLE, l);
   }
   choisir(document.documentElement.dataset.lentille || 'cuisson', false);
-  document.querySelectorAll<HTMLButtonElement>('.choix-lentille .bascule').forEach((b) => {
+  nav.querySelectorAll<HTMLButtonElement>('.choix-lentille .bascule').forEach((b) => {
     b.addEventListener('click', () => { choisir(b.dataset.lentille!); montrerCourant(); });
   });
-
-  let memo: string[] = [];
-  try { memo = JSON.parse(lire(CLE_OUVERTS) || '[]'); } catch { memo = []; }
-  const ensemble = new Set(Array.isArray(memo) ? memo : []);
 
   function basculer(btn: HTMLButtonElement, ouvrir: boolean) {
     const cible = document.getElementById(btn.getAttribute('aria-controls')!);
@@ -59,27 +52,75 @@ const ouverts = aDeplier(courant);
     if (libelle) libelle.textContent = libelle.textContent!.replace(/^(Replier|Déplier)/, ouvrir ? 'Replier' : 'Déplier');
   }
 
-  document.querySelectorAll<HTMLButtonElement>('.arbre .deplier').forEach((btn) => {
-    const id = btn.dataset.id!;
-    if (ensemble.has(id)) basculer(btn, true);
-    if (btn.getAttribute('aria-expanded') === 'true') ensemble.add(id);
-    btn.addEventListener('click', () => {
-      const ouvrir = btn.getAttribute('aria-expanded') !== 'true';
-      basculer(btn, ouvrir);
-      if (ouvrir) ensemble.add(id); else ensemble.delete(id);
-      ecrire(CLE_OUVERTS, JSON.stringify([...ensemble]));
+  /** Surligne le nœud courant et déplie ses ancêtres, dans chaque lentille. */
+  function appliquerCourant(courant: string) {
+    zone.querySelectorAll<HTMLElement>('.lentille').forEach((lentille) => {
+      const parents = new Map<string, (string | null)[]>();
+      lentille.querySelectorAll<HTMLElement>('li[data-cle]').forEach((li) => {
+        const parent = li.parentElement?.closest<HTMLElement>('li[data-cle]');
+        ajouterParent(parents, li.dataset.cle!, parent?.dataset.cle ?? null);
+      });
+      const ouverts = ancetres(parents, courant);
+      lentille.querySelectorAll<HTMLElement>('li[data-cle]').forEach((li) => {
+        const cle = li.dataset.cle!;
+        if (cle === courant) {
+          li.classList.add('courant');
+          li.querySelector(':scope > .ligne > a')?.setAttribute('aria-current', 'page');
+        }
+        if (ouverts.has(cle)) {
+          const btn = li.querySelector<HTMLButtonElement>(':scope > .ligne > .deplier');
+          if (btn) basculer(btn, true);
+        }
+      });
     });
-  });
-  ecrire(CLE_OUVERTS, JSON.stringify([...ensemble]));
+  }
+
+  /** Branches dépliées mémorisées, et boutons déplier/replier. */
+  function brancherBoutons() {
+    let memo: string[] = [];
+    try { memo = JSON.parse(lire(CLE_OUVERTS) || '[]'); } catch { memo = []; }
+    const ensemble = new Set(Array.isArray(memo) ? memo : []);
+    zone.querySelectorAll<HTMLButtonElement>('.deplier').forEach((btn) => {
+      const id = btn.dataset.id!;
+      if (ensemble.has(id)) basculer(btn, true);
+      if (btn.getAttribute('aria-expanded') === 'true') ensemble.add(id);
+      btn.addEventListener('click', () => {
+        const ouvrir = btn.getAttribute('aria-expanded') !== 'true';
+        basculer(btn, ouvrir);
+        if (ouvrir) ensemble.add(id); else ensemble.delete(id);
+        ecrire(CLE_OUVERTS, JSON.stringify([...ensemble]));
+      });
+    });
+    ecrire(CLE_OUVERTS, JSON.stringify([...ensemble]));
+  }
 
   // Faire apparaître le nœud courant dans la zone visible de la barre latérale.
   function montrerCourant() {
     const lateral = document.querySelector<HTMLElement>('.lateral-defilant');
-    const courant = document.querySelector<HTMLElement>(`.lentille[data-lentille="${document.documentElement.dataset.lentille}"] .noeud.courant > .ligne`);
+    const courant = zone.querySelector<HTMLElement>(`.lentille[data-lentille="${document.documentElement.dataset.lentille}"] .noeud.courant > .ligne`);
     if (!lateral || !courant || lateral.scrollHeight <= lateral.clientHeight) return;
     const r = courant.getBoundingClientRect();
     const rl = lateral.getBoundingClientRect();
     if (r.bottom > rl.bottom || r.top < rl.top) lateral.scrollTop += r.top - rl.top - rl.height / 2;
   }
-  montrerCourant();
+
+  async function charger() {
+    try {
+      const rep = await fetch(nav.dataset.source!);
+      if (!rep.ok) throw new Error(`HTTP ${rep.status}`);
+      const html = await rep.text();
+      if (!html.includes('class="lentille"')) throw new Error('fragment inattendu');
+      zone.innerHTML = html;
+    } catch {
+      const plan = nav.dataset.source!.replace(/arbre\.html$/, 'plan/');
+      zone.innerHTML = `<p class="arbre-etat arbre-erreur" role="status">L'arbre n'a pas pu être chargé. <a href="${plan}">Voir le plan du site</a>.</p>`;
+      zone.removeAttribute('aria-busy');
+      return;
+    }
+    zone.removeAttribute('aria-busy');
+    if (nav.dataset.courant) appliquerCourant(nav.dataset.courant);
+    brancherBoutons();
+    montrerCourant();
+  }
+  charger();
 </script>

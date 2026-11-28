@@ -31,12 +31,12 @@ ingredients:
     unite: g
     precision: facultatif, en fin de cuisson
 etapes:
-  - Porter le lait à ébullition avec la vanille, couvrir et infuser 10 minutes.
-  - Blanchir les jaunes avec le sucre, puis ajouter l'amidon sans former de grumeaux.
-  - Verser le lait bouillant en fouettant, remettre dans la casserole.
-  - Cuire à feu moyen en fouettant sans arrêt, y compris le fond, et compter 1 à 2 minutes de franche ébullition.
-  - Hors du feu, ajouter le beurre si l'on en met. Débarrasser aussitôt dans un plat, filmer au contact et refroidir vite jusqu'à 4 °C.
-  - Lisser au fouet avant de pocher ou de garnir.
+  - { bloc: epaissir-a-l-amidon, texte: "Porter le lait à ébullition avec la vanille, couvrir et infuser 10 minutes." }
+  - { bloc: epaissir-a-l-amidon, texte: "Blanchir les jaunes avec le sucre, puis ajouter l'amidon sans former de grumeaux." }
+  - { bloc: epaissir-a-l-amidon, texte: "Verser le lait bouillant en fouettant, remettre dans la casserole." }
+  - { bloc: epaissir-a-l-amidon, texte: "Cuire à feu moyen en fouettant sans arrêt, y compris le fond, et compter 1 à 2 minutes de franche ébullition." }
+  - { bloc: epaissir-a-l-amidon, texte: "Hors du feu, ajouter le beurre si l'on en met. Débarrasser aussitôt dans un plat, filmer au contact et refroidir vite jusqu'à 4 °C." }
+  - { bloc: epaissir-a-l-amidon, texte: "Lisser au fouet avant de pocher ou de garnir." }
 ---
 
 Rendement : environ 650 g. L'ébullition est indispensable : elle détruit l'amylase du jaune, qui liquéfierait la crème. Allégée de crème fouettée, c'est la crème diplomate ; additionnée de beurre, la mousseline.

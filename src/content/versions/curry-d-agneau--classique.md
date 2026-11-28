@@ -8,7 +8,7 @@ temps: { preparation: 25, cuisson: 100 }
 difficulte: moyen
 ingredients:
   - { ingredient: epaule-d-agneau, qte: 800, unite: g, precision: "en cubes de 4 cm" }
-  - { ingredient: yaourt, qte: 150, unite: g, precision: "nature" }
+  - { ingredient: yaourt, qte: 150, unite: g, precision: "nature", bloc: mise-en-place }
   - { ingredient: oignon, qte: 3, unite: "", precision: "émincés" }
   - { ingredient: ail, qte: 4, unite: gousse, precision: "hachées" }
   - { ingredient: gingembre-frais, qte: 30, unite: g, precision: "râpé" }
@@ -23,10 +23,11 @@ ingredients:
   - { ingredient: eau, qte: 30, unite: cl }
   - { ingredient: sel, qte: null, unite: "" }
 etapes:
-  - "Mélanger l'agneau avec le yaourt, la moitié du gingembre, le curcuma et du sel. Laisser mariner 1 heure au frais."
-  - "Dans une cocotte, chauffer le ghee et dorer les oignons 15 minutes à feu moyen, jusqu'à belle coloration brune."
-  - "Ajouter l'ail et le reste du gingembre 1 minute, puis le cumin, la coriandre et le cayenne 1 minute en remuant."
-  - "Ajouter l'agneau avec sa marinade et saisir 5 minutes en remuant."
-  - "Ajouter les tomates écrasées et l'eau, saler. Porter à frémissement, couvrir et cuire 1 h 15 à feu doux, jusqu'à ce que la viande soit tendre."
-  - "Hors du feu, ajouter le garam masala, laisser reposer 5 minutes, parsemer de coriandre fraîche. Servir avec du riz basmati."
+  - { bloc: mise-en-place, texte: "Mélanger l'agneau avec le yaourt, la moitié du gingembre, le curcuma et du sel. Laisser mariner 1 heure au frais." }
+  - { bloc: ragout, texte: "Dans une cocotte, chauffer le ghee et dorer les oignons 15 minutes à feu moyen, jusqu'à belle coloration brune." }
+  - { bloc: ragout, texte: "Ajouter l'ail et le reste du gingembre 1 minute, puis le cumin, la coriandre et le cayenne 1 minute en remuant." }
+  - { bloc: ragout, texte: "Ajouter l'agneau avec sa marinade et saisir 5 minutes en remuant." }
+  - { bloc: ragout, texte: "Ajouter les tomates écrasées et l'eau, saler. Porter à frémissement, couvrir et cuire 1 h 15 à feu doux, jusqu'à ce que la viande soit tendre." }
+  - { bloc: ragout, texte: "Hors du feu, ajouter le garam masala, laisser reposer 5 minutes, parsemer de coriandre fraîche." }
+  - { bloc: service, texte: "Servir avec du riz basmati." }
 ---

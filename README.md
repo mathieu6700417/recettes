@@ -27,7 +27,8 @@ La variable `CONTENU_DIR` permet de pointer vers n'importe quel dossier de conte
 dossier a son propre cache Astro, voir `astro.config.mjs`).
 
 ```sh
-npm test           # vérificateur, quantités, « cuisiner avec ce que j'ai » (node:test)
+npm test           # node:test : vérificateur, recettes en blocs, dérivés (régime, saison),
+                   # arbre, quantités, « cuisiner avec ce que j'ai », graphe local
 ```
 
 ## Ajouter une recette
@@ -41,12 +42,17 @@ plats, profils, familles) ne s'étendent pas sans décision.
    caractères). Corps : `## Principe`, éventuellement `## Proportions de base`, `## Gestes clés`.
 2. **Sa version de référence** : `src/content/versions/<slug>--classique.md` avec
    `reference: true`, portions, temps, difficulté, ingrédients chiffrés (slugs du référentiel,
-   ou une base via `preparation:`) et étapes. Une autre version (`<slug>--maison.md`…) prend
+   ou une base via `preparation:`) et étapes. Les recettes s'écrivent **en blocs** : chaque
+   étape est `{bloc, texte}` (bloc = technique, base ou `mise-en-place` / `service`) et un
+   ingrédient peut porter le `bloc` où il sert ; l'ancienne forme (étapes en chaînes) reste
+   acceptée avec un avertissement, `npm run a-convertir` liste ces versions. Une autre version (`<slug>--maison.md`…) prend
    `reference: false` et décrit ses `ecarts`. Le `statut` (`a-relire`, `relu-agent`,
    `relu-mathieu`) alimente la page « À relire ».
 3. **Les ingrédients manquants** vont dans le référentiel `src/content/ingredients/<famille>.yaml`
    (`nom`, `pluriel`, `parent`, `synonymes`, `techniques`, `substituts`, `placard`, `elision`,
-   `masse`) : c'est lui qui accorde l'affichage (« 2 gousses d'ail », « 1 kg de dinde »).
+   `masse`, `saison`) : c'est lui qui accorde l'affichage (« 2 gousses d'ail », « 1 kg de dinde »).
+   `saison` (mois de pleine saison, hérité du parent) alimente « De saison ce mois-ci » ; le
+   régime végétarien se déduit des ingrédients, sans champ à saisir.
 4. `npm run verifier` jusqu'à zéro erreur, puis contrôle du rendu avec `npm run dev`.
 
 Le site calcule seul le sens inverse des liens (descendants, cousins, « utilisé dans »).
@@ -55,22 +61,34 @@ Le site calcule seul le sens inverse des liens (descendants, cousins, « utilis�
 
 ```
 CONTENU-v2.md                 contrat du format de contenu
-scripts/verifier.mjs          vérificateur (npm run verifier)
+scripts/verifier.mjs          vérificateur (npm run verifier, inutilises, a-convertir)
+scripts/migrer-v1.mjs         migration unique de l'ancien format (v1) vers le réseau
 scripts/lib/reseau.mjs        chargement du contenu en graphe typé (vérificateur ET site)
 scripts/lib/valider.mjs       règles de validation ; listes.mjs : listes fermées
+scripts/lib/blocs.mjs         recettes en blocs : forme des étapes, découpage en segments
+scripts/lib/derives.mjs       régime végétarien et mois de saison, déduits du réseau
 src/content.config.ts         collections Astro (schémas, rendu Markdown des corps)
+src/layouts/Base.astro        gabarit commun des pages
 src/lib/site.ts               le réseau vu par le site : adresses, titres, lentilles de
                               l'arbre, voisinages, cousins (build uniquement)
+src/lib/arbre-html.ts         rendu HTML de l'arbre (fragment replié, plan déplié)
+src/lib/arbre-courant.ts      branches à déplier pour la page courante (navigateur)
 src/lib/quantites.ts          affichage et mise à l'échelle des quantités (build + navigateur)
 src/lib/cuisiner.ts           classement « cuisiner avec ce que j'ai » (build + navigateur)
 src/lib/graphe-local.ts       mise en page du petit graphe SVG de chaque fiche
 src/lib/format.ts             drapeaux, durées, normalisation
-src/components/               Arbre + NoeudArbre (barre latérale à 4 lentilles), Recherche,
-                              Versions (onglets, portions, mode cuisine, impression),
-                              GrapheLocal, Ref, SousIngredients
-src/pages/                    accueil, techniques/, preparations/, profils/, ingredients/
-                              (ingrédients et familles), cuisiner/, a-relire/, 404,
-                              recherche.json et cuisiner.json (générés au build)
+src/lib/jsonld.ts             JSON-LD schema.org Recipe des fiches
+src/components/               Arbre (barre latérale à 4 lentilles, chargée depuis arbre.html),
+                              Recherche, Versions (onglets, blocs, portions, mode cuisine,
+                              impression), LigneIngredient, GrapheLocal, Ref, SousIngredients
+src/components/Seo.astro      balises canonical et Open Graph
+src/pages/                    accueil (avec « De saison ce mois-ci »), techniques/,
+                              preparations/, profils/, ingredients/ (ingrédients et familles),
+                              cuisiner/, a-relire/, plan (arbre sans JavaScript), 404
+src/pages/arbre.html.ts       fragment d'arbre partagé, généré une fois au build
+src/pages/recherche.json.ts   index de recherche et cuisiner.json.ts (générés au build)
+src/pages/sitemap.xml.ts      plan du site pour les moteurs de recherche
+public/robots.txt             consignes aux robots d'indexation
 tests/                        tests node:test et jeux de test (tests/fixtures/v2)
 ```
 
@@ -83,12 +101,13 @@ node scripts/verifier.mjs tests/fixtures/v2/valide
 
 Contrôle strict, sans lancer Astro : champs requis, énumérations, unités, slugs référencés et
 du bon type, slugs uniques sur le réseau, listes fermées, cycles, une seule version de
-référence par préparation, mutations ≤ 60 caractères. Code de sortie 1 en cas d'erreur
-(détail dans CONTENU-v2.md, section « Validation »).
+référence par préparation, mutations ≤ 60 caractères, blocs et saisons. Code de sortie 1 en cas
+d'erreur (détail dans CONTENU-v2.md, section « Validation »). Les ingrédients du référentiel
+jamais utilisés sont résumés ; `npm run inutilises` les détaille.
 
 ## Déploiement
 
 À chaque push sur `main` (ou à la main via « Run workflow »), `.github/workflows/deploy.yml`
-vérifie le contenu, construit le site et le publie sur GitHub Pages.
+vérifie le contenu, lance `npm test`, construit le site et le publie sur GitHub Pages.
 Dans les réglages du dépôt : *Settings → Pages → Source : GitHub Actions*.
 L'adresse de base (`/recettes`) est réglée dans `astro.config.mjs`.

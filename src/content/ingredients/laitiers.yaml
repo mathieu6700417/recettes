@@ -21,3 +21,5 @@ ingredients:
   - { slug: yaourt, nom: "yaourt", pluriel: "yaourts", masse: singulier, synonymes: ["yaourt nature", "yaourt grec"], elision: false }
   - { slug: glace-a-la-vanille, nom: "glace à la vanille", synonymes: ["crème glacée vanille"] }
   - { slug: roquefort, nom: "roquefort", synonymes: ["fromage bleu"] }
+  - { slug: reblochon, nom: "reblochon" }
+  - { slug: tome-fraiche, nom: "tome fraîche", synonymes: ["tome fraîche de l'Aubrac", "tome de Laguiole"] }
