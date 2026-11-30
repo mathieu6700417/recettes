@@ -568,6 +568,16 @@ privilégier, céréale complète), nouilles de riz, chou-fleur, clémentine, nu
 | Desserts | poires-pochees-au-vin-rouge | FR | substitution des poires Belle-Hélène |
 | | salade-de-clementines-a-la-cannelle | MA | cru |
 
+Boudin blanc aux pommes (4 plats, charcuterie : aucun tag `regimes`) ; ingrédient ajouté : boudin blanc
+(famille porc, `cholesterol: eviter`) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| boudin-blanc-aux-pommes | FR | poêler ; pommes poêlées au beurre |
+| boudin-blanc-a-la-normande | FR | poêler ; déglaçage au calvados, crème fraîche |
+| boudin-blanc-au-four-aux-pommes | FR | cuire au four ; lit de pommes et d'oignons |
+| bouchees-de-boudin-blanc-aux-pommes | FR | cuire au four ; apéritif sur piques |
+
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au
 citron ; `tajine-d-agneau-aux-pruneaux` → aucun composant, profil ras-el-hanout ;

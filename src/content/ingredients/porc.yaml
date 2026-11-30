@@ -17,6 +17,7 @@ ingredients:
   - { slug: bacon, nom: "bacon", synonymes: ["poitrine fumée en tranches"], cholesterol: eviter }
   - { slug: chair-a-saucisse, nom: "chair à saucisse", synonymes: ["farce de porc", "chair de saucisse"], cholesterol: eviter }
   - { slug: saucisse, nom: "saucisse", pluriel: "saucisses", synonymes: ["saucisse de Toulouse"], techniques: [griller, poeler], cholesterol: eviter }
+  - { slug: boudin-blanc, nom: "boudin blanc", pluriel: "boudins blancs", synonymes: ["boudin blanc de volaille", "boudin blanc de porc", "boudin blanc nature"], techniques: [poeler, cuire-au-four], cholesterol: eviter }
   - { slug: chorizo, nom: "chorizo", synonymes: ["saucisson espagnol"], cholesterol: eviter }
   - { slug: petit-sale, nom: "petit salé", synonymes: ["palette demi-sel", "porc demi-sel"], techniques: [mijoter, pocher], cholesterol: eviter }
   - { slug: saucisse-fumee, parent: saucisse, nom: "saucisse fumée", pluriel: "saucisses fumées", synonymes: ["saucisse de Morteau", "saucisse de Montbéliard"], techniques: [mijoter, pocher] }

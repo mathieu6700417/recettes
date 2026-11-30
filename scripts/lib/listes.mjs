@@ -153,6 +153,9 @@ export const PLATS = Object.fromEntries(Object.entries({
   'papillote-de-cabillaud-aux-poireaux': 'FR', 'veloute-de-chou-fleur-au-curcuma': 'FR',
   'salade-de-lentilles-aux-betteraves': 'FR', 'pho-ga': 'VN', 'cock-a-leekie': 'GB',
   'poires-pochees-au-vin-rouge': 'FR', 'salade-de-clementines-a-la-cannelle': 'MA',
+  // Boudin blanc aux pommes
+  'boudin-blanc-aux-pommes': 'FR', 'boudin-blanc-a-la-normande': 'FR',
+  'boudin-blanc-au-four-aux-pommes': 'FR', 'bouchees-de-boudin-blanc-aux-pommes': 'FR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });
