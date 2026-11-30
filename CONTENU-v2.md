@@ -589,6 +589,25 @@ flocons d'avoine et son d'avoine (`privilegier`, céréale complète), lait écr
 | fromage-blanc-son-d-avoine-fruits-rouges | FR | cru ; fruits rouges frais ou surgelés |
 | pommes-au-four-croustillant-d-avoine | FR | cuire au four ; croustillant de flocons sans beurre |
 
+Plats de légumineuses (4 plats, tous `regimes: [cholesterol]` ; aucun nouvel ingrédient) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| pois-chiches-grilles-aux-epices-au-four | FR | cuire au four ; pois chiches séchés, épices après cuisson |
+| salade-de-haricots-blancs-au-thon | IT | cru ; thon au naturel, oignon rouge, persil |
+| salade-tiede-de-lentilles-aux-legumes-croquants | FR | mijoter ; carotte en rubans, chou rouge cru |
+| soupe-toscane-aux-haricots-blancs | IT | mijoter ; haricots et tomate mixés, sans sauté |
+
+Quatre autres plats de légumineuses (tous `regimes: [cholesterol]` ; ingrédients ajoutés : `pois-casse`
+(`privilegier`), `tahini` (graines : `limiter`)) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| houmous-maison | LB | cru ; huile d'olive mesurée au service |
+| soupe-de-pois-casses | FR | mijoter ; légumes cuits dans l'eau, sans lard |
+| curry-de-pois-chiches-aux-epinards-et-tomates | IN | mijoter ; sans lait de coco, sans matière grasse |
+| lentilles-vertes-mijotees-aux-carottes-et-oignons | FR | mijoter ; façon petit salé sans viande |
+
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au
 citron ; `tajine-d-agneau-aux-pruneaux` → aucun composant, profil ras-el-hanout ;

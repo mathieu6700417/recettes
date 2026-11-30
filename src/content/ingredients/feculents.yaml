@@ -35,3 +35,4 @@ ingredients:
   - { slug: farine-de-pois-chiche, nom: "farine de pois chiche", synonymes: ["besan", "farine de gram"], cholesterol: privilegier }
   - { slug: lentille, nom: "lentille", pluriel: "lentilles", synonymes: ["lentilles vertes du Puy"], cholesterol: privilegier }
   - { slug: lentille-corail, parent: lentille, nom: "lentille corail", pluriel: "lentilles corail", synonymes: ["lentilles rouges", "masoor dal"], techniques: [mijoter] }
+  - { slug: pois-casse, nom: "pois cassé", pluriel: "pois cassés", synonymes: ["pois cassés secs", "pois secs"], elision: false, cholesterol: privilegier, techniques: [mijoter] }

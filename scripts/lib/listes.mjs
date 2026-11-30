@@ -159,6 +159,11 @@ export const PLATS = Object.fromEntries(Object.entries({
   // Desserts d'avoine et de fruits
   'bircher-muesli': 'CH', 'yaourt-au-son-d-avoine-pomme-cannelle': 'FR',
   'fromage-blanc-son-d-avoine-fruits-rouges': 'FR', 'pommes-au-four-croustillant-d-avoine': 'FR',
+  // Plats de légumineuses adaptés au cholestérol
+  'pois-chiches-grilles-aux-epices-au-four': 'FR', 'salade-de-haricots-blancs-au-thon': 'IT',
+  'salade-tiede-de-lentilles-aux-legumes-croquants': 'FR', 'soupe-toscane-aux-haricots-blancs': 'IT',
+  'houmous-maison': 'LB', 'soupe-de-pois-casses': 'FR', 'curry-de-pois-chiches-aux-epinards-et-tomates': 'IN',
+  'lentilles-vertes-mijotees-aux-carottes-et-oignons': 'FR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });
