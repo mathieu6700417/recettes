@@ -2,9 +2,9 @@
 titre: Boudin blanc aux pommes
 origine: FR
 nature: plat
-resume: "Boudins blancs dorés à la poêle, servis avec des quartiers de pomme poêlés au beurre."
+resume: "Boudin blanc doré à la poêle, servi sur une poêlée de pommes confites au thym."
 cuisson:
-  - { slug: poeler, mutation: "boudins et pommes dorés au beurre" }
+  - { slug: poeler, mutation: "pommes confites au thym, boudin en lamelles" }
 composants: []
 substitution: []
 profils: []
@@ -13,10 +13,10 @@ histoire: null
 
 ## Principe
 
-Le boudin blanc, déjà cuit, n'a qu'à être réchauffé et coloré : on le dore doucement au beurre, puis on poêle des quartiers de pomme acidulée (reinette, golden) dans la même matière grasse. L'acidité de la pomme équilibre la douceur de la farce, et une pointe de cassonade, facultative, la fait caraméliser.
+Le boudin blanc, déjà cuit, n'a qu'à être réchauffé et coloré : coupé en lamelles, il dore doucement au beurre pendant que, dans une autre poêle, de fines lamelles de pomme confisent un quart d'heure avec un peu de sucre et de thym. L'acidité de la pomme équilibre la douceur de la farce.
 
 ## Gestes clés
 
-- Cuire les boudins à feu moyen-doux, entiers et piqués, pour qu'ils dorent sans éclater.
-- Poêler les pommes en quartiers assez épais, pour qu'elles restent un peu fermes.
-- Ne pas trop sucrer : la cassonade n'est là que pour la coloration.
+- Dorer le boudin à feu moyen-doux pour qu'il colore sans se dessécher.
+- Mouiller les pommes d'un peu d'eau si elles accrochent.
+- Ajouter le thym à mi-cuisson seulement.
