@@ -3,6 +3,7 @@ cholesterol: eviter
 ingredients:
   - { slug: lait, nom: "lait", cholesterol: limiter }
   - { slug: lait-entier, parent: lait, nom: "lait entier", cholesterol: eviter }
+  - { slug: lait-ecreme, parent: lait, nom: "lait écrémé", synonymes: ["lait écrémé 0,3 % MG", "lait 0 %"], cholesterol: privilegier }
   - { slug: lait-demi-ecreme, parent: lait, nom: "lait demi-écrémé" }
   - { slug: creme, nom: "crème" }
   - { slug: creme-liquide, parent: creme, nom: "crème liquide", synonymes: ["crème fleurette", "crème fraîche liquide", "crème entière", "crème à fouetter", "crème liquide entière"] }
@@ -19,8 +20,10 @@ ingredients:
   - { slug: ricotta, parent: fromage-frais, nom: "ricotta" }
   - { slug: mascarpone, parent: fromage-frais, nom: "mascarpone" }
   - { slug: fromage-blanc, parent: fromage-frais, nom: "fromage blanc", cholesterol: limiter }
+  - { slug: fromage-blanc-0, parent: fromage-blanc, nom: "fromage blanc 0 %", synonymes: ["fromage blanc nature 0 % de MG", "fromage blanc maigre", "fromage blanc écrémé"], cholesterol: privilegier }
   - { slug: feta, nom: "feta", synonymes: ["féta", "fromage de brebis en saumure"] }
   - { slug: yaourt, nom: "yaourt", pluriel: "yaourts", masse: singulier, synonymes: ["yaourt nature", "yaourt grec"], elision: false, cholesterol: limiter }
+  - { slug: yaourt-0, parent: yaourt, nom: "yaourt 0 %", masse: singulier, synonymes: ["yaourt nature écrémé", "yaourt maigre", "yaourt grec maigre", "yaourt grec 0 %", "yogourt écrémé"], elision: false, cholesterol: privilegier }
   - { slug: glace-a-la-vanille, nom: "glace à la vanille", synonymes: ["crème glacée vanille"] }
   - { slug: roquefort, nom: "roquefort", synonymes: ["fromage bleu"] }
   - { slug: reblochon, nom: "reblochon" }

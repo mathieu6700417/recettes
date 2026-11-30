@@ -5,6 +5,8 @@ ingredients:
   - { slug: fecule, nom: "fécule" }
   - { slug: fecule-de-mais, parent: fecule, nom: "fécule de maïs", synonymes: ["maïzena"] }
   - { slug: fecule-de-pomme-de-terre, parent: fecule, nom: "fécule de pomme de terre" }
+  - { slug: flocons-d-avoine, nom: "flocons d'avoine", synonymes: ["avoine", "flocons d'avoine complets", "porridge"], substituts: [son-d-avoine], cholesterol: privilegier, techniques: [cru, cuire-au-four] }
+  - { slug: son-d-avoine, nom: "son d'avoine", synonymes: ["son d'avoine fin"], substituts: [flocons-d-avoine], cholesterol: privilegier, techniques: [cru] }
   - { slug: riz, nom: "riz", techniques: [pocher, cuire-en-remuant, sauter, braiser] }
   - { slug: riz-long, parent: riz, nom: "riz long", synonymes: ["riz long grain"] }
   - { slug: riz-basmati, parent: riz, nom: "riz basmati" }

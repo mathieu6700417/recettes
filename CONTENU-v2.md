@@ -578,6 +578,17 @@ Boudin blanc aux pommes (4 plats, charcuterie : aucun tag `regimes`) ; ingrédie
 | boudin-blanc-au-four-aux-pommes | FR | cuire au four ; lit de pommes et d'oignons |
 | bouchees-de-boudin-blanc-aux-pommes | FR | cuire au four ; apéritif sur piques |
 
+Desserts d'avoine et de fruits pour le midi (4 plats, tous `regimes: [cholesterol]` ; ingrédients ajoutés :
+flocons d'avoine et son d'avoine (`privilegier`, céréale complète), lait écrémé, yaourt 0 %, fromage blanc 0 %
+(`privilegier`), fruits rouges) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| bircher-muesli | CH | cru ; flocons trempés la veille, pomme râpée |
+| yaourt-au-son-d-avoine-pomme-cannelle | FR | cru ; préparé la veille |
+| fromage-blanc-son-d-avoine-fruits-rouges | FR | cru ; fruits rouges frais ou surgelés |
+| pommes-au-four-croustillant-d-avoine | FR | cuire au four ; croustillant de flocons sans beurre |
+
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au
 citron ; `tajine-d-agneau-aux-pruneaux` → aucun composant, profil ras-el-hanout ;

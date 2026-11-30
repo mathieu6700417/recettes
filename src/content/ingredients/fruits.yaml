@@ -11,6 +11,7 @@ ingredients:
   - { slug: pomme-granny-smith, parent: pomme, nom: "pomme granny-smith", pluriel: "pommes granny-smith" }
   - { slug: poire, nom: "poire", pluriel: "poires", saison: [8, 9, 10, 11, 12, 1, 2] }
   - { slug: framboise, nom: "framboise", pluriel: "framboises", saison: [6, 7, 8, 9] }
+  - { slug: fruits-rouges, nom: "fruits rouges", synonymes: ["fruits rouges surgelés", "groseilles", "myrtilles", "cassis", "fruits des bois"], substituts: [framboise] }
   - { slug: cerise, nom: "cerise", pluriel: "cerises", saison: [5, 6, 7] }
   - { slug: cerise-amarena, parent: cerise, nom: "cerise amarena au sirop", pluriel: "cerises amarena au sirop", synonymes: ["cerises amarena"], saison: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], cholesterol: limiter }
   - { slug: banane, nom: "banane", pluriel: "bananes" }
