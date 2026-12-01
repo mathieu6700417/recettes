@@ -50,3 +50,6 @@ ingredients:
   - { slug: chou-fleur, nom: "chou-fleur", pluriel: "choux-fleurs", saison: [9, 10, 11, 12, 1, 2, 3, 4], techniques: [mijoter, cuire-a-la-vapeur, cru] }
   - { slug: endive, nom: "endive", pluriel: "endives", synonymes: ["chicon"], saison: [10, 11, 12, 1, 2, 3, 4], techniques: [braiser, cru, gratiner] }
   - { slug: betterave, nom: "betterave", pluriel: "betteraves", synonymes: ["betterave rouge", "betterave crue"], saison: [9, 10, 11, 12, 1, 2, 3], techniques: [mijoter, rotir, cru] }
+  - { slug: radis-noir, nom: "radis noir", pluriel: "radis noirs", saison: [10, 11, 12, 1, 2, 3], techniques: [cru] }
+  - { slug: trompette-de-la-mort, parent: champignon, nom: "trompette de la mort", pluriel: "trompettes de la mort", synonymes: ["trompettes séchées", "craterelle"], techniques: [mijoter] }
+  - { slug: kombu, nom: "algue kombu", synonymes: ["kombu séché"] }

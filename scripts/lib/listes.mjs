@@ -176,6 +176,10 @@ export const PLATS = Object.fromEntries(Object.entries({
   // Haricots blancs, adaptés au cholestérol
   'haricots-a-la-bretonne': 'FR', 'cassoulet-leger-a-la-dinde': 'FR',
   'cabillaud-aux-haricots-blancs': 'FR', fasolada: 'GR',
+  // Plats gastronomiques de décembre, adaptés au cholestérol
+  'carpaccio-de-saint-jacques-a-la-clementine': 'FR', 'carpaccio-de-bar-au-kombu': 'FR',
+  'betterave-en-croute-de-sel-a-la-mandarine': 'FR', 'betterave-a-l-orange-et-aux-amandes': 'FR',
+  'pot-au-feu-de-volaille-aux-trompettes': 'FR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });

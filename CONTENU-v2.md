@@ -640,6 +640,17 @@ Haricots blancs (4 plats, tous `regimes: [cholesterol]` ; aucun nouvel ingrédie
 | cabillaud-aux-haricots-blancs | FR | mijoter, pocher ; huile crue au service |
 | fasolada | GR | mijoter ; légumes non revenus, huile mesurée |
 
+Plats gastronomiques de décembre (5 plats, tous `regimes: [cholesterol]` ; ingrédients ajoutés : `radis-noir`,
+`trompette-de-la-mort`, `kombu`, `agar-agar`, `jus-de-mandarine` (`limiter`)) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| carpaccio-de-saint-jacques-a-la-clementine | FR | substitution du carpaccio ; gel à l'agar-agar |
+| carpaccio-de-bar-au-kombu | FR | substitution du carpaccio ; bouillon de kombu froid |
+| betterave-en-croute-de-sel-a-la-mandarine | FR | cuire au four ; jus réduit, sans mozzarella |
+| betterave-a-l-orange-et-aux-amandes | FR | cuire au four, cru ; huile réduite |
+| pot-au-feu-de-volaille-aux-trompettes | FR | pocher, mijoter ; lié à la fécule |
+
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au
 citron ; `tajine-d-agneau-aux-pruneaux` → aucun composant, profil ras-el-hanout ;

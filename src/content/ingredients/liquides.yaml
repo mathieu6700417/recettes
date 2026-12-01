@@ -16,3 +16,4 @@ ingredients:
   - { slug: jus-d-orange, nom: "jus d'orange", cholesterol: limiter }
   - { slug: lait-de-coco, nom: "lait de coco", cholesterol: eviter }
   - { slug: creme-de-soja, nom: "crème de soja", synonymes: ["crème végétale de soja", "soja cuisine"], cholesterol: limiter }
+  - { slug: jus-de-mandarine, nom: "jus de mandarine", substituts: [clementine], cholesterol: limiter }
