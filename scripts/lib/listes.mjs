@@ -167,6 +167,12 @@ export const PLATS = Object.fromEntries(Object.entries({
   // Lentilles vertes aux carottes et aux oignons
   'soupe-de-lentilles-vertes-aux-legumes': 'CA', 'lentilles-vertes-a-la-marocaine': 'MA',
   'lentilles-potageres': 'FR',
+  // Sauces aux cornichons, adaptées au cholestérol
+  'filet-mignon-sauce-charcutiere': 'FR', 'boeuf-bouilli-sauce-piquante': 'FR',
+  'poulet-moutarde-et-cornichons': 'FR', 'boulettes-de-dinde-tomate-et-cornichons': 'FR',
+  'rouladen-sans-lard': 'DE', 'lentilles-et-maquereau-sauce-ravigote': 'FR',
+  'cabillaud-et-poireaux-sauce-gribiche': 'FR', 'colin-vapeur-sauce-tartare-au-fromage-blanc': 'FR',
+  'saumon-poche-sauce-yaourt-et-cornichons': 'FR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });

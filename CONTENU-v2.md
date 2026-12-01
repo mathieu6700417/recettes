@@ -616,6 +616,21 @@ Trois plats de lentilles vertes aux carottes et aux oignons (tous `regimes: [cho
 | lentilles-vertes-a-la-marocaine | MA | mijoter ; tomate et épices, huile réduite |
 | lentilles-potageres | FR | mijoter ; lentilles précuites, légumes du potager au cumin |
 
+Sauces aux cornichons (9 plats, tous `regimes: [cholesterol]` ; ingrédient ajouté : `creme-de-soja`
+(`limiter`)) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| filet-mignon-sauce-charcutiere | FR | mijoter sans saisie ; sauce liée à la fécule |
+| boeuf-bouilli-sauce-piquante | FR | pocher ; sauce liée à la farine, sans roux |
+| poulet-moutarde-et-cornichons | FR | mijoter ; crème de soja au lieu de la crème |
+| boulettes-de-dinde-tomate-et-cornichons | FR | mijoter ; boulettes crues cuites dans la sauce |
+| rouladen-sans-lard | DE | mijoter sans lard ni saisie |
+| lentilles-et-maquereau-sauce-ravigote | FR | mijoter, griller ; ravigote aux cornichons |
+| cabillaud-et-poireaux-sauce-gribiche | FR | cuire à la vapeur ; gribiche à l'huile mesurée |
+| colin-vapeur-sauce-tartare-au-fromage-blanc | FR | cuire à la vapeur ; tartare sans mayonnaise |
+| saumon-poche-sauce-yaourt-et-cornichons | FR | pocher ; yaourt 0 %, aneth |
+
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au
 citron ; `tajine-d-agneau-aux-pruneaux` → aucun composant, profil ras-el-hanout ;
