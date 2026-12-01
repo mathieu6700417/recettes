@@ -15,3 +15,5 @@ ingredients:
   - { slug: ris-de-veau, nom: "ris de veau", pluriel: "ris de veau", techniques: [pocher, poeler], cholesterol: eviter }
   - { slug: os-de-veau, nom: "os de veau", pluriel: "os de veau", techniques: [mijoter, rotir] }
   - { slug: veau-hache, nom: "veau haché", synonymes: ["viande de veau hachée"], techniques: [sauter, poeler] }
+  - { slug: noix-de-veau, parent: veau-a-griller, nom: "noix de veau", synonymes: ["noix pâtissière", "lamelles de veau"], techniques: [sauter, poeler] }
+  - { slug: moelle-de-veau, nom: "moelle de veau", synonymes: ["moelle", "moelle blanchie", "moelle de bœuf"], cholesterol: eviter }

@@ -4,7 +4,7 @@ import GrapheLocal from '../../components/GrapheLocal.astro';
 import Ref from '../../components/Ref.astro';
 import SousIngredients from '../../components/SousIngredients.astro';
 import {
-  ascendance, descendantsDe, enfantsDe, nomCourant, nomDe, parentDe, reseau, saisonDe, substitutsDe, suffixeVersion,
+  ascendance, changements, descendantsDe, enfantsDe, nomDe, parentDe, reseau, saisonDe, substitutsDe, suffixeVersion,
   titreDe, usagesDe,
 } from '../../lib/site';
 
@@ -50,10 +50,15 @@ const precision = (u: { version: string; ingredient: string }[]) => {
 const profils = [...new Set(tous.flatMap((s) => r.liensVers(s, 'composition').map((l) => l.de)))]
   .filter((s) => r.noeud(s)).sort((a, b) => titreDe(a).localeCompare(titreDe(b), 'fr'));
 
-// Échanges de substitution qui le mentionnent.
+// Échanges et ajouts de substitution qui le mentionnent.
 const echanges = r.liens
   .filter((l) => l.type === 'substitution' && r.noeud(l.de))
-  .flatMap((l) => (l.echanges ?? []).filter((e) => tous.includes(e.de) || tous.includes(e.vers)).map((e) => ({ prep: l.de, e })));
+  .map((l) => ({
+    prep: l.de,
+    echanges: (l.echanges ?? []).filter((e) => tous.includes(e.de) || tous.includes(e.vers)),
+    ajouts: (l.ajouts ?? []).filter((a) => tous.includes(a)),
+  }))
+  .filter((x) => x.echanges.length + x.ajouts.length > 0);
 
 // Techniques avec lesquelles il s'accorde (les siennes, puis héritées de ses ancêtres).
 const accords: { t: string; de?: string }[] = [];
@@ -146,9 +151,9 @@ const saison = estFamille ? null : saisonDe(slug);
       )}
       {echanges.length > 0 && (
         <div class="groupe-liens t-substitution">
-          <h3 class="titre-groupe"><span class="puce" aria-hidden="true"></span>Échanges de substitution</h3>
+          <h3 class="titre-groupe"><span class="puce" aria-hidden="true"></span>{echanges.every((x) => x.echanges.length === 0) ? 'Ajouts de substitution' : echanges.every((x) => x.ajouts.length === 0) ? 'Échanges de substitution' : 'Échanges et ajouts de substitution'}</h3>
           <ul class="liens">
-            {echanges.map(({ prep, e }) => (<li><Ref slug={prep} /> <span class="echanges">{nomCourant(e.de)} → {nomCourant(e.vers)}</span></li>))}
+            {echanges.map((x) => (<li><Ref slug={x.prep} /> <span class:list={['echanges', { 'ajouts-seuls': x.echanges.length === 0 }]}>{changements(x)}</span></li>))}
           </ul>
         </div>
       )}

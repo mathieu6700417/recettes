@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { rendreRacines } from '../lib/arbre-html';
-import { LENTILLES, NOMS_LENTILLES, REGIMES, arbres, url, urlRegime, urlReperesCholesterol } from '../lib/site';
+import { LENTILLES, NOMS_LENTILLES, REGIMES, arbres, reseau, RACINE_RISOTTOS, url, urlRegime, urlReperesCholesterol, urlRisottos } from '../lib/site';
 
 // Plan du site : l'arbre complet, déplié, dans les 4 lentilles. Lisible sans JavaScript
 // (la barre latérale, elle, charge l'arbre par un script) ; lien depuis le <noscript> de la barre.
 const a = arbres();
 const INTRO: Record<string, string> = {
-  cuisson: 'Les techniques de cuisson, et chaque préparation sous sa première cuisson.',
+  cuisson: 'Les techniques de cuisson, et chaque préparation sous sa première cuisson (ou sous la mère de sa lignée, quand celle-ci est nombreuse).',
   composants: 'Les préparations de base, et chaque préparation sous son premier composant.',
   profils: 'Les profils aromatiques, et chaque préparation sous son premier profil.',
   ingredients: "Les familles d'ingrédients et leur hiérarchie.",
@@ -26,6 +26,7 @@ const INTRO: Record<string, string> = {
       <h2 id="plan-pages">Autres pages</h2>
       <ul>
         <li><a href={url('cuisiner/')}>Cuisiner avec ce que j'ai</a></li>
+        {reseau().noeud(RACINE_RISOTTOS) && <li><a href={urlRisottos()}>Les risottos</a></li>}
         {Object.entries(REGIMES).map(([slug, r]) => (
           <li><a href={urlRegime(slug)}>{r.titre}</a>{slug === 'cholesterol' && <ul><li><a href={urlReperesCholesterol()}>Repères cholestérol</a></li></ul>}</li>
         ))}

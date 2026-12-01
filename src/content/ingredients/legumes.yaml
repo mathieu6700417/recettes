@@ -6,7 +6,7 @@ ingredients:
   - { slug: poireau, nom: "poireau", pluriel: "poireaux", synonymes: ["blanc de poireau"], saison: [9, 10, 11, 12, 1, 2, 3], techniques: [mijoter, pocher] }
   - { slug: celeri-branche, nom: "céleri", synonymes: ["céleri branche", "branche de céleri"] , techniques: [mijoter, braiser] }
   - { slug: celeri-rave, nom: "céleri-rave", pluriel: "céleris-raves", saison: [9, 10, 11, 12, 1, 2], techniques: [cru, mijoter, rotir] }
-  - { slug: tomate, nom: "tomate", pluriel: "tomates", synonymes: ["tomate fraîche"], substituts: [tomate-pelee], saison: [6, 7, 8, 9], techniques: [cru, mijoter] }
+  - { slug: tomate, nom: "tomate", pluriel: "tomates", synonymes: ["tomate fraîche", "tomate cœur de bœuf", "tomate Roma"], substituts: [tomate-pelee], saison: [6, 7, 8, 9], techniques: [cru, mijoter] }
   - { slug: tomate-pelee, nom: "tomate pelée", pluriel: "tomates pelées", synonymes: ["tomates pelées en boîte", "tomates concassées"], substituts: [tomate] }
   - { slug: tomate-cerise, nom: "tomate cerise", pluriel: "tomates cerises", saison: [6, 7, 8, 9], techniques: [cru] }
   - { slug: tomatille, nom: "tomatille", pluriel: "tomatilles", synonymes: ["tomate verte mexicaine"] }
@@ -31,7 +31,7 @@ ingredients:
   - { slug: epinard, nom: "épinard", pluriel: "épinards", saison: [3, 4, 5, 9, 10, 11], techniques: [sauter, cru] }
   - { slug: laitue, nom: "laitue", pluriel: "laitues", synonymes: ["salade verte", "mesclun"], saison: [4, 5, 6, 7, 8, 9, 10], techniques: [cru] }
   - { slug: roquette, nom: "roquette", techniques: [cru] }
-  - { slug: artichaut, nom: "artichaut", pluriel: "artichauts", saison: [5, 6, 7, 8, 9], techniques: [pocher, cru] }
+  - { slug: artichaut, nom: "artichaut", pluriel: "artichauts", synonymes: ["artichaut violet", "petit artichaut", "artichaut poivrade"], saison: [5, 6, 7, 8, 9], techniques: [pocher, cru] }
   - { slug: mais, nom: "maïs", synonymes: ["maïs en grains", "maïs en boîte"] }
   - { slug: patate-douce, nom: "patate douce", pluriel: "patates douces", saison: [9, 10, 11, 12], techniques: [rotir, mijoter, cuire-a-la-vapeur] }
   - { slug: courge, nom: "courge", pluriel: "courges", saison: [9, 10, 11, 12, 1, 2] }
@@ -53,3 +53,17 @@ ingredients:
   - { slug: radis-noir, nom: "radis noir", pluriel: "radis noirs", saison: [10, 11, 12, 1, 2, 3], techniques: [cru] }
   - { slug: trompette-de-la-mort, parent: champignon, nom: "trompette de la mort", pluriel: "trompettes de la mort", synonymes: ["trompettes séchées", "craterelle"], techniques: [mijoter] }
   - { slug: kombu, nom: "algue kombu", synonymes: ["kombu séché"] }
+  - { slug: asperge, nom: "asperge", pluriel: "asperges", synonymes: ["pointes d'asperges", "botte d'asperges"], saison: [4, 5, 6], techniques: [cuire-a-la-vapeur, pocher, rotir] }
+  - { slug: asperge-verte, parent: asperge, nom: "asperge verte", pluriel: "asperges vertes", synonymes: ["pointes d'asperges vertes"] }
+  - { slug: asperge-blanche, parent: asperge, nom: "asperge blanche", pluriel: "asperges blanches", synonymes: ["pointes d'asperges blanches"] }
+  - { slug: morille, parent: champignon, nom: "morille", pluriel: "morilles", synonymes: ["morille française", "morilles fraîches"], saison: [3, 4, 5], techniques: [sauter, poeler] }
+  - { slug: truffe, parent: champignon, nom: "truffe", pluriel: "truffes", synonymes: ["pelures de truffe", "parures de truffe"], techniques: [cru] }
+  - { slug: truffe-noire, parent: truffe, nom: "truffe noire", pluriel: "truffes noires", synonymes: ["truffe du Périgord", "Tuber melanosporum"], saison: [12, 1, 2, 3] }
+  - { slug: truffe-blanche, parent: truffe, nom: "truffe blanche", pluriel: "truffes blanches", synonymes: ["truffe d'Alba", "Tuber magnatum"], saison: [10, 11, 12] }
+  - { slug: truffe-d-ete, parent: truffe, nom: "truffe d'été", pluriel: "truffes d'été", synonymes: ["Tuber aestivum"], saison: [6, 7, 8, 9] }
+  - { slug: radicchio, nom: "radicchio", pluriel: "radicchios", masse: singulier, synonymes: ["chicorée de Trévise", "trévise", "radicchio de Trévise", "chicorée rouge"], saison: [10, 11, 12, 1, 2, 3], techniques: [sauter, griller, cru] }
+  - { slug: fleur-de-courgette, nom: "fleur de courgette", pluriel: "fleurs de courgette", saison: [6, 7, 8], techniques: [sauter, cru] }
+  - { slug: feuille-de-vigne, nom: "feuille de vigne", pluriel: "feuilles de vigne", saison: [5, 6, 7, 8, 9] }
+  - { slug: tomate-sechee, nom: "tomate séchée", pluriel: "tomates séchées", synonymes: ["tomate séchée à l'huile d'olive"], techniques: [cru] }
+  - { slug: fane-de-navet, parent: navet, nom: "fane de navet", pluriel: "fanes de navet", saison: [4, 5, 6, 9, 10, 11] }
+  - { slug: pousse-d-epinard, parent: epinard, nom: "pousse d'épinard", pluriel: "pousses d'épinard", masse: singulier, synonymes: ["jeunes pousses d'épinard", "baby épinards"], saison: [3, 4, 5, 6, 7, 8, 9, 10, 11] }

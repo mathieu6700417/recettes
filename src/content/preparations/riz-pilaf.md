@@ -4,8 +4,8 @@ origine: FR
 nature: plat
 resume: "Riz nacré dans le beurre avec l'oignon, puis cuit au four, couvert, dans une fois et demie son volume de bouillon."
 cuisson:
-  - { slug: sauter, mutation: "riz et oignon nacrés dans le beurre" }
-  - { slug: braiser, mutation: "cuit au four, couvert, sans remuer" }
+  - { slug: cuire-par-absorption, mutation: "riz nacré au beurre, 1,5 volume de bouillon" }
+  - { slug: cuire-au-four, mutation: "fini au four à 180 °C, couvert, sans remuer" }
 composants:
   - { slug: fond-blanc, role: structure, mutation: "bouillon de volaille, 1,5 volume" }
 histoire: null
@@ -13,7 +13,7 @@ histoire: null
 
 ## Principe
 
-Comme le risotto, le pilaf commence par nacrer le riz dans un corps gras pour le saisir et fermer les grains. La parenté s'arrête là : au lieu de mouiller peu à peu en remuant, on verse en une fois un liquide mesuré (une fois et demie le volume de riz) et on finit au four, couvert, sans toucher. Le riz absorbe tout le liquide et reste en grains séparés, là où le risotto cherche le crémeux.
+Comme le risotto, le pilaf commence par nacrer le riz dans un corps gras pour le saisir et fermer les grains. Au lieu de mouiller peu à peu en remuant, on verse en une fois un liquide mesuré (une fois et demie le volume de riz) et on finit au four, couvert, sans toucher. Le riz absorbe tout le liquide et reste en grains séparés, là où le risotto cherche le crémeux. Le risotto in bianco, mouillé d'un coup lui aussi, est son plus proche voisin : il prend plus de liquide et finit par une liaison au beurre et au fromage.
 
 ## Proportions de base
 

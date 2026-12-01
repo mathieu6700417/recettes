@@ -17,3 +17,4 @@ ingredients:
   - { slug: lait-de-coco, nom: "lait de coco", cholesterol: eviter }
   - { slug: creme-de-soja, nom: "crème de soja", synonymes: ["crème végétale de soja", "soja cuisine"], cholesterol: limiter }
   - { slug: jus-de-mandarine, nom: "jus de mandarine", substituts: [clementine], cholesterol: limiter }
+  - { slug: verjus, nom: "verjus", synonymes: ["jus de raisin vert"], cholesterol: limiter }

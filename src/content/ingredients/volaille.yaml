@@ -15,3 +15,4 @@ ingredients:
   - { slug: carcasse-de-volaille, nom: "carcasse de volaille", pluriel: "carcasses de volaille", synonymes: ["carcasse de poulet"], techniques: [mijoter] }
   - { slug: sang-de-volaille, nom: "sang de volaille", synonymes: ["sang de coq"], cholesterol: eviter }
   - { slug: quenelle, nom: "quenelle de volaille", pluriel: "quenelles de volaille", techniques: [pocher], cholesterol: eviter }
+  - { slug: poularde, nom: "poularde", pluriel: "poulardes", synonymes: ["poularde truffée"], techniques: [pocher, rotir] }

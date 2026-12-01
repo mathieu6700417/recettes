@@ -7,12 +7,19 @@ cuisson:
   - { slug: cuire-en-remuant, mutation: "riz nacré, mouillé louche par louche" }
 composants:
   - { slug: fond-blanc, role: structure, mutation: "bouillon de volaille chaud, ajouté peu à peu" }
+  - { slug: mantecatura, role: liaison, mutation: "beurre froid et parmesan, hors du feu" }
+substitution:
+  - mere: risotto-in-bianco
+    mutation: "+ safran ; mouillé louche par louche, en remuant"
+    ajouts: [safran]
 histoire: null
 ---
 
 ## Principe
 
 Le risotto repose sur l'amidon du riz : on nacre les grains dans le gras, puis on les mouille au bouillon chaud, louche par louche, en remuant, pour que l'amidon se libère et crée une texture crémeuse sans crème. Le safran donne la couleur et le parfum « alla milanese ». La mantecatura finale, hors du feu, lie le tout avec du beurre froid et du parmesan.
+
+Par rapport au risotto in bianco, deux choses changent surtout : le safran, et la cuisson. Ici le bouillon est ajouté louche par louche en remuant, alors que le risotto in bianco est mouillé d'un coup et cuit couvert.
 
 L'oignon est seulement fondu au beurre, sans carotte ni céleri : ce n'est donc pas un soffritto complet, aucun profil n'est associé.
 

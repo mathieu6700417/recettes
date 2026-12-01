@@ -33,13 +33,14 @@ export function idBranche(lentille: string, cle: string): string {
 }
 
 function contenuLigne(b: BrancheArbre): string {
-  const compte = b.type !== 'preparation' && b.compte > 0;
+  const compte = b.compte > 0;
+  const precision = b.type === 'preparation' ? ' rangée' + (b.compte > 1 ? 's' : '') + ' dessous' : '';
   if (b.url) {
     const dr = b.type === 'preparation' && b.origine
       ? `<span class="drapeau" role="img" aria-label="${echapper(nomPays(b.origine))}">${drapeau(b.origine)}</span>`
       : '';
     const cpt = compte
-      ? `<span class="compteur" title="${b.compte} préparation${b.compte > 1 ? 's' : ''}">${b.compte}</span>`
+      ? `<span class="compteur" title="${b.compte} préparation${b.compte > 1 ? 's' : ''}${precision}">${b.compte}</span>`
       : '';
     return `<a href="${echapper(b.url)}">${dr}<span class="titre">${echapper(b.titre)}</span>${cpt}</a>`;
   }

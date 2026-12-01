@@ -18,7 +18,26 @@ ingredients:
   - { slug: maquereau, parent: poisson-gras, nom: "maquereau", pluriel: "maquereaux", techniques: [griller, poeler, mariner-a-l-acide] }
   - { slug: truite, parent: poisson-gras, nom: "truite", pluriel: "truites", masse: singulier, techniques: [poeler, pocher, cuire-au-four] }
   - { slug: anchois, nom: "anchois", pluriel: "anchois", synonymes: ["filet d'anchois", "anchois à l'huile"] }
-  - { slug: fruits-de-mer, nom: "fruit de mer", pluriel: "fruits de mer", cholesterol: limiter }
+  - { slug: fruits-de-mer, nom: "fruit de mer", pluriel: "fruits de mer", synonymes: ["coquillages", "crustacés", "mollusques"], cholesterol: limiter }
   - { slug: crevette, parent: fruits-de-mer, nom: "crevette", pluriel: "crevettes", techniques: [sauter, pocher, mariner-a-l-acide] }
   - { slug: moule, parent: fruits-de-mer, nom: "moule", pluriel: "moules", techniques: [cuire-a-la-vapeur, mijoter] }
   - { slug: saint-jacques, parent: fruits-de-mer, nom: "coquille Saint-Jacques", pluriel: "coquilles Saint-Jacques", synonymes: ["noix de Saint-Jacques"], techniques: [poeler, cru] }
+  - { slug: aretes-de-poisson, parent: poisson-blanc, nom: "arête de poisson", pluriel: "arêtes de poisson", synonymes: ["têtes de poisson", "parures de poisson", "arêtes de sole", "parures de sole"] }
+  - { slug: rouget, parent: poisson-blanc, nom: "rouget", pluriel: "rougets", synonymes: ["rouget de roche", "rouget barbet", "barbet"], techniques: [poeler, pocher, griller] }
+  - { slug: chapon-de-mer, parent: poisson-blanc, nom: "chapon de mer", pluriel: "chapons de mer", synonymes: ["rascasse", "rascasse rouge"], techniques: [pocher, cuire-au-four] }
+  - { slug: cuisse-de-grenouille, nom: "cuisse de grenouille", pluriel: "cuisses de grenouille", synonymes: ["grenouille"], techniques: [sauter, poeler, frire] }
+  - { slug: langoustine, parent: fruits-de-mer, nom: "langoustine", pluriel: "langoustines", synonymes: ["queue de langoustine", "carcasse de langoustine", "tête de langoustine"], techniques: [sauter, pocher] }
+  - { slug: homard, parent: fruits-de-mer, nom: "homard", pluriel: "homards", synonymes: ["homard breton", "corail de homard"], techniques: [pocher, sauter, griller] }
+  - { slug: seiche, parent: fruits-de-mer, nom: "seiche", pluriel: "seiches", synonymes: ["sèche", "supion"], techniques: [mijoter, sauter, griller] }
+  - { slug: encre-de-seiche, parent: seiche, nom: "encre de seiche", synonymes: ["poche d'encre", "encre de calamar"], techniques: [mijoter] }
+  - { slug: palourde, parent: fruits-de-mer, nom: "palourde", pluriel: "palourdes", techniques: [sauter, cuire-a-la-vapeur] }
+  - { slug: coque, parent: fruits-de-mer, nom: "coque", pluriel: "coques", techniques: [sauter, cuire-a-la-vapeur] }
+  - { slug: venus, parent: fruits-de-mer, nom: "vénus", pluriel: "vénus", synonymes: ["clovisse"], techniques: [sauter, cuire-a-la-vapeur] }
+  - { slug: praire, parent: fruits-de-mer, nom: "praire", pluriel: "praires", techniques: [cru, cuire-a-la-vapeur] }
+  - { slug: couteau-de-mer, parent: fruits-de-mer, nom: "couteau de mer", pluriel: "couteaux de mer", synonymes: ["couteau", "couteaux"], techniques: [sauter, griller] }
+  - { slug: petoncle, parent: fruits-de-mer, nom: "pétoncle", pluriel: "pétoncles", techniques: [poeler, cru] }
+  - { slug: bulot, parent: fruits-de-mer, nom: "bulot", pluriel: "bulots", synonymes: ["buccin"], techniques: [pocher] }
+  - { slug: huitre, parent: fruits-de-mer, nom: "huître", pluriel: "huîtres", saison: [9, 10, 11, 12, 1, 2, 3, 4], techniques: [cru, pocher] }
+  - { slug: ormeau, parent: fruits-de-mer, nom: "ormeau", pluriel: "ormeaux", synonymes: ["abalone"], techniques: [sauter, poeler] }
+  - { slug: crevette-grise, parent: crevette, nom: "crevette grise", pluriel: "crevettes grises", synonymes: ["crevette grise vivante"], techniques: [pocher] }
+  - { slug: crevette-rose, parent: crevette, nom: "crevette rose", pluriel: "crevettes roses", synonymes: ["bouquet", "crevette bouquet"], techniques: [pocher, sauter] }

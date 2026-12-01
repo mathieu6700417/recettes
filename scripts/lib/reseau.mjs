@@ -46,7 +46,8 @@ import yaml from 'js-yaml';
  * @property {Fichier} fichier
  * @property {string} [mutation]
  * @property {string} [role]                        composant
- * @property {{de:string, vers:string}[]} [echanges] substitution
+ * @property {{de:string, vers:string}[]} [echanges] substitution : ingrédients échangés
+ * @property {string[]} [ajouts]                     substitution : ingrédients (ou familles) ajoutés
  * @property {boolean} [implicite]                  parent implicite d'un ingrédient vers sa famille
  * @property {object} [ligne]                       utilise / composition : la ligne d'origine
  */
@@ -178,6 +179,7 @@ export function chargerReseau(dossier = 'src/content', { cwd = process.cwd() } =
         tableau(d.substitution).forEach((s, i) => estObjet(s) && lier('substitution', n.slug, s.mere, f, i, {
           ...mut(s),
           echanges: tableau(s.echanges).filter((e) => estObjet(e) && estChaine(e.de) && estChaine(e.vers)).map(({ de, vers }) => ({ de, vers })),
+          ajouts: tableau(s.ajouts).filter(estChaine),
         }));
         tableau(d.profils).forEach((p, i) => estObjet(p) && lier('profil', n.slug, p.slug, f, i, mut(p)));
         break;

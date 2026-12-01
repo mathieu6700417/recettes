@@ -19,15 +19,18 @@ ingredients:
     unite: ''
     precision: coupé en quartiers
     bloc: rotir
+    aromate: true
   - ingredient: carotte
     qte: 1
     unite: ''
     precision: en rondelles
     bloc: rotir
+    aromate: true
   - ingredient: celeri-branche
     qte: 1
     unite: branche
     bloc: rotir
+    aromate: true
   - ingredient: concentre-de-tomate
     qte: 1
     unite: c. à soupe

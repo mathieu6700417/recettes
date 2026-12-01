@@ -28,3 +28,5 @@ ingredients:
   - { slug: roquefort, nom: "roquefort", synonymes: ["fromage bleu"] }
   - { slug: reblochon, nom: "reblochon" }
   - { slug: tome-fraiche, nom: "tome fraîche", synonymes: ["tome fraîche de l'Aubrac", "tome de Laguiole"] }
+  - { slug: gorgonzola, nom: "gorgonzola", synonymes: ["gorgonzola dolce"] }
+  - { slug: provola-fumee, parent: mozzarella, nom: "provola fumée", synonymes: ["provola", "scamorza fumée"] }

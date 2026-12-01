@@ -1,0 +1,153 @@
+---
+// Les risottos : tout ce qui descend du risotto in bianco par substitution. Tableau filtrable et
+// arbre des lignées, entièrement calculés (scripts/lib/lignees.mjs). Sans JavaScript, le tableau est
+// complet et les filtres n'apparaissent pas.
+import Base from '../../layouts/Base.astro';
+import LigneeNoeud from '../../components/LigneeNoeud.astro';
+import { minuscule, pluriel } from '../../lib/format';
+import { MOIS } from '../../../scripts/lib/listes.mjs';
+import { RACINE_RISOTTOS, arbreRisottos, decrireMois, nomCourant, risottos, titreDe, urlDe } from '../../lib/site';
+
+const plats = risottos();
+const arbre = arbreRisottos();
+const noms = (slugs: string[]) => slugs.map(nomCourant).join(', ');
+const uniques = (slugs: string[]) => [...new Set(slugs)].sort((a, b) => titreDe(a).localeCompare(titreDe(b), 'fr'));
+const options = (slugs: string[]) => uniques(slugs).map((s) => ({ valeur: s, texte: titreDe(s) }));
+const SANS = { valeur: 'sans', texte: 'Sans' };
+const cles = (slugs: string[]) => (slugs.length ? slugs : ['sans']).join(' ');
+const avecSans = (nom: string, vide: boolean) => (vide ? [{ ...SANS, texte: nom }] : []);
+const mouillement = (p: (typeof plats)[number]) => [
+  ...(p.bouillons.length ? [`${noms(p.bouillons)}${p.bouillonMaison ? ' (de la recette)' : ''}`] : ['bouillon de la recette']),
+  ...p.vins.map(nomCourant),
+].join(', ');
+const saison = (mois: number[] | null) => (mois === null ? 'sans saison' : mois.length ? decrireMois(mois) : 'jamais réunie');
+const groupesMouillement = [
+  { titre: 'Bouillon', options: [...options(plats.flatMap((p) => p.bouillons)), ...avecSans('Bouillon de la recette', plats.some((p) => !p.bouillons.length))] },
+  { titre: 'Vin', options: options(plats.flatMap((p) => p.vins)) },
+].filter((g) => g.options.length);
+const filtres = [
+  { cle: 'riz', titre: 'Riz', options: [...options(plats.flatMap((p) => p.riz)), ...avecSans('Autre', plats.some((p) => !p.riz.length))] },
+  { cle: 'liaison', titre: 'Liaison, fromage', options: [...options(plats.flatMap((p) => p.liaisons)), ...avecSans('Sans fromage', plats.some((p) => !p.fromages.length))] },
+  { cle: 'garniture', titre: 'Garniture', options: [...options(plats.flatMap((p) => p.garnitures.map((g) => g.famille))), ...avecSans('Sans garniture', plats.some((p) => !p.garnitures.length))] },
+  { cle: 'mois', titre: 'De saison en', options: [
+    ...MOIS.map((m, i) => ({ valeur: String(i + 1), texte: m.charAt(0).toUpperCase() + m.slice(1) })).filter((o) => plats.some((p) => p.mois?.includes(Number(o.valeur)))),
+    ...avecSans('Sans saison', plats.some((p) => p.mois === null)),
+  ] },
+];
+const nbVege = plats.filter((p) => p.vegetarien).length;
+const description = `Les risottos du site et leurs lignées : tout ce qui descend du ${minuscule(titreDe(RACINE_RISOTTOS))} en changeant le riz, le mouillement, la liaison ou la garniture.`;
+---
+<Base titre="Les risottos" {description}>
+  <article class="page-risottos">
+    <h1>Les risottos</h1>
+    <p class="resume">Tous descendent du {urlDe(RACINE_RISOTTOS) ? <a href={urlDe(RACINE_RISOTTOS)}>{nomCourant(RACINE_RISOTTOS)}</a> : 'risotto de base'} : on change le mouillement, la liaison ou la garniture, et la lignée se ramifie.</p>
+    <p class="meta"><span>{pluriel(plats.length, 'risotto', 'risottos')}</span><span>{pluriel(nbVege, 'végétarien')}</span></p>
+    <nav aria-label="Dans cette page"><p class="liens-en-ligne"><a href="#tableau">Le tableau</a> · <a href="#lignees">Les lignées</a></p></nav>
+
+    <section aria-labelledby="tableau">
+      <h2 id="tableau">Le tableau</h2>
+      <form class="filtres-risottos" id="filtres-risottos" aria-label="Filtrer le tableau" hidden>
+        {filtres.slice(0, 1).map((f) => (
+          <label>{f.titre}<select name={f.cle}><option value="">Tous</option>{f.options.map((o) => <option value={o.valeur}>{o.texte}</option>)}</select></label>
+        ))}
+        <label>Mouillement
+          <select name="mouillement"><option value="">Tous</option>
+            {groupesMouillement.map((g) => <optgroup label={g.titre}>{g.options.map((o) => <option value={o.valeur}>{o.texte}</option>)}</optgroup>)}
+          </select>
+        </label>
+        {filtres.slice(1).map((f) => (
+          <label>{f.titre}<select name={f.cle}><option value="">Tous</option>{f.options.map((o) => <option value={o.valeur}>{o.texte}</option>)}</select></label>
+        ))}
+        <label class="filtre-regime"><input type="checkbox" name="vegetarien" /> Végétarien seulement</label>
+        <button type="reset" class="bouton">Tout afficher</button>
+      </form>
+      <p class="statut-resultats" id="statut-risottos" role="status"></p>
+      <table class="tableau-risottos" id="tableau-risottos">
+        <caption class="visually-hidden">Les risottos : riz, mouillement, liaison, garniture et saison</caption>
+        <thead><tr>
+          <th scope="col">Risotto</th><th scope="col">Riz</th><th scope="col">Mouillement</th>
+          <th scope="col">Liaison</th><th scope="col">Garniture</th><th scope="col">Saison</th>
+        </tr></thead>
+        <tbody>
+          {plats.map((p) => (
+            <tr
+              data-riz={cles(p.riz)} data-mouillement={[cles(p.bouillons), ...p.vins].join(' ')}
+              data-liaison={[...p.liaisons, ...(p.fromages.length ? [] : ['sans'])].join(' ')}
+              data-garniture={cles(p.garnitures.map((g) => g.famille))}
+              data-mois={p.mois === null ? 'sans' : p.mois.join(' ')} data-vegetarien={p.vegetarien ? '1' : '0'}
+            >
+              <th scope="row"><a href={urlDe(p.slug)}>{titreDe(p.slug)}</a>{p.vegetarien && <span class="badge badge-vegetarien">Végétarien</span>}</th>
+              <td><span class="etiquette">Riz : </span>{noms(p.riz) || '—'}</td>
+              <td><span class="etiquette">Mouillement : </span>{mouillement(p)}</td>
+              <td><span class="etiquette">Liaison : </span>{noms(p.liaisons) || '—'}</td>
+              <td><span class="etiquette">Garniture : </span>{p.garnitures.length
+                ? p.garnitures.map((g, i) => <>{i > 0 && ' ; '}{noms(g.ingredients)}</>)
+                : '—'}</td>
+              <td><span class="etiquette">Saison : </span>{saison(p.mois)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="note">La saison est celle de l'ensemble des ingrédients, fond aromatique excepté ; « jamais réunie » : ses produits ne sont pas de saison le même mois.</p>
+    </section>
+
+    <section aria-labelledby="lignees">
+      <h2 id="lignees">Les lignées</h2>
+      <p>Chaque plat est rangé sous celui dont il descend, avec ce qui change : un échange (a → b) ou un ajout (+ c).</p>
+      {arbre ? <ul class="sous-arbre lignees"><LigneeNoeud noeud={arbre} /></ul> : <p class="vide">Aucun risotto.</p>}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filtres-risottos');
+  const statut = document.getElementById('statut-risottos');
+  const lignes = [...document.querySelectorAll<HTMLTableRowElement>('#tableau-risottos tbody tr')];
+  if (form && statut) {
+    form.hidden = false;
+    const appliquer = () => {
+      const choix = [...form.querySelectorAll('select')].filter((s) => s.value).map((s) => [s.name, s.value]);
+      const vege = form.querySelector<HTMLInputElement>('[name="vegetarien"]')!.checked;
+      let n = 0;
+      for (const tr of lignes) {
+        tr.hidden = (vege && tr.dataset.vegetarien !== '1')
+          || choix.some(([cle, valeur]) => !(tr.dataset[cle] ?? '').split(' ').includes(valeur));
+        if (!tr.hidden) n += 1;
+      }
+      statut.textContent = n === lignes.length
+        ? `${n} risotto${n > 1 ? 's' : ''}.`
+        : n ? `${n} risotto${n > 1 ? 's' : ''} sur ${lignes.length}.` : 'Aucun risotto ne correspond.';
+    };
+    form.addEventListener('change', appliquer);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () => setTimeout(appliquer)); // après la remise à zéro des champs
+    appliquer();
+  }
+</script>
+
+<style>
+  .filtres-risottos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: 0.6rem 0.8rem; align-items: end; margin: 0 0 0.8rem; }
+  .filtres-risottos[hidden] { display: none; }
+  .filtres-risottos label:not(.filtre-regime) { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.8rem; color: var(--texte-doux); min-width: 0; }
+  .filtres-risottos .filtre-regime { margin: 0; min-height: 2.2rem; }
+  .filtres-risottos select { font: inherit; font-size: 0.9rem; width: 100%; min-width: 0; padding: 0.4rem 0.5rem; border: 1px solid var(--trait); border-radius: 6px; background: var(--fond); color: var(--texte); }
+  .filtres-risottos .bouton { justify-self: start; }
+  .tableau-risottos { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.85rem; }
+  .tableau-risottos th, .tableau-risottos td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid var(--trait); overflow-wrap: break-word; }
+  .tableau-risottos thead th { font-size: 0.75rem; font-weight: 600; color: var(--texte-pale); }
+  .tableau-risottos thead th:first-child { width: 24%; }
+  .tableau-risottos thead th:nth-child(5) { width: 21%; }
+  .tableau-risottos tbody th { font-weight: 400; font-size: 0.95rem; }
+  .tableau-risottos .badge { display: table; margin-top: 0.15rem; }
+  .etiquette { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lignees :global(.fil-mutation), .lignees :global(.echange) { display: block; font-size: 0.82rem; color: var(--texte-pale); line-height: 1.35; overflow-wrap: anywhere; }
+  /* La colonne de contenu est étroite tant que la barre latérale est affichée : cartes empilées. */
+  @media (max-width: 640px), (min-width: 800px) and (max-width: 1000px) {
+    .tableau-risottos, .tableau-risottos tbody, .tableau-risottos tr, .tableau-risottos tbody th, .tableau-risottos td { display: block; width: auto; }
+    .tableau-risottos tr[hidden] { display: none; }
+    .tableau-risottos thead { display: none; }
+    .tableau-risottos tbody tr { border: 1px solid var(--trait); border-radius: 10px; padding: 0.6rem 0.8rem; margin: 0 0 0.7rem; }
+    .tableau-risottos tbody th, .tableau-risottos td { border: 0; padding: 0.1rem 0; }
+    .etiquette { position: static; width: auto; height: auto; clip-path: none; color: var(--texte-pale); }
+  }
+</style>

@@ -6,6 +6,7 @@ import {
   versionVegetarienne, regimesPreparation, regimesVersion,
 } from '../../scripts/lib/derives.mjs';
 import { REGIMES as REGIMES_LISTE } from '../../scripts/lib/listes.mjs';
+import { arbreLignee, lignee, regrouperParLignee, resumeRisotto } from '../../scripts/lib/lignees.mjs';
 import { majuscule, minuscule } from './format';
 
 export type TypeNoeud = 'technique' | 'preparation' | 'version' | 'profil' | 'famille' | 'ingredient';
@@ -30,6 +31,7 @@ export interface Lien {
   mutation?: string;
   role?: string;
   echanges?: { de: string; vers: string }[];
+  ajouts?: string[];
   implicite?: boolean;
   ligne?: Record<string, any>;
 }
@@ -111,6 +113,19 @@ export function nomCourant(slug: string): string {
   const n = reseau().noeud(slug);
   if (!n) return slug;
   return n.type === 'ingredient' ? n.data.nom : minuscule(n.titre ?? slug);
+}
+
+/** « + girolle » : un ingrédient (ou une famille) ajouté par une substitution. */
+export function ajout(slug: string): string {
+  return `+ ${nomCourant(slug)}`;
+}
+
+/** Ce qu'une substitution change : « safran → potimarron », puis « + girolle ». */
+export function changements(l: Pick<Lien, 'echanges' | 'ajouts'>): string {
+  return [
+    ...(l.echanges ?? []).map((e) => `${nomCourant(e.de)} → ${nomCourant(e.vers)}`),
+    ...(l.ajouts ?? []).map(ajout),
+  ].join(' ; ');
 }
 
 export const NOMS_TYPES: Record<TypeNoeud, string> = {
@@ -349,7 +364,8 @@ export function arbres(): Arbres {
     const enOrdre = (a: Branche, b: Branche) =>
       (a.type === 'groupe' ? 1 : 0) - (b.type === 'groupe' ? 1 : 0) || (trier([a.cle, b.cle])[0] === a.cle ? -1 : 1);
 
-    // Cuisson : arbre des techniques, préparations sous leur 1re cuisson.
+    // Cuisson : arbre des techniques, préparations sous leur 1re cuisson ; une grande lignée de
+    // substitution qui partage cette cuisson y est repliée sous sa mère (scripts/lib/lignees.mjs).
     {
       const noeuds = new Map<string, Branche>();
       const p = new Map<string, string | null>();
@@ -357,11 +373,13 @@ export function arbres(): Arbres {
         noeuds.set(t.slug, branche(t.slug, r.liensDe(t.slug, 'parent')[0]?.mutation));
         p.set(t.slug, r.liensDe(t.slug, 'parent')[0]?.vers ?? null);
       }
+      const lignees = regrouperParLignee(r) as unknown as Map<string, Lien>;
       const sans = groupe('groupe:cuisson', 'Sans cuisson');
       for (const n of preps) {
         const c = r.liensDe(n.slug, 'cuisson').find((l) => r.noeud(l.vers)?.type === 'technique');
-        noeuds.set(n.slug, branche(n.slug, c?.mutation));
-        p.set(n.slug, c ? c.vers : sans.cle);
+        const m = lignees.get(n.slug);
+        noeuds.set(n.slug, branche(n.slug, (m ?? c)?.mutation));
+        p.set(n.slug, m ? m.vers : c ? c.vers : sans.cle);
       }
       if ([...p.values()].includes(sans.cle)) { noeuds.set(sans.cle, sans); p.set(sans.cle, null); }
       racines.cuisson = assembler(noeuds, p, enOrdre);
@@ -550,3 +568,37 @@ export function saisonDe(slug: string): { mois: number[]; de: string; texte: str
 export function moisDeSaison(prep: string): number[] {
   return derive(`saison:${prep}`, (r) => moisDeSaisonReseau(r, prep));
 }
+
+// ---------- Risottos (lignée de substitution, voir scripts/lib/lignees.mjs) ----------
+
+/** Tête de la lignée présentée par la page /risottos/. */
+export const RACINE_RISOTTOS = 'risotto-in-bianco';
+export const urlRisottos = () => url('risottos/');
+
+export interface ResumeRisotto {
+  slug: string;
+  riz: string[];
+  bouillons: string[];
+  bouillonMaison: boolean;
+  vins: string[];
+  liaisons: string[];
+  fromages: string[];
+  garnitures: { famille: string; ingredients: string[] }[];
+  mois: number[] | null;
+  vegetarien: boolean;
+}
+export interface NoeudLignee { slug: string; lien: Lien | null; renvoi: boolean; enfants: NoeudLignee[]; autresMeres: string[] }
+
+/** Tous les risottos (tête comprise), triés par titre, avec ce qui les distingue. Vide sans la tête. */
+export function risottos(): ResumeRisotto[] {
+  return derive('risottos', (r) => (lignee(r, RACINE_RISOTTOS) as string[])
+    .sort(parTitre)
+    .map((s) => resumeRisotto(r, s) as ResumeRisotto));
+}
+
+/** L'arbre de substitution des risottos. */
+export function arbreRisottos(): NoeudLignee | null {
+  return derive('arbre-risottos', (r) => arbreLignee(r, RACINE_RISOTTOS, parTitre) as NoeudLignee | null);
+}
+
+export { decrireMois };

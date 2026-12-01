@@ -244,17 +244,23 @@ export function validerReseau(r) {
     vus = new Set();
     subs.forEach((s, i) => {
       const ou = `substitution[${i + 1}]`;
-      if (!estObjet(s)) return E(f, `${ou} : objet { mere, mutation, echanges } attendu`);
-      cles(f, s, ['mere', 'mutation', 'echanges'], ou);
+      if (!estObjet(s)) return E(f, `${ou} : objet { mere, mutation, echanges?, ajouts? } attendu`);
+      cles(f, s, ['mere', 'mutation', 'echanges', 'ajouts'], ou);
       if (s.mere === f.slug) E(f, `${ou}.mere : une préparation ne peut pas être sa propre mère`);
       else ref(f, s.mere, ['preparation'], `${ou}.mere`);
       doublon(f, vus, s.mere, ou);
       mutation(f, s.mutation, ou);
-      if (!Array.isArray(s.echanges) || s.echanges.length === 0) {
-        E(f, `${ou}.echanges : au moins un échange { de, vers } requis`);
-        return;
+      // `echanges` ou `ajouts` : au moins un des deux ; une liste présente n'est jamais vide.
+      if (s.echanges === undefined && s.ajouts === undefined) E(f, `${ou} : « echanges » ou « ajouts » requis (au moins un des deux)`);
+      for (const [k, attendu] of [['echanges', 'au moins un échange { de, vers }'], ['ajouts', 'au moins un ingrédient ou une famille']]) {
+        if (s[k] !== undefined && (!Array.isArray(s[k]) || s[k].length === 0)) E(f, `${ou}.${k} : ${attendu} requis (ou champ absent)`);
       }
-      s.echanges.forEach((e, j) => {
+      const vusAjouts = new Set();
+      (Array.isArray(s.ajouts) ? s.ajouts : []).forEach((a, j) => {
+        ref(f, a, ['ingredient', 'famille'], `${ou}.ajouts[${j + 1}]`);
+        doublon(f, vusAjouts, a, `${ou}.ajouts[${j + 1}]`);
+      });
+      (Array.isArray(s.echanges) ? s.echanges : []).forEach((e, j) => {
         const oue = `${ou}.echanges[${j + 1}]`;
         if (!estObjet(e)) return E(f, `${oue} : objet { de, vers } attendu`);
         cles(f, e, ['de', 'vers'], oue);
@@ -328,7 +334,7 @@ export function validerReseau(r) {
     else d.ingredients.forEach((x, i) => {
       const ou = `ingredients[${i + 1}]`;
       if (!estObjet(x)) return E(f, `${ou} : objet attendu`);
-      cles(f, x, ['ingredient', 'preparation', 'qte', 'unite', 'precision', 'groupe', 'bloc'], ou);
+      cles(f, x, ['ingredient', 'preparation', 'qte', 'unite', 'precision', 'groupe', 'bloc', 'aromate'], ou);
       const a = x.ingredient !== undefined;
       const b = x.preparation !== undefined;
       if (a === b) E(f, `${ou} : exactement une des clés « ingredient » ou « preparation » requise`);
@@ -339,6 +345,10 @@ export function validerReseau(r) {
       } else {
         const n = ref(f, x.preparation, ['preparation'], `${ou}.preparation`);
         if (n && n.data.nature !== 'base') E(f, `${ou}.preparation : ${q(x.preparation)} n'est pas une base (nature ${val(n.data.nature)})`);
+      }
+      if (x.aromate !== undefined) {
+        if (typeof x.aromate !== 'boolean') E(f, `${ou}.aromate : booléen attendu (reçu ${val(x.aromate)})`);
+        if (!a) E(f, `${ou}.aromate : permis seulement sur une ligne « ingredient »`);
       }
       if (!('qte' in x)) E(f, `${ou}.qte : requis (nombre > 0, ou null si non quantifiable)`);
       else if (!(x.qte === null || (estNombre(x.qte) && x.qte > 0))) E(f, `${ou}.qte : nombre > 0 ou null requis (reçu ${val(x.qte)})`);

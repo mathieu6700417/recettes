@@ -1,0 +1,22 @@
+---
+// Un plat de l'arbre des lignées et sa descendance : ce que change la substitution, puis les filles.
+import Ref from './Ref.astro';
+import { changements, reseau, titreDe, urlDe, type NoeudLignee } from '../lib/site';
+
+interface Props { noeud: NoeudLignee }
+const { noeud } = Astro.props;
+const { lien } = noeud;
+const autres = noeud.autresMeres.filter((m) => reseau().noeud(m));
+---
+<li>
+  <Ref slug={noeud.slug} />
+  {noeud.renvoi && <span class="note"> (présenté avec sa première mère)</span>}
+  {!noeud.renvoi && autres.length > 0 && (
+    <span class="note"> aussi d'après {autres.map((m, i) => <>{i > 0 && ', '}<a href={urlDe(m)}>{titreDe(m)}</a></>)}</span>
+  )}
+  {lien?.mutation && <span class="fil-mutation">{lien.mutation}</span>}
+  {lien && changements(lien) && <span class="echange">{changements(lien)}</span>}
+  {noeud.enfants.length > 0 && (
+    <ul class="sous-arbre">{noeud.enfants.map((e) => <Astro.self noeud={e} />)}</ul>
+  )}
+</li>

@@ -27,7 +27,7 @@ ce qui rend la viande fondante et la sauce onctueuse.
 - Découvrir sans cesse la cocotte et perdre la chaleur.
 
 ## Ce qui varie entre les descendantes
-- La quantité de liquide : couvrant (pocher, mijoter) ou partielle (braiser).
+- La quantité de liquide : couvrant (pocher, mijoter), partielle (braiser) ou mesurée pour être bue (cuire par absorption).
 - La température : 80 à 90 °C pour pocher, un frémissement pour mijoter.
 - La coloration préalable : aucune pour le blanc, forte pour le braisé.
 - La vapeur seule, sans contact avec le liquide (cuire à la vapeur).

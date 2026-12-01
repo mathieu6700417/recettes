@@ -1,8 +1,8 @@
 titre: Alcools
 ingredients:
   - { slug: vin, nom: "vin" }
-  - { slug: vin-rouge, parent: vin, nom: "vin rouge", synonymes: ["vin rouge corsé", "bourgogne", "côtes-du-rhône"], techniques: [braiser, ragout, mijoter] }
-  - { slug: vin-blanc, parent: vin, nom: "vin blanc", synonymes: ["vin blanc sec"], techniques: [braiser, mijoter, pocher] }
+  - { slug: vin-rouge, parent: vin, nom: "vin rouge", synonymes: ["vin rouge corsé", "bourgogne", "côtes-du-rhône", "cabernet franc"], techniques: [braiser, ragout, mijoter] }
+  - { slug: vin-blanc, parent: vin, nom: "vin blanc", synonymes: ["vin blanc sec", "vin sec", "chardonnay", "tocai"], techniques: [braiser, mijoter, pocher] }
   - { slug: vin-rose, parent: vin, nom: "vin rosé" }
   - { slug: vin-jaune, parent: vin, nom: "vin jaune" }
   - { slug: vin-fortifie, nom: "vin fortifié", pluriel: "vins fortifiés", masse: singulier }
@@ -21,3 +21,9 @@ ingredients:
   - { slug: biere-brune, parent: biere, nom: "bière brune", synonymes: ["bière brune d'abbaye", "bière d'abbaye"] }
   - { slug: biere-blonde, parent: biere, nom: "bière blonde" }
   - { slug: cidre, nom: "cidre", synonymes: ["cidre brut"] }
+  - { slug: vin-mousseux, parent: vin, nom: "vin mousseux", synonymes: ["mousseux"] }
+  - { slug: champagne, parent: vin-mousseux, nom: "champagne", synonymes: ["champagne brut"] }
+  - { slug: prosecco, parent: vin-mousseux, nom: "prosecco" }
+  - { slug: barolo, parent: vin-rouge, nom: "barolo", synonymes: ["Barolo"] }
+  - { slug: vin-liquoreux, parent: vin, nom: "vin liquoreux", pluriel: "vins liquoreux", masse: singulier, synonymes: ["vin doux", "moscato", "moscato di Pantelleria"] }
+  - { slug: malvasia, parent: vin-liquoreux, nom: "malvasia", synonymes: ["malvoisie"] }

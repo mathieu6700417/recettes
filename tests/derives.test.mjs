@@ -11,7 +11,7 @@ import {
 /**
  * Petit réseau en mémoire, avec la même API que chargerReseau (noeud, liensDe, versionsDe).
  * ingredients : { slug, famille, parent?, saison?, placard? }
- * versions : { slug: '<prep>--<v>', reference?: false, lignes: ['slug-ingredient' | { preparation }] }
+ * versions : { slug: '<prep>--<v>', reference?: false, lignes: ['slug-ingredient' | { preparation } | { ingredient, aromate? }] }
  */
 function faux(ingredients, versions) {
   const noeuds = new Map();
@@ -26,7 +26,8 @@ function faux(ingredients, versions) {
     liensDe: (s, type) => {
       const n = noeuds.get(s);
       if (type === 'utilise' && n?.type === 'version') {
-        return versions.find((v) => v.slug === s).lignes.map((l) => ({ vers: typeof l === 'string' ? l : l.preparation }));
+        return versions.find((v) => v.slug === s).lignes
+          .map((l) => (typeof l === 'string' ? { ingredient: l } : l)).map((ligne) => ({ vers: ligne.ingredient ?? ligne.preparation, ligne }));
       }
       if (type === 'parent' && n?.type === 'ingredient') {
         return [n.data.parent ? { vers: n.data.parent } : { vers: n.famille, implicite: true }];
@@ -155,6 +156,37 @@ test('saison héritée des bases (récursif), intersection avec un ingrédient d
   assert.deepEqual(moisDeSaisonVersion(R, 'sauce--classique'), [9]);
   assert.deepEqual(moisDeSaisonVersion(R, 'boucle--classique'), [10, 11, 12], 'cycle sans blocage');
   assert.deepEqual(moisDeSaisonVersion(R, 'neutre--classique'), [], 'aucun ingrédient saisonnier, même en profondeur');
+});
+
+test('saison : une ligne « aromate » est ignorée, y compris dans une base récursive', () => {
+  const R = faux(
+    [
+      { slug: 'oignon', famille: 'legumes', saison: [9, 10, 11, 12, 1] },
+      { slug: 'petit-oignon', famille: 'legumes', parent: 'oignon' },
+      { slug: 'asperge', famille: 'legumes', saison: [4, 5, 6] },
+      { slug: 'sel', famille: 'condiments', placard: true },
+    ],
+    [
+      { slug: 'bouillon--classique', lignes: [{ ingredient: 'oignon', aromate: true }, 'sel'] },
+      { slug: 'sauce--classique', lignes: [{ preparation: 'bouillon' }] },
+      { slug: 'risotto--classique', lignes: [{ preparation: 'sauce' }, { ingredient: 'petit-oignon', aromate: true }, 'asperge'] },
+      { slug: 'bianco--classique', lignes: [{ preparation: 'sauce' }, { ingredient: 'oignon', aromate: true }] },
+      { slug: 'soupe--classique', lignes: [{ preparation: 'sauce' }, 'oignon'] },
+      { slug: 'double--classique', lignes: [{ ingredient: 'oignon', aromate: true }, 'oignon'] },
+      { slug: 'inverse--classique', lignes: ['oignon', { ingredient: 'oignon', aromate: true }] },
+      { slug: 'fausse--classique', lignes: [{ ingredient: 'oignon', aromate: false }] },
+      { slug: 'base-comptee--classique', lignes: ['oignon'] },
+      { slug: 'plat--classique', lignes: [{ preparation: 'base-comptee' }, { ingredient: 'oignon', aromate: true }] },
+    ],
+  );
+  assert.deepEqual(moisDeSaison(R, 'risotto'), [4, 5, 6], 'sans le marqueur, oignon ∩ asperge serait vide');
+  assert.deepEqual(moisDeSaison(R, 'bianco'), [], 'aromates seuls : aucune saison');
+  const automne = [1, 9, 10, 11, 12];
+  assert.deepEqual(moisDeSaison(R, 'soupe'), automne, 'aromate dans la base, compté sur la ligne directe');
+  assert.deepEqual(moisDeSaison(R, 'double'), automne, 'une autre ligne sans aromate compte');
+  assert.deepEqual(moisDeSaison(R, 'inverse'), automne, "quel que soit l'ordre");
+  assert.deepEqual(moisDeSaison(R, 'fausse'), automne, 'aromate: false compte');
+  assert.deepEqual(moisDeSaison(R, 'plat'), automne, "l'aromate du plat n'efface pas l'ingrédient de la base");
 });
 
 test('description des mois : plages, passage par janvier, mois isolés', () => {

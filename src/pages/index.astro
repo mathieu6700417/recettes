@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { drapeau, nomPays, pluriel } from '../lib/format';
-import { TEINTES, arbres, moisDeSaison, reseau, titreDe, url, urlDe } from '../lib/site';
+import { TEINTES, arbres, moisDeSaison, reseau, titreDe, url, urlDe, urlRisottos, RACINE_RISOTTOS } from '../lib/site';
 
 const r = reseau();
 const a = arbres();
@@ -63,6 +63,7 @@ const deSaison = plats
     <p class="actions-accueil">
       <a class="bouton" href={url('cuisiner/')}>Cuisiner avec ce que j'ai</a>
       <a class="bouton" href={url('regimes/cholesterol/')}>Recettes adaptées au cholestérol</a>
+      {r.noeud(RACINE_RISOTTOS) && <a class="bouton" href={urlRisottos()}>Les risottos</a>}
       {aRelire > 0 && <a class="bouton" href={url('a-relire/')}>{aRelire} version{aRelire > 1 ? 's' : ''} à relire</a>}
     </p>
 

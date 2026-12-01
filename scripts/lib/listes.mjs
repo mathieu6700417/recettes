@@ -34,6 +34,7 @@ export const TECHNIQUES = {
   'cuisson-au-blanc': t('mijoter', 'Cuisson au blanc'),
   braiser: t('chaleur-humide', 'Braiser'),
   ragout: t('braiser', 'Ragoût'),
+  'cuire-par-absorption': t('chaleur-humide', 'Cuire par absorption'),
   'cuire-a-la-vapeur': t('chaleur-humide', 'Cuire à la vapeur'),
   'chaleur-seche': t(null, 'Chaleur sèche'),
   'cuire-au-four': t('chaleur-seche', 'Cuire au four'),
@@ -96,6 +97,17 @@ export const BASES = {
   'pate-a-pain': b('Pâte à pain'),
   // Ajoutée avec les recettes de pommes de terre et de fenouil
   'puree-de-pommes-de-terre': b('Purée de pommes de terre'),
+  // Ajoutée avec les risottos
+  mantecatura: b('Mantecatura', 'IT'),
+  // Ajoutées avec les risottos de Vianello (bouillons et préparations internes aux recettes)
+  'bouillon-de-poule': b('Bouillon de poule'),
+  fumet: b('Fumet de poisson'),
+  'bouillon-clair-de-boeuf': b('Bouillon clair de bœuf'),
+  'beurre-de-truffe': b('Beurre de truffe'),
+  'beurre-citronne': b('Beurre citronné'),
+  'coulis-de-tomates': b('Coulis de tomates'),
+  'court-bouillon': b('Court-bouillon'),
+  'seiche-a-l-encre': b("Seiche à l'encre", 'IT'),
 };
 
 /** Plats : slug → { origine } (titre libre) */
@@ -180,6 +192,34 @@ export const PLATS = Object.fromEntries(Object.entries({
   'carpaccio-de-saint-jacques-a-la-clementine': 'FR', 'carpaccio-de-bar-au-kombu': 'FR',
   'betterave-en-croute-de-sel-a-la-mandarine': 'FR', 'betterave-a-l-orange-et-aux-amandes': 'FR',
   'pot-au-feu-de-volaille-aux-trompettes': 'FR',
+  // Risottos d'après Toni Vianello
+  'risotto-in-bianco': 'IT',
+  'risotto-au-barolo': 'IT', 'risotto-au-champagne': 'IT', 'risotto-aux-girolles': 'IT',
+  'risotto-aux-palourdes': 'IT', 'risotto-primavera': 'IT',
+  // Risottos de Vianello, seconde série
+  'risotto-au-gorgonzola': 'IT', 'risotto-au-speck-et-au-mascarpone': 'IT',
+  'risotto-au-romarin-et-a-la-pancetta': 'IT', 'risotto-aux-saucisses': 'IT',
+  'risotto-au-citron': 'IT', 'risotto-aux-truffes-blanches': 'IT',
+  'risotto-aux-truffes-noires': 'IT', 'risotto-demi-deuil': 'IT',
+  'risotto-au-celeri-rave-et-a-la-truffe-noire': 'IT', 'risotto-a-la-truffe-d-ete-et-aux-girolles': 'IT',
+  'risotto-au-poireau-et-au-pecorino': 'IT', 'risotto-au-chou-et-au-lard-fume': 'IT',
+  'risotto-aux-feves-et-au-pecorino': 'IT', 'risotto-aux-herbes': 'IT',
+  'risotto-aux-morilles': 'IT', 'risotto-aux-asperges-vertes-et-aux-morilles': 'IT',
+  'risotto-aux-asperges-blanches-et-aux-pousses-d-epinards': 'IT', 'risotto-aux-petits-artichauts-violets': 'IT',
+  'risotto-aux-petits-pois': 'IT', 'risotto-aux-poivrons-et-aux-olives-noires': 'IT',
+  'risotto-a-la-tomate': 'IT', 'risotto-aux-courgettes-et-a-la-laitue': 'IT',
+  'risotto-au-potiron': 'IT', 'risotto-a-la-chicoree-de-trevise': 'IT',
+  'risotto-aux-pommes-de-terre': 'IT', 'risotto-aux-fruits-de-mer': 'IT',
+  'risotto-aux-fruits-de-mer-et-aux-filets-de-sole': 'IT', 'risotto-aux-moules-et-aux-tomates': 'IT',
+  'risotto-aux-rougets-et-aux-fenouils': 'IT', 'risotto-a-la-seiche-et-a-l-encre': 'IT',
+  'risotto-a-l-encre-de-seiche-et-aux-crevettes': 'IT', 'risotto-de-homard': 'IT',
+  'risotto-aux-saint-jacques-et-fleurs-de-courgette': 'IT', 'risotto-aux-pois-casses-bulots-et-basilic': 'IT',
+  'risotto-aux-langoustines-radicchio-et-provola': 'IT', 'risotto-au-safran-et-au-chapon-de-mer': 'IT',
+  'risotto-aux-huitres': 'IT', 'risotto-au-citron-et-aux-ormeaux': 'IT',
+  'risotto-a-l-agneau': 'IT', 'risotto-au-magret-de-canard-et-aux-cerises': 'IT',
+  'risotto-aux-cuisses-de-grenouille': 'IT', 'risotto-au-poulet': 'IT',
+  'risotto-aux-foies-de-volaille': 'IT', 'risotto-a-la-grive-et-aux-raisins': 'IT',
+  'risotto-au-faisan-et-aux-truffes-noires': 'IT', 'risotto-au-veau-et-a-l-orange': 'IT',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });

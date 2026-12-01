@@ -20,18 +20,22 @@ ingredients:
   - ingredient: oignon
     qte: 1
     unite: ''
+    aromate: true
   - ingredient: clou-de-girofle
     qte: 1
     unite: ''
   - ingredient: carotte
     qte: 1
     unite: ''
+    aromate: true
   - ingredient: poireau
     qte: 1
     unite: ''
+    aromate: true
   - ingredient: celeri-branche
     qte: 1
     unite: branche
+    aromate: true
   - ingredient: persil
     qte: 3
     unite: branche

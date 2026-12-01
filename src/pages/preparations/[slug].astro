@@ -6,7 +6,7 @@ import Ref from '../../components/Ref.astro';
 import Versions from '../../components/Versions.astro';
 import { drapeau, nomPays } from '../../lib/format';
 import { jsonPourScript, recetteJsonLd } from '../../lib/jsonld';
-import { ROLES, ascendance, cousinsDe, nomCourant, reseau, suffixeVersion, titreDe, urlDe, usagesDe, vegetarien, versionReference, regimes, REGIMES, urlRegime } from '../../lib/site';
+import { ROLES, ascendance, changements, cousinsDe, nomCourant, reseau, suffixeVersion, titreDe, urlDe, usagesDe, vegetarien, versionReference, regimes, REGIMES, urlRegime, RACINE_RISOTTOS, urlRisottos } from '../../lib/site';
 
 export function getStaticPaths() {
   return reseau().parType('preparation').map((n) => ({ params: { slug: n.slug } }));
@@ -30,7 +30,6 @@ const filles = r.liensVers(slug, 'substitution').filter((l) => r.noeud(l.de)).so
 const commeIngredient = usagesDe([slug]);
 const cousins = cousinsDe(slug);
 const aDescendants = dans.length + filles.length + commeIngredient.size + cousins.length > 0;
-const echange = (e: { de: string; vers: string }) => `${nomCourant(e.de)} → ${nomCourant(e.vers)}`;
 const nature = d.nature === 'base' ? 'Préparation de base' : 'Plat';
 const estVegetarien = vegetarien(slug) === true;
 
@@ -63,6 +62,7 @@ const sesRegimes = regimes(slug).filter((x) => REGIMES[x]);
         <button type="button" class="bouton imprimer" title="Imprimer la fiche (ou l'enregistrer en PDF)">Imprimer</button>
       </div>
       <p class="resume">{d.resume}</p>
+      {slug === RACINE_RISOTTOS && <p class="lien-risottos"><a href={urlRisottos()}>Tous les risottos</a> : le tableau et les lignées qui en descendent.</p>}
       {(estVegetarien || sesRegimes.length > 0) && (
         <p class="regime">
           {estVegetarien && <span class="badge badge-vegetarien" title="Aucun ingrédient carné dans la recette de référence, bases comprises">Végétarien</span>}
@@ -113,7 +113,7 @@ const sesRegimes = regimes(slug).filter((x) => REGIMES[x]);
               {meres.map((l) => (
                 <li>
                   <Ref slug={l.vers} />{l.mutation && <span class="fil-mutation">{l.mutation}</span>}
-                  {l.echanges && l.echanges.length > 0 && <span class="echanges">{l.echanges.map(echange).join(' ; ')}</span>}
+                  {changements(l) && <span class:list={['echanges', { 'ajouts-seuls': !l.echanges?.length }]}>{changements(l)}</span>}
                 </li>
               ))}
             </ul>
@@ -151,7 +151,7 @@ const sesRegimes = regimes(slug).filter((x) => REGIMES[x]);
               {filles.map((l) => (
                 <li>
                   <Ref slug={l.de} pays={r.noeud(l.de)?.data.origine !== d.origine} />{l.mutation && <span class="fil-mutation">{l.mutation}</span>}
-                  {l.echanges && l.echanges.length > 0 && <span class="echanges">{l.echanges.map(echange).join(' ; ')}</span>}
+                  {changements(l) && <span class:list={['echanges', { 'ajouts-seuls': !l.echanges?.length }]}>{changements(l)}</span>}
                 </li>
               ))}
             </ul>

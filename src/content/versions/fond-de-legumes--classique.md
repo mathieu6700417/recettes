@@ -11,10 +11,10 @@ difficulte: facile
 regimes: [cholesterol]
 ingredients:
   - { ingredient: eau, qte: 2, unite: l, precision: froide }
-  - { ingredient: oignon, qte: 2, unite: "" }
-  - { ingredient: carotte, qte: 3, unite: "" }
-  - { ingredient: poireau, qte: 1, unite: "" }
-  - { ingredient: celeri-branche, qte: 2, unite: branche }
+  - { ingredient: oignon, qte: 2, unite: "", aromate: true }
+  - { ingredient: carotte, qte: 3, unite: "", aromate: true }
+  - { ingredient: poireau, qte: 1, unite: "", aromate: true }
+  - { ingredient: celeri-branche, qte: 2, unite: branche, aromate: true }
   - { ingredient: ail, qte: 1, unite: gousse, precision: facultatif }
   - { ingredient: persil, qte: 3, unite: branche}
   - { ingredient: thym, qte: 2, unite: branche}

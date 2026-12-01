@@ -138,3 +138,115 @@ test('les ingrédients jamais utilisés sont résumés par défaut, détaillés 
     await fs.rm(tmp, { recursive: true, force: true });
   }
 });
+
+// ---------- Ajouts de substitution et lignes « aromate » ----------
+
+/** Copie le jeu valide, remplace du texte dans un fichier, charge et valide ; renvoie { r, bilan, erreurs du fichier }. */
+async function avec(rel, avant, apres) {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'verifier-v2-'));
+  try {
+    await fs.cp(path.join(fixtures, 'valide'), tmp, { recursive: true });
+    const f = path.join(tmp, rel);
+    const texte = await fs.readFile(f, 'utf8');
+    assert.ok(texte.includes(avant), `${rel} ne contient pas ${avant}`);
+    await fs.writeFile(f, texte.replace(avant, apres));
+    const r = chargerReseau(tmp);
+    const bilan = validerReseau(r);
+    return { r, bilan, erreurs: r.fichiers.find((x) => x.chemin === f).erreurs };
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
+}
+
+const COQ = 'preparations/coq-au-vin.md';
+const ECHANGES = 'echanges: [ { de: boeuf-a-braiser, vers: coq } ]';
+
+test('ajouts : seuls, ou avec des échanges ; ingrédient ou famille', async () => {
+  const seuls = await avec(COQ, ECHANGES, 'ajouts: [coq, volaille]');
+  assert.deepEqual(seuls.erreurs, []);
+  assert.equal(seuls.bilan.erreurs, 0);
+  const lien = seuls.r.liensDe('coq-au-vin', 'substitution')[0];
+  assert.deepEqual(lien.ajouts, ['coq', 'volaille']);
+  assert.deepEqual(lien.echanges, []);
+  const deux = await avec(COQ, ECHANGES, `${ECHANGES}\n    ajouts: [coq]`);
+  assert.equal(deux.bilan.erreurs, 0);
+  assert.equal(deux.r.liensDe('coq-au-vin', 'substitution')[0].echanges.length, 1);
+});
+
+for (const [cas, apres, message] of [
+  ['ni échanges ni ajouts', '', /substitution\[1\] : « echanges » ou « ajouts » requis/],
+  ['ajouts vides', 'ajouts: []', /substitution\[1\]\.ajouts : au moins un ingrédient/],
+  ['ajouts vides à côté d\'échanges', `${ECHANGES}\n    ajouts: []`, /substitution\[1\]\.ajouts : au moins un ingrédient/],
+  ['échanges vides à côté d\'ajouts', 'echanges: []\n    ajouts: [coq]', /substitution\[1\]\.echanges : au moins un échange/],
+  ['ajouts qui n\'est pas une liste', 'ajouts: coq', /substitution\[1\]\.ajouts : au moins un ingrédient/],
+  ['ajout en double', 'ajouts: [coq, coq]', /substitution\[1\]\.ajouts\[2\] : « coq » est déjà cité/],
+  ['ajout inconnu', 'ajouts: [licorne]', /substitution\[1\]\.ajouts\[1\] : slug inconnu « licorne »/],
+  ['ajout qui est une préparation', 'ajouts: [roux]', /substitution\[1\]\.ajouts\[1\] : « roux » est une préparation/],
+  ['ajout qui n\'est pas un slug', 'ajouts: [12]', /substitution\[1\]\.ajouts\[1\] : slug invalide 12/],
+]) {
+  test(`ajouts invalides : ${cas}`, async () => {
+    const { erreurs, bilan } = await avec(COQ, ECHANGES, apres);
+    assert.equal(bilan.erreurs, 1, erreurs.join('\n'));
+    assert.match(erreurs[0], message);
+  });
+}
+
+const FOND = 'versions/fond-brun--classique.md';
+const OIGNON = '{ ingredient: oignon, qte: 1, unite: "" }';
+
+test('aromate : booléen accepté sur une ligne d\'ingrédient', async () => {
+  for (const v of ['true', 'false']) {
+    const { bilan, erreurs } = await avec(FOND, OIGNON, OIGNON.replace(' }', `, aromate: ${v} }`));
+    assert.equal(bilan.erreurs, 0, erreurs.join('\n'));
+  }
+});
+
+for (const [cas, rel, avant, apres, message] of [
+  ['chaîne', FOND, OIGNON, OIGNON.replace(' }', ', aromate: "true" }'), /ingredients\[3\]\.aromate : booléen attendu \(reçu « true »\)/],
+  ['null', FOND, OIGNON, OIGNON.replace(' }', ', aromate: null }'), /ingredients\[3\]\.aromate : booléen attendu \(reçu null\)/],
+  ['sur une base', 'versions/boeuf-bourguignon--classique.md', '{ preparation: fond-brun, qte: 50, unite: cl }', '{ preparation: fond-brun, qte: 50, unite: cl, aromate: true }', /ingredients\[3\]\.aromate : permis seulement sur une ligne « ingredient »/],
+]) {
+  test(`aromate invalide : ${cas}`, async () => {
+    const { erreurs, bilan } = await avec(rel, avant, apres);
+    assert.equal(bilan.erreurs, 1, erreurs.join('\n'));
+    assert.match(erreurs[0], message);
+  });
+}
+
+test('aromate : le marqueur lu dans les fichiers change la saison, base récursive comprise', async () => {
+  const { moisDeSaison } = await import('../scripts/lib/derives.mjs');
+  // Référence : carotte (10–4) ∩ oignon (8–3) ; on ne garde que l'oignon, puis on le marque.
+  const plein = await avec(FOND, '  - { ingredient: carotte, qte: 2, unite: "" }\n', '');
+  assert.deepEqual(moisDeSaison(plein.r, 'fond-brun'), [1, 2, 3, 8, 9, 10, 11, 12]);
+  const marque = await avec(FOND, `  - { ingredient: carotte, qte: 2, unite: "" }\n  - ${OIGNON}`, `  - ${OIGNON.replace(' }', ', aromate: true }')}`);
+  assert.deepEqual(moisDeSaison(marque.r, 'fond-brun'), []);
+  assert.deepEqual(moisDeSaison(marque.r, 'boeuf-bourguignon'), [1, 2, 3, 10, 11, 12], 'carotte et petits oignons du plat comptent toujours');
+});
+
+// ---------- Technique « cuire par absorption » ----------
+
+test('cuire-par-absorption : liste fermée, fiche et parent', async () => {
+  const { TECHNIQUES } = await import('../scripts/lib/listes.mjs');
+  const { TECHNIQUES_CHOLESTEROL, niveauTechnique } = await import('../scripts/lib/cholesterol.mjs');
+  assert.deepEqual(TECHNIQUES['cuire-par-absorption'], { parent: 'chaleur-humide', titre: 'Cuire par absorption' });
+  // À limiter explicitement : sans entrée, elle hériterait de « privilegier » (chaleur humide).
+  assert.ok(Object.hasOwn(TECHNIQUES_CHOLESTEROL, 'cuire-par-absorption'));
+  assert.equal(niveauTechnique('cuire-par-absorption'), 'limiter', 'nacrer dans la matière grasse : comme braiser et ragoût');
+  const r = chargerReseau(path.join(projet, 'src', 'content'));
+  assert.deepEqual(r.ancetres('cuire-par-absorption'), ['chaleur-humide']);
+  for (const s of ['risotto-in-bianco', 'riz-pilaf']) assert.equal(r.liensDe(s, 'cuisson')[0].vers, 'cuire-par-absorption');
+});
+
+test('cuire-par-absorption : parent imposé', async () => {
+  const fiche = (parent) => `---\ntitre: Cuire par absorption\nparent: ${parent}\nmutation: "+ couvrir"\nresume: "Test."\n---\n`;
+  for (const [parent, nb] of [['chaleur-humide', 0], ['braiser', 1]]) {
+    const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'verifier-v2-'));
+    try {
+      await fs.cp(path.join(fixtures, 'valide'), tmp, { recursive: true });
+      await fs.writeFile(path.join(tmp, 'techniques', 'cuire-par-absorption.md'), fiche(parent));
+      assert.equal(validerReseau(chargerReseau(tmp)).erreurs, nb, parent);
+    } finally {
+      await fs.rm(tmp, { recursive: true, force: true });
+    }
+  }
+});

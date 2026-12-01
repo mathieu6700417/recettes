@@ -279,6 +279,7 @@ h3 { font-size: 0.85rem; font-weight: 600; margin: 1rem 0 0.3rem; color: var(--t
 .liens li { padding: 0.15rem 0; }
 .liens .fil-mutation, .liens .echanges { display: block; font-size: 0.82rem; color: var(--texte-pale); line-height: 1.35; }
 .liens .echanges::before { content: "échange : "; font-style: normal; }
+.liens .echanges.ajouts-seuls::before { content: "ajout : "; }
 .echanges { font-style: normal; }
 .role { font-size: 0.72rem; color: var(--texte-pale); border: 1px solid var(--trait); border-radius: 999px; padding: 0 0.45rem; margin-right: 0.15rem; }
 .liens-en-ligne { margin: 0; line-height: 1.7; }
@@ -536,10 +537,14 @@ body.cuisine .sortir-cuisine:hover { color: var(--fond); filter: brightness(1.08
   .imp-etapes li::before { content: counter(imp); position: absolute; left: 0; top: 0; color: #aaa; font-size: 0.85em; }
   .imp-etapes .texte, .imp-ingredients .texte { text-decoration: none !important; color: inherit !important; }
 
-  /* Recettes denses : corps réduit pour tenir sur une page */
+  /* Recettes denses : corps réduit pour tenir sur une page (classe choisie au build ;
+     mesures à reporter dans scripts/lib/densite.mjs) */
   .impression-longue { --corps: 10.5pt; --interligne: 1.42; --ecart-etape: 6.5pt; --gouttiere: 18pt; }
   .impression-longue .imp-ingredients li { padding: 2.5pt 0; }
   .impression-longue .imp-titre { margin-bottom: 8pt; }
+  .impression-dense { --corps: 9.5pt; --interligne: 1.34; --ecart-etape: 4pt; --gouttiere: 18pt; }
+  .impression-dense .imp-ingredients li { padding: 1.5pt 0; }
+  .impression-dense .imp-titre { margin-bottom: 6pt; }
 
   .notes { display: block; font-size: 7.5pt; color: #666; margin-top: 10pt; break-inside: avoid; }
   .notes .titre-section { display: none; }
@@ -547,3 +552,5 @@ body.cuisine .sortir-cuisine:hover { color: var(--fond); filter: brightness(1.08
   .source { font-size: 7.5pt; color: #888; margin: 3pt 0 0; }
   body.cuisine .notes, body.cuisine .source { display: block; }
 }
+
+@media print { .lien-risottos { display: none !important; } }

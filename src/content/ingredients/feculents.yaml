@@ -7,11 +7,11 @@ ingredients:
   - { slug: fecule-de-pomme-de-terre, parent: fecule, nom: "fécule de pomme de terre" }
   - { slug: flocons-d-avoine, nom: "flocons d'avoine", synonymes: ["avoine", "flocons d'avoine complets", "porridge"], substituts: [son-d-avoine], cholesterol: privilegier, techniques: [cru, cuire-au-four] }
   - { slug: son-d-avoine, nom: "son d'avoine", synonymes: ["son d'avoine fin"], substituts: [flocons-d-avoine], cholesterol: privilegier, techniques: [cru] }
-  - { slug: riz, nom: "riz", techniques: [pocher, cuire-en-remuant, sauter, braiser] }
+  - { slug: riz, nom: "riz", techniques: [pocher, cuire-en-remuant, sauter, cuire-par-absorption] }
   - { slug: riz-long, parent: riz, nom: "riz long", synonymes: ["riz long grain"] }
   - { slug: riz-basmati, parent: riz, nom: "riz basmati" }
-  - { slug: riz-arborio, parent: riz, nom: "riz arborio", synonymes: ["riz à risotto"], techniques: [cuire-en-remuant] }
-  - { slug: riz-carnaroli, parent: riz, nom: "riz carnaroli", techniques: [cuire-en-remuant] }
+  - { slug: riz-arborio, parent: riz, nom: "riz arborio", synonymes: ["riz à risotto"], techniques: [cuire-en-remuant, cuire-par-absorption] }
+  - { slug: riz-carnaroli, parent: riz, nom: "riz carnaroli", techniques: [cuire-en-remuant, cuire-par-absorption] }
   - { slug: riz-rond, parent: riz, nom: "riz rond", synonymes: ["riz pour dessert"] }
   - { slug: riz-complet, parent: riz, nom: "riz complet", synonymes: ["riz brun", "riz basmati complet"], cholesterol: privilegier }
   - { slug: pomme-de-terre, nom: "pomme de terre", pluriel: "pommes de terre", techniques: [mijoter, pocher, rotir, frire] }
@@ -36,3 +36,5 @@ ingredients:
   - { slug: lentille, nom: "lentille", pluriel: "lentilles", synonymes: ["lentilles vertes du Puy"], cholesterol: privilegier }
   - { slug: lentille-corail, parent: lentille, nom: "lentille corail", pluriel: "lentilles corail", synonymes: ["lentilles rouges", "masoor dal"], techniques: [mijoter] }
   - { slug: pois-casse, nom: "pois cassé", pluriel: "pois cassés", synonymes: ["pois cassés secs", "pois secs"], elision: false, cholesterol: privilegier, techniques: [mijoter] }
+  - { slug: riz-vialone-nano, parent: riz, nom: "riz vialone nano", synonymes: ["vialone nano", "riz vialone nano superfino", "riz vialone nano semifino"], techniques: [cuire-en-remuant, cuire-par-absorption] }
+  - { slug: riz-roma, parent: riz, nom: "riz roma", synonymes: ["roma"], techniques: [cuire-en-remuant, cuire-par-absorption] }

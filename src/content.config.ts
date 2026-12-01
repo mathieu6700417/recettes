@@ -62,8 +62,12 @@ const preparations = defineCollection({
     substitution: z.array(z.object({
       mere: slug,
       mutation,
-      echanges: z.array(z.object({ de: slug, vers: slug }).strict()).min(1),
-    }).strict()).max(2).default([]),
+      echanges: z.array(z.object({ de: slug, vers: slug }).strict()).min(1).optional(),
+      ajouts: z.array(slug).min(1)
+        .refine((a) => new Set(a).size === a.length, { message: 'ajouts : doublon' }).optional(),
+    }).strict().refine((s) => s.echanges !== undefined || s.ajouts !== undefined, {
+      message: 'echanges ou ajouts requis (au moins un des deux)',
+    })).max(2).default([]),
     profils: z.array(z.object({ slug, mutation: mutation.optional() }).strict()).default([]),
     histoire: z.object({ texte, source: texte }).strict().nullish(),
     ordre: z.number().optional(),
@@ -82,8 +86,12 @@ const ligneIngredient = z.object({
   precision: texte.optional(),
   groupe: texte.optional(),
   bloc: slug.optional(),         // recette en blocs : brique (technique, base ou bloc spécial)
+  aromate: z.boolean().optional(), // ligne ignorée dans le calcul de saison
 }).strict().refine((l) => (l.ingredient === undefined) !== (l.preparation === undefined), {
   message: 'exactement une des clés « ingredient » ou « preparation » requise',
+}).refine((l) => l.aromate === undefined || l.ingredient !== undefined, {
+  message: 'aromate : permis seulement sur une ligne « ingredient »',
+  path: ['aromate'],
 });
 
 const versions = defineCollection({

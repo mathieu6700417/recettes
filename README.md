@@ -38,7 +38,7 @@ plats, profils, familles) ne s'étendent pas sans décision.
 
 1. **La préparation** : `src/content/preparations/<slug>.md` — titre, origine, nature (`plat`
    ou `base`), résumé, et ses liens déclarés côté enfant : `cuisson`, `composants` (avec
-   `role`), `substitution` (mère + `echanges`), `profils`, chacun avec sa `mutation` (≤ 60
+   `role`), `substitution` (mère + `echanges` et / ou `ajouts`), `profils`, chacun avec sa `mutation` (≤ 60
    caractères). Corps : `## Principe`, éventuellement `## Proportions de base`, `## Gestes clés`.
 2. **Sa version de référence** : `src/content/versions/<slug>--classique.md` avec
    `reference: true`, portions, temps, difficulté, ingrédients chiffrés (slugs du référentiel,
@@ -57,7 +57,8 @@ plats, profils, familles) ne s'étendent pas sans décision.
 3. **Les ingrédients manquants** vont dans le référentiel `src/content/ingredients/<famille>.yaml`
    (`nom`, `pluriel`, `parent`, `synonymes`, `techniques`, `substituts`, `placard`, `elision`,
    `masse`, `saison`, `cholesterol`) : c'est lui qui accorde l'affichage (« 2 gousses d'ail », « 1 kg de dinde »).
-   `saison` (mois de pleine saison, hérité du parent) alimente « De saison ce mois-ci » ; le
+   `saison` (mois de pleine saison, hérité du parent) alimente « De saison ce mois-ci », sauf pour
+   les lignes de version marquées `aromate: true` (oignon d'un bouillon…) ; le
    régime végétarien se déduit des ingrédients, sans champ à saisir.
 4. `npm run verifier` jusqu'à zéro erreur, puis contrôle du rendu avec `npm run dev`.
 

@@ -81,11 +81,16 @@ export function saisonDe(r, slug) {
 
 /**
  * Mois où une version est de saison : l'intersection des saisons de ses ingrédients saisonniers
- * (hors placard), y compris ceux des bases qu'elle utilise (versions de référence, récursivement ;
+ * (hors placard, et hors lignes marquées `aromate: true`), y compris ceux des bases qu'elle utilise (versions de référence, récursivement ;
  * un cycle ou une base sans version n'apporte rien). Tableau vide s'il n'y a aucun ingrédient
- * saisonnier, ou si l'intersection est vide (jamais de saison).
+ * saisonnier, ou si l'intersection est vide (jamais de saison) ; saisonVersion() distingue les deux.
  */
 export function moisDeSaisonVersion(r, version) {
+  return saisonVersion(r, version) ?? [];
+}
+
+/** Comme moisDeSaisonVersion, mais null s'il n'y a aucun ingrédient saisonnier ([] : intersection vide). */
+export function saisonVersion(r, version) {
   const vus = new Set();
   let res = null; // null : aucun ingrédient saisonnier trouvé ; [] : intersection vide
   const descendre = (v) => {
@@ -97,7 +102,7 @@ export function moisDeSaisonVersion(r, version) {
       if (n.type === 'preparation') {
         const ref = reference(r, n.slug);
         if (ref) descendre(ref.slug);
-      } else if (n.type === 'ingredient' && n.data?.placard !== true) {
+      } else if (n.type === 'ingredient' && n.data?.placard !== true && l.ligne?.aromate !== true) {
         const s = saisonDe(r, n.slug);
         if (!s) continue;
         res = res ? res.filter((m) => s.mois.includes(m)) : s.mois;
@@ -105,7 +110,7 @@ export function moisDeSaisonVersion(r, version) {
     }
   };
   descendre(version);
-  return res ?? [];
+  return res;
 }
 
 /** Mois où une préparation est de saison (ceux de sa version de référence). */

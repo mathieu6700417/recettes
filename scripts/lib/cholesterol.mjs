@@ -108,6 +108,7 @@ export const TECHNIQUES_CHOLESTEROL = {
   'cuire-a-la-vapeur': tq('privilegier', 'à la vapeur (papillote comprise)'),
   braiser: tq('limiter', "commence par saisir dans la matière grasse, comme un sauté, avant de mouiller"),
   ragout: tq('limiter', 'rissolé puis mijoté : le rissolage compte comme un sauté'),
+  'cuire-par-absorption': tq('limiter', 'commence par nacrer dans la matière grasse, comme un sauté, avant de mouiller'),
   'chaleur-seche': tq(null, "neutre : dépend de la technique précise"),
   'cuire-au-four': tq(null, 'neutre : un four sans matière grasse ajoutée (fruits, pain, gâteau) se juge sur les ingrédients'),
   'cuire-au-bain-marie': tq(null, 'neutre : cuisson douce, sans matière grasse ajoutée'),

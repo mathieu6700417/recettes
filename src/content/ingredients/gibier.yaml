@@ -8,7 +8,8 @@ ingredients:
   - { slug: chevreuil, parent: gibier-a-poil, nom: "chevreuil", techniques: [braiser, ragout, rotir] }
   - { slug: cerf, parent: gibier-a-poil, nom: "cerf", techniques: [braiser, ragout, rotir] }
   - { slug: gibier-a-plume, nom: "gibier à plume", techniques: [rotir, braiser] }
-  - { slug: faisan, parent: gibier-a-plume, nom: "faisan", pluriel: "faisans", masse: singulier, techniques: [rotir, braiser] }
+  - { slug: faisan, parent: gibier-a-plume, nom: "faisan", pluriel: "faisans", synonymes: ["poule faisane"], masse: singulier, techniques: [rotir, braiser] }
   - { slug: perdrix, parent: gibier-a-plume, nom: "perdrix", pluriel: "perdrix", techniques: [rotir, braiser] }
   - { slug: pigeon, parent: gibier-a-plume, nom: "pigeon", pluriel: "pigeons", masse: singulier, techniques: [rotir, poeler] }
   - { slug: sang-de-lievre, nom: "sang de lièvre", synonymes: ["sang de gibier"], cholesterol: eviter }
+  - { slug: grive, parent: gibier-a-plume, nom: "grive", pluriel: "grives", techniques: [rotir, poeler] }

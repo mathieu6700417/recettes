@@ -74,7 +74,7 @@ composants:                 # 0 à n, ordonnés : le 1er est le composant princi
 substitution:               # 0 à 2 mères ; liste
   - mere: boeuf-bourguignon
     mutation: "coq au lieu du bœuf"
-    echanges: [ { de: boeuf-a-braiser, vers: coq } ]
+    echanges: [ { de: boeuf-a-braiser, vers: coq } ]   # et / ou ajouts: [girolle]
 profils:                    # 0 à n
   - { slug: a-la-bourguignonne }
   - { slug: bouquet-garni, mutation: "sans lardons" }
@@ -94,8 +94,11 @@ Règles :
   `structure` (pâte, fond de tarte, fond de mouillement), `sauce`, `liaison`, `garniture`
   (crème à l'intérieur), `finition` (glaçage, nappage, meringue), `accompagnement`,
   `aromatique` (marinade).
-- `substitution[].mere` : une préparation (plat ou base). `echanges` : **au moins un** échange
-  `{ de, vers }` ; `de` et `vers` sont des slugs d'ingrédients ou de familles du référentiel.
+- `substitution[].mere` : une préparation (plat ou base). Deux champs disent ce qui change :
+  `echanges`, liste d'échanges `{ de, vers }` (`de` et `vers` : slugs d'ingrédients ou de familles du
+  référentiel), et `ajouts`, liste sans doublon de slugs d'ingrédients ou de familles que la mère n'a
+  pas (`ajouts: [girolle]`, affiché « + girolle »). **Au moins un des deux** est présent ; une liste
+  présente n'est jamais vide. Un ingrédient qui en remplace un autre est un échange, pas un ajout.
 - `profils[].slug` : un profil.
 - `histoire` : `null` ou objet `{ texte, source }`, les deux non vides. Aucune date inventée.
 - Une préparation a **exactement une version de référence** (voir Version).
@@ -143,7 +146,13 @@ Règles des ingrédients d'une version :
   `botte`, `feuille`, `tranche`, ou `""` (à la pièce) ;
 - `precision` (optionnel) : complément libre en minuscules (« en morceaux de 5 cm », « facultatif ») ;
 - `groupe` (optionnel, **ancienne forme seulement**) : regroupement (« Pâte », « Garniture », « Sauce ») ;
-- `bloc` (optionnel, **recette en blocs seulement**) : la brique où sert l'ingrédient (voir ci-dessous).
+- `bloc` (optionnel, **recette en blocs seulement**) : la brique où sert l'ingrédient (voir ci-dessous) ;
+- `aromate` (optionnel, booléen, **seulement avec `ingredient`**) : `true` pour tout ingrédient
+  **d'appoint**, jamais pour une vraie garniture : fond aromatique (oignon, carotte, céleri, poireau d'un
+  bouillon ou d'un soffritto), acidulant (citron qui empêche de noircir, filet de jus), parsemage (persil,
+  herbe ou zeste jeté en fin de cuisson). La ligne est **ignorée dans le calcul de saison**, et nulle part
+  ailleurs. Un ingrédient du titre n'est jamais d'appoint. Si le même ingrédient figure sur une autre ligne
+  sans `aromate`, il compte.
 
 Le lien « utilise » (version → ingrédient) est dérivé de cette liste.
 
@@ -240,8 +249,8 @@ plus haut niveau possible, puis les exceptions.
 sans doublon (`saison: [9, 10, 11, 12, 1]`). Réservé aux produits frais (légumes, fruits, herbes,
 aromates frais). Un enfant sans `saison` hérite de celle de son parent. Le site en tire « de saison
 ce mois-ci » : une version est de saison si au moins un de ses ingrédients non placard (y compris ceux des
-bases qu'elle utilise : versions de référence, récursivement) porte une
-saison contenant le mois courant, et qu'aucun de ses ingrédients saisonniers n'est hors saison.
+bases qu'elle utilise : versions de référence, récursivement ; lignes `aromate: true` exceptées) porte une
+saison contenant le mois courant, et qu'aucun de ses ingrédients saisonniers (mêmes exceptions) n'est hors saison.
 
 ## Régime (dérivé, sans champ)
 
@@ -272,7 +281,7 @@ site et les tests) ; la page `/regimes/cholesterol/reperes/` les présente. Une 
 **bases comprises** (préparations citées comme ingrédient : leur version de référence, récursivement) :
 1. ne contenir **aucun ingrédient `eviter`** (« Limitez fortement » : beurre, crème, fromages,
    lait entier, charcuterie, abats, lait et noix de coco, saindoux, graisse de canard…) ;
-2. n'utiliser **aucune cuisson `limiter` ni `eviter`** (rôtir, sauter, poêler, braiser, ragoût ;
+2. n'utiliser **aucune cuisson `limiter` ni `eviter`** (rôtir, sauter, poêler, braiser, ragoût, cuire par absorption ;
    frire, confire) : seules les cuissons `privilegier` (grillé, bouilli, vapeur) et les techniques
    neutres (sans cuisson, four sans matière grasse, gratiner, cuire en remuant…) sont admises ;
 3. contenir **au plus deux ingrédients `limiter` distincts** (« Limitez » : huiles, pomme de terre,
@@ -296,7 +305,7 @@ Classement des techniques (`TECHNIQUES_CHOLESTEROL`) :
 | niveau | techniques | raison |
 |---|---|---|
 | `privilegier` | pocher, mijoter, cuisson-au-blanc, cuire-a-la-vapeur, griller (et la racine chaleur-humide) | bouilli, vapeur, grillé |
-| `limiter` | rotir, sauter, poeler, braiser, ragout | rôti, sauté ; braiser et le ragoût commencent par saisir dans la matière grasse |
+| `limiter` | rotir, sauter, poeler, braiser, ragout, cuire-par-absorption | rôti, sauté ; braiser et le ragoût commencent par saisir dans la matière grasse, cuire par absorption par nacrer |
 | `eviter` | frire, confire | frit ; confit = très longue cuisson dans la graisse (ou le sucre) |
 | neutre | cuire-au-four, cuire-au-bain-marie, gratiner, cuire-en-remuant, cuire-a-la-nappe, epaissir-a-l-amidon, dessecher, et tout `sans-chaleur` (cru, émulsion, cuissons chimiques) | n'apportent pas de graisse par elles-mêmes : la recette se juge sur ses ingrédients |
 
@@ -317,7 +326,8 @@ Bloquante (code de sortie 1) : en-tête et champs requis, clés inconnues, énum
 rôle, statut, difficulté, unité), slugs référencés existants et du bon type, slugs uniques sur
 tout le réseau, listes fermées respectées, mutation ≤ 60 caractères, pas de cycle (techniques,
 composants, substitutions, profils, ingrédients), exactement une version de référence par
-préparation, `ecarts` présent ssi non référence, 0 à 2 mères, `echanges` non vide, recette en
+préparation, `ecarts` présent ssi non référence, 0 à 2 mères, `echanges` ou `ajouts` (au
+moins un, jamais vide, `ajouts` sans doublon), `aromate` booléen sur une ligne `ingredient`, recette en
 blocs (forme des étapes, `bloc` valide, `bloc` d'ingrédient porté par une étape, pas de `groupe`),
 `cholesterol` des ingrédients et familles dans la liste des niveaux, version taguée `cholesterol`
 conforme à la règle (voir « Critères de `cholesterol` »).
@@ -341,6 +351,7 @@ liste les versions éligibles au tag `cholesterol` qui ne le portent pas, puis c
 | cuisson-au-blanc | mijoter | Cuisson au blanc |
 | braiser | chaleur-humide | Braiser |
 | ragout | braiser | Ragoût |
+| cuire-par-absorption | chaleur-humide | Cuire par absorption |
 | cuire-a-la-vapeur | chaleur-humide | Cuire à la vapeur |
 | **chaleur-seche** | — | Chaleur sèche |
 | cuire-au-four | chaleur-seche | Cuire au four |
@@ -400,9 +411,19 @@ liste les versions éligibles au tag `cholesterol` qui ne le portent pas, puis c
 | compotee-d-oignons | Compotée d'oignons | FR |
 | pate-a-pain | Pâte à pain | FR |
 | puree-de-pommes-de-terre | Purée de pommes de terre | FR |
+| mantecatura | Mantecatura | IT |
+| bouillon-de-poule | Bouillon de poule | FR |
+| fumet | Fumet de poisson | FR |
+| bouillon-clair-de-boeuf | Bouillon clair de bœuf | FR |
+| beurre-de-truffe | Beurre de truffe | FR |
+| beurre-citronne | Beurre citronné | FR |
+| coulis-de-tomates | Coulis de tomates | FR |
+| court-bouillon | Court-bouillon | FR |
+| seiche-a-l-encre | Seiche à l'encre | IT |
 
-Les quatre dernières bases (et les techniques `gratiner` et `confire`) ont été ajoutées avec les
-recettes de légumes. `fond-de-legumes` est la base (recette) ; `bouillon-de-legumes` reste
+Les bases `fond-de-legumes`, `bechamel`, `compotee-d-oignons` et `pate-a-pain` (et les techniques
+`gratiner` et `confire`) ont été ajoutées avec les recettes de légumes ; `mantecatura` (et la technique
+`cuire-par-absorption`) avec les risottos. `fond-de-legumes` est la base (recette) ; `bouillon-de-legumes` reste
 l'ingrédient du commerce.
 
 Les nœuds abstraits de la v1 (`fond`, `liaison`, `creme-aux-oeufs`, `pate-a-foncer`) disparaissent :
@@ -434,8 +455,8 @@ Ajoutés en v2 (19 plats ; les 8 émulsions sont des bases, listées plus haut) 
 | | ratatouille | FR | profil provencale |
 | | piperade | FR | profil basquaise |
 | | chili-con-carne | US | profil tex-mex, cousin des ragoûts |
-| Sur le feu | risotto-alla-milanese | IT | cuire-en-remuant |
-| | riz-pilaf | FR | sauter puis braiser |
+| Sur le feu | risotto-alla-milanese | IT | cuire-en-remuant ; fils de risotto-in-bianco, + safran |
+| | riz-pilaf | FR | cuire-par-absorption puis cuire-au-four |
 | | steak-au-poivre | FR | poeler ; sauce au poivre |
 | Pâte feuilletée | mille-feuille | FR | composant pâte feuilletée + crème pâtissière |
 | | vol-au-vent | FR | composant pâte feuilletée + velouté |
@@ -450,7 +471,7 @@ Ajoutés avec les recettes de légumes (12 plats) :
 | Potimarron | veloute-de-potimarron | FR | mijoter ; composant fond de légumes |
 | | potimarron-roti | FR | rotir |
 | | gratin-de-potimarron | FR | gratiner ; composant béchamel |
-| | risotto-au-potimarron | IT | substitution du risotto alla milanese |
+| | risotto-au-potimarron | IT | fils de risotto-in-bianco, + potimarron |
 | Oignon | soupe-a-l-oignon | FR | confire puis mijoter ; composants compotée, fond brun |
 | | tarte-a-l-oignon | FR | substitution de la quiche lorraine |
 | | pissaladiere | FR | composants pâte à pain et compotée ; profil provençale |
@@ -476,7 +497,7 @@ Recettes d'automne et d'hiver, de saison en novembre (20 plats) :
 | | flamiche-aux-poireaux | FR | substitution de la quiche lorraine |
 | Endive, champignons, mer | endives-au-jambon | BE | braiser puis gratiner ; composant béchamel |
 | | salade-d-endives-aux-noix | FR | cru ; composant vinaigrette |
-| | risotto-aux-champignons | IT | substitution du risotto alla milanese |
+| | risotto-aux-champignons | IT | fils de risotto-in-bianco, + champignons ; sauter en second |
 | | cepes-a-la-bordelaise | FR | sauter |
 | | saint-jacques-a-la-fondue-de-poireaux | FR | poeler ; poireaux confits |
 | Desserts | tarte-tatin | FR | substitution de la tarte aux pommes ; composant caramel |
@@ -650,6 +671,92 @@ Plats gastronomiques de décembre (5 plats, tous `regimes: [cholesterol]` ; ingr
 | betterave-en-croute-de-sel-a-la-mandarine | FR | cuire au four ; jus réduit, sans mozzarella |
 | betterave-a-l-orange-et-aux-amandes | FR | cuire au four, cru ; huile réduite |
 | pot-au-feu-de-volaille-aux-trompettes | FR | pocher, mijoter ; lié à la fécule |
+
+Risottos d'après Toni Vianello (1 plat, recette de base ; technique `cuire-par-absorption` et base `mantecatura` ajoutées) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| risotto-in-bianco | IT | cuire-par-absorption ; composants bouillon de poule et mantecatura ; profil soffritto |
+
+### Risottos de Vianello
+
+Recettes tirées de Toni Vianello, *Les Meilleures Recettes de risotto* (Flammarion, 2004), 6 parts,
+`statut: a-relire`, sans tag `regimes`. Règles de rédaction propres à ce lot :
+- le livre est protégé : tout est réécrit ; quantités, parts et temps sont ceux du livre ; une quantité
+  absente ou vague (« 1 verre » = 10 cl, « huile d'olive ») est marquée « estimé » dans `precision` ;
+- une erreur ou un oubli du livre est signalé dans les notes de la version, jamais corrigé en silence ;
+- une étape renvoyée à la « méthode de base » est rédigée en entier (fiche autonome) ;
+- le repos couvert de la mantecatura n'est écrit que si la page de la recette le prévoit ;
+- `aromate: true` sur tout ingrédient d'appoint (règle générale, voir « Version ») : oignon, carotte, céleri
+  et poireau du soffritto et des bouillons, acidulant, parsemage ; jamais sur la garniture ; profil
+  `soffritto` seulement avec oignon, carotte et céleri.
+
+Bases : `bouillon-de-poule` (« bouillon de volaille » du livre, p. 9), `fumet` (p. 9), `bouillon-clair-de-boeuf`
+(p. 10), et la version `fond-de-legumes--vianello` (p. 10, non référence) du fond de légumes. Préparations
+internes à des recettes, devenues des bases : `beurre-de-truffe` (p. 57 et 94), `beurre-citronne` (p. 93),
+`coulis-de-tomates` (p. 42), `court-bouillon` (p. 33), `seiche-a-l-encre` (p. 53) ; elles serviront aux
+risottos suivants (avertissement « base jamais utilisée » toléré d'ici là).
+
+Plats pilotes (tous IT) :
+
+| slug | page | lien éprouvé |
+|---|---|---|
+| risotto-au-barolo | 105 | substitution de risotto-in-bianco : Barolo au lieu du vin blanc, + moelle de veau |
+| risotto-au-champagne | 117 | substitution de risotto-au-barolo : champagne (ou prosecco) au lieu du Barolo |
+| risotto-aux-girolles | 70 | substitution de risotto-in-bianco : + girolles ; sauter en second |
+| risotto-aux-palourdes | 45 | substitution de risotto-in-bianco : fumet au lieu du bouillon, + palourdes ; composant fumet |
+| risotto-primavera | 15 | substitution de risotto-in-bianco : légumes de printemps ; bouillon de cosses fait dans la recette (mijoter) |
+
+Seconde série (46 plats, tous IT) ; s'y ajoute la version `risotto-alla-milanese--vianello` (p. 74, non référence) :
+
+| slug | page | mère(s) de substitution |
+|---|---|---|
+| risotto-au-gorgonzola | 37 | risotto-in-bianco |
+| risotto-au-speck-et-au-mascarpone | 98 | risotto-in-bianco |
+| risotto-au-romarin-et-a-la-pancetta | 58 | risotto-in-bianco |
+| risotto-aux-saucisses | 101 | risotto-in-bianco |
+| risotto-au-citron | 90 | risotto-in-bianco |
+| risotto-aux-truffes-blanches | 82 | risotto-in-bianco |
+| risotto-aux-truffes-noires | 94 | risotto-aux-truffes-blanches |
+| risotto-demi-deuil | 114 | risotto-aux-truffes-noires |
+| risotto-au-celeri-rave-et-a-la-truffe-noire | 97 | risotto-aux-truffes-noires |
+| risotto-a-la-truffe-d-ete-et-aux-girolles | 57 | risotto-aux-girolles, risotto-aux-truffes-noires |
+| risotto-au-poireau-et-au-pecorino | 89 | risotto-in-bianco |
+| risotto-au-chou-et-au-lard-fume | 102 | risotto-au-poireau-et-au-pecorino |
+| risotto-aux-feves-et-au-pecorino | 109 | risotto-au-poireau-et-au-pecorino |
+| risotto-aux-herbes | 16 | risotto-in-bianco |
+| risotto-aux-morilles | 19 | risotto-in-bianco |
+| risotto-aux-asperges-vertes-et-aux-morilles | 20-21 | risotto-aux-morilles |
+| risotto-aux-asperges-blanches-et-aux-pousses-d-epinards | 30-31 | risotto-in-bianco |
+| risotto-aux-petits-artichauts-violets | 34 | risotto-in-bianco |
+| risotto-aux-petits-pois | 38 | risotto-in-bianco |
+| risotto-aux-poivrons-et-aux-olives-noires | 41 | risotto-in-bianco |
+| risotto-a-la-tomate | 42 | risotto-in-bianco |
+| risotto-aux-courgettes-et-a-la-laitue | 60-61 | risotto-in-bianco |
+| risotto-au-potiron | 73 | risotto-in-bianco, risotto-au-potimarron |
+| risotto-a-la-chicoree-de-trevise | 77 | risotto-in-bianco |
+| risotto-aux-pommes-de-terre | 23 | risotto-in-bianco |
+| risotto-aux-fruits-de-mer | 46 | risotto-aux-palourdes |
+| risotto-aux-fruits-de-mer-et-aux-filets-de-sole | 33 | risotto-aux-fruits-de-mer |
+| risotto-aux-moules-et-aux-tomates | 49 | risotto-aux-palourdes |
+| risotto-aux-rougets-et-aux-fenouils | 50-51 | risotto-in-bianco |
+| risotto-a-la-seiche-et-a-l-encre | 53 | risotto-in-bianco |
+| risotto-a-l-encre-de-seiche-et-aux-crevettes | 66-67 | risotto-a-la-seiche-et-a-l-encre |
+| risotto-de-homard | 54 | risotto-in-bianco |
+| risotto-aux-saint-jacques-et-fleurs-de-courgette | 62 | risotto-in-bianco |
+| risotto-aux-pois-casses-bulots-et-basilic | 65 | risotto-in-bianco |
+| risotto-aux-langoustines-radicchio-et-provola | 69 | risotto-a-la-chicoree-de-trevise |
+| risotto-au-safran-et-au-chapon-de-mer | 78 | risotto-alla-milanese |
+| risotto-aux-huitres | 93 | risotto-in-bianco |
+| risotto-au-citron-et-aux-ormeaux | 113 | risotto-au-citron |
+| risotto-a-l-agneau | 24 | risotto-in-bianco |
+| risotto-au-magret-de-canard-et-aux-cerises | 26-27 | risotto-in-bianco |
+| risotto-aux-cuisses-de-grenouille | 29 | risotto-in-bianco |
+| risotto-au-poulet | 81 | risotto-in-bianco |
+| risotto-aux-foies-de-volaille | 85 | risotto-au-poulet |
+| risotto-a-la-grive-et-aux-raisins | 86-87 | risotto-in-bianco |
+| risotto-au-faisan-et-aux-truffes-noires | 106 | risotto-in-bianco, risotto-aux-truffes-noires |
+| risotto-au-veau-et-a-l-orange | 110 | risotto-in-bianco |
 
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au

@@ -2,23 +2,23 @@
 titre: Risotto au potimarron
 origine: IT
 nature: plat
-resume: "Risotto à l'oignon et au vin blanc, où des dés de potimarron remplacent le safran, mouillé de fond de légumes."
+resume: "Risotto à l'oignon et au vin blanc, garni de dés de potimarron et mouillé peu à peu de fond de légumes."
 cuisson:
   - { slug: cuire-en-remuant, mutation: "riz nacré, mouillé louche par louche" }
 composants:
   - { slug: fond-de-legumes, role: structure, mutation: "fond de légumes chaud, ajouté peu à peu" }
+  - { slug: mantecatura, role: liaison, mutation: "beurre froid et parmesan, hors du feu" }
 substitution:
-  - mere: risotto-alla-milanese
-    mutation: "potimarron au lieu du safran"
-    echanges:
-      - { de: safran, vers: potimarron }
+  - mere: risotto-in-bianco
+    mutation: "+ potimarron ; mouillé louche par louche"
+    ajouts: [potimarron]
 profils: []
 histoire: null
 ---
 
 ## Principe
 
-Le risotto au potimarron reprend la méthode du risotto alla milanese : nacrer le riz, déglacer au vin blanc, mouiller peu à peu en remuant, puis lier hors du feu au beurre et au parmesan. Le potimarron en petits dés remplace le safran : il fond en partie dans le riz, qu'il colore en orange et rend plus doux. Le mouillement se fait avec le fond de légumes, plutôt qu'avec un fond blanc de volaille : le plat reste donc végétarien.
+Le risotto au potimarron ajoute un légume au risotto in bianco et le cuit selon la méthode louche par louche du risotto alla milanese : nacrer le riz, déglacer au vin blanc, mouiller peu à peu en remuant, puis lier hors du feu au beurre et au parmesan. Le potimarron en petits dés fond en partie dans le riz, qu'il colore en orange et rend plus doux. Le mouillement se fait avec le fond de légumes, plutôt qu'avec un fond blanc de volaille : le plat reste donc végétarien.
 
 ## Proportions de base
 
