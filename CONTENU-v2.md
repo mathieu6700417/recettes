@@ -631,6 +631,15 @@ Sauces aux cornichons (9 plats, tous `regimes: [cholesterol]` ; ingrédient ajou
 | colin-vapeur-sauce-tartare-au-fromage-blanc | FR | cuire à la vapeur ; tartare sans mayonnaise |
 | saumon-poche-sauce-yaourt-et-cornichons | FR | pocher ; yaourt 0 %, aneth |
 
+Haricots blancs (4 plats, tous `regimes: [cholesterol]` ; aucun nouvel ingrédient) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| haricots-a-la-bretonne | FR | mijoter ; tomate, sans beurre ni lard |
+| cassoulet-leger-a-la-dinde | FR | mijoter, cuire au four ; adaptation éloignée, sans saucisse ni confit |
+| cabillaud-aux-haricots-blancs | FR | mijoter, pocher ; huile crue au service |
+| fasolada | GR | mijoter ; légumes non revenus, huile mesurée |
+
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au
 citron ; `tajine-d-agneau-aux-pruneaux` → aucun composant, profil ras-el-hanout ;

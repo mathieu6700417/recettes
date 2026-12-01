@@ -173,6 +173,9 @@ export const PLATS = Object.fromEntries(Object.entries({
   'rouladen-sans-lard': 'DE', 'lentilles-et-maquereau-sauce-ravigote': 'FR',
   'cabillaud-et-poireaux-sauce-gribiche': 'FR', 'colin-vapeur-sauce-tartare-au-fromage-blanc': 'FR',
   'saumon-poche-sauce-yaourt-et-cornichons': 'FR',
+  // Haricots blancs, adaptés au cholestérol
+  'haricots-a-la-bretonne': 'FR', 'cassoulet-leger-a-la-dinde': 'FR',
+  'cabillaud-aux-haricots-blancs': 'FR', fasolada: 'GR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });
