@@ -164,6 +164,8 @@ export const PLATS = Object.fromEntries(Object.entries({
   'salade-tiede-de-lentilles-aux-legumes-croquants': 'FR', 'soupe-toscane-aux-haricots-blancs': 'IT',
   'houmous-maison': 'LB', 'soupe-de-pois-casses': 'FR', 'curry-de-pois-chiches-aux-epinards-et-tomates': 'IN',
   'lentilles-vertes-mijotees-aux-carottes-et-oignons': 'FR',
+  // Lentilles vertes aux carottes et aux oignons
+  'soupe-de-lentilles-vertes-aux-legumes': 'CA', 'lentilles-vertes-a-la-marocaine': 'MA',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });

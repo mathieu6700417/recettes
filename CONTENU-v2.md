@@ -608,6 +608,13 @@ Quatre autres plats de légumineuses (tous `regimes: [cholesterol]` ; ingrédien
 | curry-de-pois-chiches-aux-epinards-et-tomates | IN | mijoter ; sans lait de coco, sans matière grasse |
 | lentilles-vertes-mijotees-aux-carottes-et-oignons | FR | mijoter ; façon petit salé sans viande |
 
+Deux plats de lentilles vertes aux carottes et aux oignons (tous `regimes: [cholesterol]` ; aucun nouvel ingrédient) :
+
+| slug | origine | lien éprouvé |
+|---|---|---|
+| soupe-de-lentilles-vertes-aux-legumes | CA | mijoter ; soupe non mixée, bouillon de légumes |
+| lentilles-vertes-a-la-marocaine | MA | mijoter ; tomate et épices, huile réduite |
+
 Corrections et reclassements de la migration : `pasteis-de-nata` → pâte feuilletée ;
 `crema-catalana` → `epaissir-a-l-amidon` (sur le feu, liée à la fécule) ; `tarte-au-citron-meringuee` → crème au
 citron ; `tajine-d-agneau-aux-pruneaux` → aucun composant, profil ras-el-hanout ;
