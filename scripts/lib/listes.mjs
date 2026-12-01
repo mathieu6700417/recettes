@@ -166,6 +166,7 @@ export const PLATS = Object.fromEntries(Object.entries({
   'lentilles-vertes-mijotees-aux-carottes-et-oignons': 'FR',
   // Lentilles vertes aux carottes et aux oignons
   'soupe-de-lentilles-vertes-aux-legumes': 'CA', 'lentilles-vertes-a-la-marocaine': 'MA',
+  'lentilles-potageres': 'FR',
 }).map(([slug, origine]) => [slug, { origine }]));
 
 const p = (parent, origine, titre) => ({ parent, origine, titre });
