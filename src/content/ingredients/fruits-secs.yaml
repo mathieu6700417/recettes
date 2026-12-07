@@ -5,6 +5,7 @@ ingredients:
   - { slug: amande, parent: fruit-a-coque, nom: "amande", pluriel: "amandes", synonymes: ["amandes entières", "amandes grillées"] }
   - { slug: amande-effilee, parent: amande, nom: "amande effilée", pluriel: "amandes effilées", synonymes: ["amandes effilées grillées"] }
   - { slug: poudre-d-amande, parent: amande, nom: "poudre d'amande", synonymes: ["amandes en poudre"] }
+  - { slug: puree-d-amande, parent: amande, nom: "purée d'amande", synonymes: ["purée d'amandes", "purée d'amande blanche"] }
   - { slug: noisette, parent: fruit-a-coque, nom: "noisette", pluriel: "noisettes" }
   - { slug: noix, parent: fruit-a-coque, nom: "noix", pluriel: "noix", synonymes: ["cerneaux de noix"] }
   - { slug: pistache, parent: fruit-a-coque, nom: "pistache", pluriel: "pistaches" }
