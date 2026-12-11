@@ -8,6 +8,7 @@ ingredients:
   - { slug: lieu, parent: poisson-blanc, nom: "lieu", synonymes: ["colin", "lieu noir"], techniques: [pocher, poeler] }
   - { slug: merlan, parent: poisson-blanc, nom: "merlan", pluriel: "merlans", masse: singulier, techniques: [pocher, poeler, frire] }
   - { slug: sole, parent: poisson-blanc, nom: "sole", pluriel: "soles", masse: singulier, techniques: [poeler, pocher] }
+  - { slug: espadon, parent: poisson-blanc, nom: "espadon", pluriel: "espadons", masse: singulier, synonymes: ["pavé d'espadon", "darne d'espadon"], techniques: [griller, poeler, cuire-au-four] }
   - { slug: lotte, parent: poisson-blanc, nom: "lotte", synonymes: ["baudroie"], techniques: [rotir, poeler, mijoter] }
   - { slug: poisson-gras, nom: "poisson gras", pluriel: "poissons gras", masse: singulier }
   - { slug: saumon, parent: poisson-gras, nom: "saumon", synonymes: ["pavé de saumon", "filet de saumon"], techniques: [saler-sucrer, cru, mariner-a-l-acide, poeler, pocher, cuire-au-four] }

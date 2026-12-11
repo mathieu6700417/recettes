@@ -167,6 +167,8 @@ export const PLATS = Object.fromEntries(Object.entries({
   'poires-pochees-au-vin-rouge': 'FR', 'salade-de-clementines-a-la-cannelle': 'MA',
   // Tacos de poisson
   'tacos-de-cabillaud-et-patate-douce': 'MX',
+  // Espadon grillé
+  'espadon-grille-au-salmoriglio': 'IT',
   // Boudin blanc aux pommes
   'boudin-blanc-aux-pommes': 'FR', 'boudin-blanc-a-la-normande': 'FR',
   'boudin-blanc-au-four-aux-pommes': 'FR', 'bouchees-de-boudin-blanc-aux-pommes': 'FR',
