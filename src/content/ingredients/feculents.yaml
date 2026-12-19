@@ -28,6 +28,7 @@ ingredients:
   - { slug: semoule, nom: "semoule", synonymes: ["semoule de blé"] }
   - { slug: couscous, nom: "couscous" }
   - { slug: pates, nom: "pâtes", synonymes: ["spaghetti", "tagliatelle"] }
+  - { slug: cannelloni, parent: pates, nom: "cannelloni", pluriel: "cannelloni", synonymes: ["cannellonis", "tubes de cannelloni"], techniques: [cuire-au-four] }
   - { slug: nouilles-de-riz, nom: "nouilles de riz", synonymes: ["bánh phở", "vermicelles de riz plats"], techniques: [pocher] }
   - { slug: haricot-rouge, nom: "haricot rouge", pluriel: "haricots rouges", elision: false, synonymes: ["haricots rouges en boîte"], cholesterol: privilegier }
   - { slug: haricot-blanc, nom: "haricot blanc", pluriel: "haricots blancs", elision: false, synonymes: ["haricots lingots", "haricots cocos"], cholesterol: privilegier }
